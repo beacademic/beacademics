@@ -111,6 +111,13 @@
     <priority>0.70</priority>
   </url>
 
+  <url>
+    <loc>https://beacademics.com/recursos/guia-regla-65-35/</loc>
+    <lastmod>2026-11-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.80</priority>
+  </url>
+
   <!-- 7. Informacion Legal -->
   <url>
     <loc>https://beacademics.com/legal/</loc>

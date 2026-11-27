@@ -1,6 +1,6 @@
 # beacademics.com
 
-Sitio público de Sociedad de Formación BE Academic Limitada. Presenta **SyncroEdu** (validación de la normativa docente chilena y horarios para colegios), **SyncroTime** (motor de optimización de horarios escolares) y **Nexus** (próximamente).
+Sitio público de Sociedad de Formación BE Academic Limitada. Presenta **SyncroEdu** (validación de la normativa docente chilena y horarios para colegios), **SyncroTime** (motor de optimización de horarios escolares) y **Skolvik** (próximamente).
 
 **Stack:** React 19, Vite 6, Tailwind CSS 4, react-router-dom 7 (`BrowserRouter`) y react-helmet-async.
 
@@ -25,7 +25,7 @@ No se necesitan variables de entorno.
 ```
 src/
   App.tsx                  rutas (BrowserRouter) y página 404
-  pages/                   una página por ruta (Home, SyncroEdu, SyncroTime, Nexus, Contacto, Portal, Legal, ...)
+  pages/                   una página por ruta (Home, SyncroEdu, SyncroTime, Skolvik, Recursos, Contacto, Portal, Legal, ...)
   components/              Seo, HubSpotForm, ScrollManager y componentes ui/
   config/contact.ts        número de ventas, correos, horario y whatsappLink()
   seo/routes.json          título, descripción y metadatos de cada ruta
@@ -49,6 +49,11 @@ Para agregar una ruta nueva:
 ## Despliegue
 
 Un push a `main` ejecuta `.github/workflows/deploy.yml`: `npm ci`, `npm run build` y publicación de `dist/` en GitHub Pages con el dominio de `public/CNAME`. `npm ci` exige que `package.json` y `package-lock.json` estén sincronizados: si cambia dependencias, suba ambos archivos.
+
+## Analítica
+
+- Tag Manager `GTM-WVVN2N83` (`src/lib/consent.ts`), cargado solo tras aceptar las cookies. Envía a Analytics `G-PY6N1CSBTE` y a Google Ads `AW-18580706533`.
+- Eventos de contacto en `src/lib/medicionContacto.ts`: `solicitud_contacto` (evento clave), `clic_whatsapp`, `clic_telefono`, `clic_correo`.
 
 ## Dónde cambiar datos
 

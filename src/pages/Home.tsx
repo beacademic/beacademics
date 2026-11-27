@@ -488,6 +488,7 @@ export default function Home() {
                         <Link to="/syncroedu/" className="hover:text-[#1D1D1F] transition-colors">SyncroEdu</Link>
                         <Link to="/syncrotime/" className="hover:text-[#1D1D1F] transition-colors">SyncroTime</Link>
                         <Link to="/skolvik/" className="hover:text-[#1D1D1F] transition-colors">Skolvik</Link>
+                        <Link to="/recursos/" className="hover:text-[#1D1D1F] transition-colors">Recursos</Link>
                         <Link to="/recursos/calculadora-horas-docentes/" className="hover:text-[#1D1D1F] transition-colors">Calculadora de horas docentes</Link>
                         <Link to="/privacidad/" className="hover:text-[#1D1D1F] transition-colors">Política de privacidad</Link>
                         <Link to="/cookies/" className="hover:text-[#1D1D1F] transition-colors">Política de cookies</Link>

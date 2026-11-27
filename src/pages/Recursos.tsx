@@ -8,6 +8,11 @@ const PATH = '/recursos/';
 
 const RECURSOS = [
     {
+        to: '/recursos/guia-regla-65-35/',
+        titulo: 'Guía de la regla 65/35',
+        texto: 'Qué es, a quién se aplica, la excepción 60/40, las horas PIE y cómo revisar la dotación del colegio.',
+    },
+    {
         to: '/recursos/calculadora-horas-docentes/',
         titulo: 'Calculadora de horas docentes',
         texto: 'Ingrese las horas de contrato de un docente y obtenga sus horas lectivas, recreo y horas no lectivas.',
@@ -51,7 +56,7 @@ export default function Recursos() {
             <p className="text-lg text-[#515154] max-w-3xl leading-relaxed mb-10">
                 Herramientas para directivos, jefes de UTP y docentes que necesitan revisar la proporción de horas lectivas y no lectivas de la Ley 20.903.
             </p>
-            <ul className="grid gap-4 md:grid-cols-3 mb-12">
+            <ul className="grid gap-4 sm:grid-cols-2 mb-12">
                 {RECURSOS.map((recurso) => (
                     <li key={recurso.to}>
                         <Link to={recurso.to} className="flex h-full flex-col rounded-3xl bg-white border border-black/5 p-6 shadow-sm hover:shadow-md transition-shadow">

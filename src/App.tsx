@@ -20,6 +20,7 @@ import CalculadoraHorasDocentes from './pages/CalculadoraHorasDocentes';
 import TablaHorasDocentes from './pages/TablaHorasDocentes';
 import ConversorHoras from './pages/ConversorHoras';
 import Recursos from './pages/Recursos';
+import GuiaRegla6535 from './pages/GuiaRegla6535';
 import SyncroEduModulo from './pages/SyncroEduModulo';
 import Privacidad from './pages/Privacidad';
 import Cookies from './pages/Cookies';
@@ -58,6 +59,7 @@ export default function App() {
                     <Route path="/condiciones-syncroedu" element={<CondicionesSyncroEdu />} />
                     <Route path="/recursos/calculadora-horas-docentes" element={<CalculadoraHorasDocentes />} />
                     <Route path="/recursos" element={<Recursos />} />
+                    <Route path="/recursos/guia-regla-65-35" element={<GuiaRegla6535 />} />
                     <Route path="/recursos/tabla-horas-lectivas-no-lectivas" element={<TablaHorasDocentes />} />
                     <Route path="/recursos/conversor-horas-pedagogicas-cronologicas" element={<ConversorHoras />} />
                     {/* URL antigua con tráfico en Google; el build también genera una página de redirección estática. */}

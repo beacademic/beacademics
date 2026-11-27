@@ -1254,6 +1254,7 @@ export default function SyncroEdu() {
                             {MODULOS.map((modulo) => (
                                 <Link key={modulo.slug} to={`/syncroedu/${modulo.slug}/`} className="hover:text-white transition-colors">{modulo.nombre}</Link>
                             ))}
+                            <Link to="/recursos/" className="hover:text-white transition-colors">Recursos</Link>
                             <Link to="/recursos/calculadora-horas-docentes/" className="hover:text-white transition-colors">Calculadora de horas docentes</Link>
                             <Link to="/privacidad/" className="hover:text-white transition-colors">Política de privacidad</Link>
                             <Link to="/cookies/" className="hover:text-white transition-colors">Política de cookies</Link>

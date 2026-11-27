@@ -178,6 +178,15 @@
       "changefreq": "monthly",
       "priority": "0.7"
     },
+    "/recursos/guia-regla-65-35/": {
+      "title": "Regla 65/35 docente: guía de horas lectivas y no lectivas",
+      "description": "Qué es la regla 65/35 de la Ley 20.903, cómo se calcula, la excepción 60/40, las horas PIE y cómo revisar la dotación docente de su colegio.",
+      "keywords": "regla 65/35, proporción horas lectivas y no lectivas, ley 20.903 horas no lectivas, horas PIE",
+      "lang": "es-CL",
+      "locale": "es_CL",
+      "changefreq": "monthly",
+      "priority": "0.8"
+    },
     "/privacidad/": {
       "title": "Política de privacidad | BE Academic",
       "description": "Cómo BE Academic trata los datos personales de quienes visitan beacademics.com, usan el formulario de contacto o escriben por WhatsApp. Sus derechos y cómo ejercerlos.",

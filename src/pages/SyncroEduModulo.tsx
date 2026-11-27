@@ -210,6 +210,7 @@ export default function SyncroEduModulo({ modulo }: { modulo: ModuloSyncroEdu })
                     </div>
                     <div className="flex flex-wrap justify-center gap-x-6 gap-y-2">
                         <Link to="/syncroedu/" className="hover:text-white transition-colors">SyncroEdu</Link>
+                        <Link to="/recursos/" className="hover:text-white transition-colors">Recursos</Link>
                         <Link to="/recursos/calculadora-horas-docentes/" className="hover:text-white transition-colors">Calculadora de horas docentes</Link>
                         <Link to="/privacidad/" className="hover:text-white transition-colors">Política de privacidad</Link>
                         <Link to="/cookies/" className="hover:text-white transition-colors">Política de cookies</Link>
