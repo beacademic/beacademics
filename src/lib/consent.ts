@@ -12,7 +12,7 @@
  * - Al retirar un permiso ya concedido se actualiza Consent Mode, se borran las cookies de Google
  *   que el sitio haya creado y se recarga la página para que no quede nada activo.
  */
-export const GTM_ID = 'GTM-PT65BM4B';
+export const GTM_ID = 'GTM-WVVN2N83';
 
 export interface ConsentChoice {
     analytics: boolean;
