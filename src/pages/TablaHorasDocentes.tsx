@@ -98,7 +98,7 @@ export default function TablaHorasDocentes() {
                     })}
                 </ul>
                 <p className="mt-4 text-[#515154] leading-relaxed">
-                    Desde la Ley 21.625, al menos la mitad de las horas no lectivas se destina a preparar clases y evaluar aprendizajes.
+                    Al menos la mitad de las horas no lectivas se destina a preparar clases, evaluar aprendizajes y otras actividades relevantes que determine el director, previa consulta al Consejo de Profesores.
                 </p>
             </section>
 

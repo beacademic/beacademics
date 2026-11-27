@@ -97,12 +97,14 @@ export default function GuiaRegla6535() {
 
                 <h2 className={titulo}>Cómo se usan las horas no lectivas</h2>
                 <p>
-                    Desde la Ley 21.625, al menos la mitad de las horas no lectivas se destina a preparar clases y evaluar aprendizajes. El resto puede dedicarse a otras actividades profesionales definidas por el establecimiento.
+                    Al menos la mitad de las horas no lectivas se destina a preparar clases, evaluar aprendizajes y otras actividades profesionales relevantes que determine el director, previa consulta al Consejo de Profesores. Vea el detalle en la{' '}
+                    <Link to="/recursos/guia-horas-no-lectivas/" className={enlace}>guía de horas no lectivas</Link>.
                 </p>
 
                 <h2 className={titulo}>Horas PIE</h2>
                 <p>
-                    Para el profesor de educación regular, las 3 horas cronológicas de planificación, evaluación y seguimiento del PIE se imputan dentro de su docencia de aula, según el dictamen N° 17.810 de 2016 de la Contraloría. El educador diferencial o profesional PIE realiza el trabajo colaborativo en sus horas no lectivas.
+                    Para el profesor de educación regular, las 3 horas cronológicas de planificación, evaluación y seguimiento del PIE se imputan dentro de su docencia de aula, según el dictamen N° 17.810 de 2016 de la Contraloría. El educador diferencial o profesional PIE realiza el trabajo colaborativo en sus horas no lectivas. Más en la{' '}
+                    <Link to="/recursos/guia-horas-pie-decreto-170/" className={enlace}>guía de horas PIE del Decreto 170</Link>.
                 </p>
 
                 <h2 className={titulo}>Cómo revisar la dotación de su colegio</h2>

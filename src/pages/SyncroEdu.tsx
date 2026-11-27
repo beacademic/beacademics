@@ -36,7 +36,7 @@ import MobileMenu from '../components/MobileMenu';
 import Seo, { canonicalUrl } from '../components/Seo';
 import HubSpotForm, { HUBSPOT_FORMS } from '../components/HubSpotForm';
 import { MODULOS } from '../data/syncroeduModulos';
-import { BUSINESS_HOURS, SALES_EMAIL, SALES_PHONE_DISPLAY, SALES_PHONE_TEL, whatsappLink } from '../config/contact';
+import { BUSINESS_HOURS, SALES_EMAIL, SALES_PHONE_DISPLAY, SALES_PHONE_TEL, whatsappLink, SYNCROTIME_URL } from '../config/contact';
 
 const UrgencyBar = () => {
     const [isVisible, setIsVisible] = useState(true);
@@ -310,10 +310,13 @@ export default function SyncroEdu() {
                         transition={{ duration: 0.6, delay: 0.5 }}
                         className="mt-6 text-sm text-[#515154] max-w-2xl mx-auto lg:mx-0 leading-relaxed"
                     >
-                        SyncroEdu es la opción si necesita validar la normativa chilena (regla 65/35, horas PIE) además de generar el horario. ¿Solo necesita el horario?{' '}
-                        <Link to="/syncrotime/" className="touch-target font-semibold text-[#0066CC] hover:underline underline-offset-2">
+                        SyncroEdu es la opción si necesita validar la normativa chilena (regla 65/35, horas PIE) además de usar un{' '}
+                        <Link to="/syncroedu/horarios-escolares/" className="touch-target font-semibold text-[#0066CC] hover:underline underline-offset-2">
+                            generador de horarios para colegios
+                        </Link>. ¿Solo necesita el horario?{' '}
+                        <a href={SYNCROTIME_URL} className="touch-target font-semibold text-[#0066CC] hover:underline underline-offset-2">
                             Conozca SyncroTime, el motor de horarios
-                        </Link>.
+                        </a>.
                     </motion.p>
                 </div>
                 

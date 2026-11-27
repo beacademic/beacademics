@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom';
 import { openCookiePreferences } from '../lib/consent';
 import { motion } from 'motion/react';
 import Seo from '../components/Seo';
-import { INSTITUTIONAL_EMAIL, SALES_PHONE_TEL, whatsappLink } from '../config/contact';
+import { INSTITUTIONAL_EMAIL, SALES_PHONE_TEL, whatsappLink, SYNCROTIME_URL } from '../config/contact';
 import { scrollToId } from '../lib/scroll';
 import { BentoCard } from '../components/ui/BentoCard';
 import { PrimaryButton } from '../components/ui/PrimaryButton';
@@ -200,9 +200,9 @@ export default function Home() {
                         Cumplir la normativa con SyncroEdu
                     </Link>
                     {' · '}
-                    <Link to="/syncrotime/" className="touch-target font-semibold text-[#1D1D1F] underline underline-offset-2 hover:text-[#515154] transition-colors">
+                    <a href={SYNCROTIME_URL} className="touch-target font-semibold text-[#1D1D1F] underline underline-offset-2 hover:text-[#515154] transition-colors">
                         Armar horarios con SyncroTime
-                    </Link>
+                    </a>
                     {' · '}
                     <Link to="/skolvik/" className="touch-target font-semibold text-[#1D1D1F] underline underline-offset-2 hover:text-[#515154] transition-colors">
                         Medir la calidad con Skolvik
@@ -316,13 +316,13 @@ export default function Home() {
                             </div>
 
                             <div className="pt-8 mt-6 border-t border-black/5">
-                                <Link 
-                                    to="/syncrotime/" 
+                                <a 
+                                    href={SYNCROTIME_URL} 
                                     className="w-full inline-flex items-center justify-between px-5 py-3 rounded-2xl bg-[#F5F5F7] hover:bg-[#E8E8ED] text-sm font-semibold text-[#1D1D1F] transition-all group"
                                 >
                                     <span>Conocer SyncroTime</span>
                                     <ArrowRight className="w-4 h-4 text-[#007AFF] group-hover:translate-x-1 transition-transform" />
-                                </Link>
+                                </a>
                             </div>
                         </BentoCard>
 
@@ -486,7 +486,7 @@ export default function Home() {
                     </div>
                     <div className="flex flex-wrap justify-center gap-6 font-medium">
                         <Link to="/syncroedu/" className="hover:text-[#1D1D1F] transition-colors">SyncroEdu</Link>
-                        <Link to="/syncrotime/" className="hover:text-[#1D1D1F] transition-colors">SyncroTime</Link>
+                        <a href={SYNCROTIME_URL} className="hover:text-[#1D1D1F] transition-colors">SyncroTime</a>
                         <Link to="/skolvik/" className="hover:text-[#1D1D1F] transition-colors">Skolvik</Link>
                         <Link to="/recursos/" className="hover:text-[#1D1D1F] transition-colors">Recursos</Link>
                         <Link to="/recursos/calculadora-horas-docentes/" className="hover:text-[#1D1D1F] transition-colors">Calculadora de horas docentes</Link>

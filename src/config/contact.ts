@@ -56,3 +56,6 @@ export function whatsappLink(
     const text = options.message ?? DEFAULT_MESSAGES[product][options.lang ?? 'es'];
     return `https://wa.me/${SALES_PHONE_E164}?text=${encodeURIComponent(text)}`;
 }
+
+/** SyncroTime se vende en su propio sitio; beacademics.com solo enlaza (no duplicar su página de venta). */
+export const SYNCROTIME_URL = 'https://syncrotime.com/es/';

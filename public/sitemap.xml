@@ -5,7 +5,7 @@
 
   <!-- Las URL llevan barra final: es la forma canonica (GitHub Pages redirige /ruta a /ruta/).
        Mantener sincronizado con src/seo/routes.json (el build lo verifica). Las rutas con
-       "noindex": true (por ejemplo /acceso/) o con canonical a otro dominio (/syncrotime/ → syncrotime.com) no van aquí. -->
+       "noindex": true (por ejemplo /acceso/) o con canonical a otro dominio no van aquí. -->
 
   <!-- 1. Inicio / Ecosistema Educativo -->
   <url>
@@ -116,6 +116,27 @@
     <lastmod>2026-11-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.80</priority>
+  </url>
+
+  <url>
+    <loc>https://beacademics.com/recursos/guia-horas-no-lectivas/</loc>
+    <lastmod>2026-11-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.80</priority>
+  </url>
+
+  <url>
+    <loc>https://beacademics.com/recursos/guia-horas-pie-decreto-170/</loc>
+    <lastmod>2026-11-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.80</priority>
+  </url>
+
+  <url>
+    <loc>https://beacademics.com/recursos/comparativa-programas-horarios-escolares/</loc>
+    <lastmod>2026-11-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.70</priority>
   </url>
 
   <!-- 7. Informacion Legal -->

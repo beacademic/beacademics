@@ -148,18 +148,24 @@ for (const [route, meta] of Object.entries(routes)) {
 // canonical al destino y respaldo con JavaScript.
 for (const [from, to] of Object.entries(redirects)) {
   if (!from.startsWith('/') || !from.endsWith('/')) fail(`la redirección "${from}" debe empezar y terminar con "/"`);
-  if (!routes[to]) fail(`la redirección "${from}" apunta a "${to}", que no está en routes.json`);
+  const external = to.startsWith('https://');
+  if (!external && !routes[to]) fail(`la redirección "${from}" apunta a "${to}", que no está en routes.json`);
   if (routes[from]) fail(`"${from}" no puede ser ruta y redirección a la vez`);
-  const target = `${site.url}${to}`;
+  const target = external ? to : `${site.url}${to}`;
+  // Hacia un sitio con idiomas (…/es/) se respeta el ?lang= de los enlaces antiguos.
+  const script =
+    external && to.endsWith('/es/')
+      ? `var l=new URLSearchParams(location.search).get('lang');window.location.replace(l==='en'||l==='pt'?${JSON.stringify(to)}.replace('/es/','/'+l+'/'):${JSON.stringify(to)});`
+      : `window.location.replace(${JSON.stringify(to)} + window.location.search + window.location.hash);`;
   const html = [
     '<!doctype html>',
     '<html lang="es">',
     '<head>',
     '<meta charset="UTF-8" />',
-    `<title>${escapeHtml(routes[to].title)}</title>`,
+    `<title>${escapeHtml(routes[to]?.title ?? site.name)}</title>`,
     `<link rel="canonical" href="${escapeHtml(target)}" />`,
     `<meta http-equiv="refresh" content="0; url=${escapeHtml(target)}" />`,
-    `<script>window.location.replace(${JSON.stringify(to)} + window.location.search + window.location.hash);</script>`,
+    `<script>${script}</script>`,
     '</head>',
     `<body><p>Esta página se movió a <a href="${escapeHtml(target)}">${escapeHtml(target)}</a>.</p></body>`,
     '</html>',

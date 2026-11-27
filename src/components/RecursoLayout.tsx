@@ -1,10 +1,11 @@
-import type { ReactNode } from 'react';
+import { Fragment, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import { ExternalLink } from 'lucide-react';
 import { PrimaryButton } from './ui/PrimaryButton';
 import { LogoContainer } from './ui/LogoContainer';
 import { openCookiePreferences } from '../lib/consent';
 import { FUENTE_TABLAS_URL } from '../data/jornadaDocente';
+import { SYNCROTIME_URL } from '../config/contact';
 
 /** Armazón de las páginas de /recursos/: cabecera, ruta de navegación, fuente oficial y pie. */
 interface RecursoLayoutProps {
@@ -12,10 +13,14 @@ interface RecursoLayoutProps {
     seo: ReactNode;
     /** La propia página /recursos/ no se enlaza a sí misma en la ruta de navegación. */
     esIndice?: boolean;
+    /** Fuentes propias de la página; por defecto, las tablas oficiales del Mineduc. */
+    fuentes?: { url: string; texto: string }[];
     children: ReactNode;
 }
 
-export default function RecursoLayout({ miga, seo, esIndice = false, children }: RecursoLayoutProps) {
+const FUENTE_TABLAS = [{ url: FUENTE_TABLAS_URL, texto: 'Mineduc, Orientaciones sobre el incremento de horas no lectivas (Ley 20.903)' }];
+
+export default function RecursoLayout({ miga, seo, esIndice = false, fuentes = FUENTE_TABLAS, children }: RecursoLayoutProps) {
     return (
         <div className="bg-[#F5F5F7] min-h-screen text-[#1D1D1F] font-sans selection:bg-[#007AFF] selection:text-white flex flex-col">
             {seo}
@@ -51,11 +56,16 @@ export default function RecursoLayout({ miga, seo, esIndice = false, children }:
                 {children}
 
                 <p className="text-xs text-[#515154] max-w-3xl leading-relaxed">
-                    Herramienta de referencia; no reemplaza la asesoría legal. Fuente:{' '}
-                    <a href={FUENTE_TABLAS_URL} target="_blank" rel="noopener noreferrer" className="underline hover:text-[#1D1D1F] inline-flex items-center gap-1">
-                        Mineduc, Orientaciones sobre el incremento de horas no lectivas (Ley 20.903)
-                        <ExternalLink className="w-3 h-3" aria-hidden="true" />
-                    </a>
+                    Material de referencia; no reemplaza la asesoría legal. {fuentes.length > 1 ? 'Fuentes' : 'Fuente'}:{' '}
+                    {fuentes.map((fuente, i) => (
+                        <Fragment key={fuente.url}>
+                            {i > 0 && '; '}
+                            <a href={fuente.url} target="_blank" rel="noopener noreferrer" className="underline hover:text-[#1D1D1F] inline-flex items-center gap-1">
+                                {fuente.texto}
+                                <ExternalLink className="w-3 h-3" aria-hidden="true" />
+                            </a>
+                        </Fragment>
+                    ))}
                     . Revise si hay cambios normativos posteriores antes de tomar decisiones de contratación.
                 </p>
             </main>
@@ -68,7 +78,7 @@ export default function RecursoLayout({ miga, seo, esIndice = false, children }:
                     </div>
                     <div className="flex flex-wrap justify-center gap-x-6 gap-y-2">
                         <Link to="/syncroedu/" className="hover:text-white transition-colors">SyncroEdu</Link>
-                        <Link to="/syncrotime/" className="hover:text-white transition-colors">SyncroTime</Link>
+                        <a href={SYNCROTIME_URL} className="hover:text-white transition-colors">SyncroTime</a>
                         <Link to="/privacidad/" className="hover:text-white transition-colors">Política de privacidad</Link>
                         <Link to="/cookies/" className="hover:text-white transition-colors">Política de cookies</Link>
                         <button type="button" onClick={openCookiePreferences} className="hover:text-white transition-colors">Preferencias de cookies</button>

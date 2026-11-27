@@ -36,7 +36,7 @@ scripts/prerender-routes.mjs   genera dist/<ruta>/index.html para cada ruta
 
 ## Rutas y prerender
 
-El sitio usa URLs limpias con barra final (`/syncroedu/`, `/syncrotime/`, `/contacto/`, ...). GitHub Pages no permite reescrituras, por eso `npm run build` ejecuta `vite build` y después `scripts/prerender-routes.mjs`, que copia `dist/index.html` a `dist/<ruta>/index.html` con el título, la descripción, la URL canónica y las etiquetas Open Graph de cada ruta, y escribe `dist/404.html`. Los metadatos salen de `src/seo/routes.json`, la misma fuente que usa el componente `Seo`, de modo que el HTML estático y el que renderiza React coinciden. El contenido de la página lo sigue dibujando React.
+El sitio usa URLs limpias con barra final (`/syncroedu/`, `/recursos/`, `/contacto/`, ...). GitHub Pages no permite reescrituras, por eso `npm run build` ejecuta `vite build` y después `scripts/prerender-routes.mjs`, que copia `dist/index.html` a `dist/<ruta>/index.html` con el título, la descripción, la URL canónica y las etiquetas Open Graph de cada ruta, y escribe `dist/404.html`. Los metadatos salen de `src/seo/routes.json`, la misma fuente que usa el componente `Seo`, de modo que el HTML estático y el que renderiza React coinciden. El contenido de la página lo sigue dibujando React.
 
 Los enlaces antiguos con `#/ruta` (por ejemplo `https://beacademics.com/#/syncroedu`) se redirigen a `/ruta` con un script mínimo al inicio de `index.html`, antes de que cargue React. Los enlaces a secciones (`#caso-piloto`) no se tocan.
 

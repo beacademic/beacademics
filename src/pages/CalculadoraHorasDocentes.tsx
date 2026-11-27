@@ -1,6 +1,6 @@
-import { useId, useState } from 'react';
+import { useEffect, useId, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, Calculator, CheckCircle2, AlertTriangle } from 'lucide-react';
+import { ArrowRight, Calculator, CheckCircle2, AlertTriangle, Info, Link2, Printer } from 'lucide-react';
 import Seo, { canonicalUrl } from '../components/Seo';
 import { PrimaryButton } from '../components/ui/PrimaryButton';
 import { StatusBadge } from '../components/ui/StatusBadge';
@@ -27,6 +27,15 @@ const REGLAS: Record<Regla, { tabla: Readonly<Record<number, FilaJornada>>; etiq
     },
 };
 
+type Establecimiento = 'municipal' | 'subvencionado' | 'delegada' | 'pagado';
+
+const ESTABLECIMIENTOS: Record<Establecimiento, { etiqueta: string; norma: string }> = {
+    municipal: { etiqueta: 'Municipal o Servicio Local (SLEP)', norma: 'Rige el artículo 69 del Estatuto Docente.' },
+    subvencionado: { etiqueta: 'Particular subvencionado', norma: 'Rige el artículo 80 del Estatuto Docente.' },
+    delegada: { etiqueta: 'Administración delegada (DL 3.166)', norma: 'Su relación laboral es de derecho privado, con las normas del Título IV del Estatuto Docente, que incluye el artículo 80.' },
+    pagado: { etiqueta: 'Particular pagado', norma: 'El artículo 80 no se aplica a los colegios particulares pagados.' },
+};
+
 const faqs = [
     {
         q: '¿Cuántas horas lectivas tiene un contrato de 44 horas?',
@@ -50,7 +59,15 @@ const faqs = [
     },
     {
         q: '¿En qué se deben usar las horas no lectivas?',
-        a: 'Desde la Ley 21.625 (2023), al menos la mitad de las horas no lectivas debe destinarse a la preparación de clases y a la evaluación de aprendizajes. El resto puede usarse en otras actividades profesionales definidas por el establecimiento, como trabajo colaborativo o atención de apoderados.',
+        a: 'Al menos el 50 % de las horas no lectivas se destina a preparar clases y evaluar aprendizajes, además de otras actividades profesionales relevantes que determine el director, previa consulta al Consejo de Profesores. El director no puede encargar responsabilidades distintas de esas que ocupen, en total, más de la mitad de las horas no lectivas (artículos 69 y 80 del Estatuto Docente).',
+    },
+    {
+        q: '¿La regla 65/35 se aplica en colegios particulares pagados?',
+        a: 'No. El artículo 80 del Estatuto Docente dispone que sus normas no se aplican a los contratos entre docentes y establecimientos particulares pagados.',
+    },
+    {
+        q: '¿Qué pasa con un docente con 30 o más años de servicio?',
+        a: 'En el sector municipal, el artículo 69 del Estatuto Docente permite que la docencia de aula efectiva se reduzca, a petición del interesado, a un máximo de hasta 24 horas, a partir del año escolar siguiente o del mismo año si no se produce menoscabo a la atención docente.',
     },
     {
         q: '¿Cómo se cuentan las 3 horas PIE del Decreto 170?',
@@ -113,6 +130,24 @@ export default function CalculadoraHorasDocentes() {
     const [regla, setRegla] = useState<Regla>('general');
     const [asignadasTexto, setAsignadasTexto] = useState('');
     const [pedagogicasTexto, setPedagogicasTexto] = useState('38');
+    const [establecimiento, setEstablecimiento] = useState<Establecimiento>('subvencionado');
+    const [protegidasTexto, setProtegidasTexto] = useState('');
+    const [antiguedad, setAntiguedad] = useState(false);
+    const [copiado, setCopiado] = useState(false);
+
+    // Enlaces compartidos (?contrato=30&regla=…): se leen después de hidratar para no alterar el HTML prerenderizado.
+    useEffect(() => {
+        const q = new URLSearchParams(window.location.search);
+        const contrato = q.get('contrato');
+        if (contrato) setContratoTexto(contrato);
+        if (q.get('regla') === 'prioritarios') setRegla('prioritarios');
+        const tipo = q.get('tipo');
+        if (tipo && Object.hasOwn(ESTABLECIMIENTOS, tipo)) setEstablecimiento(tipo as Establecimiento);
+        const lectivas = q.get('lectivas');
+        if (lectivas) setAsignadasTexto(lectivas);
+        const protegidas = q.get('protegidas');
+        if (protegidas) setProtegidasTexto(protegidas);
+    }, []);
 
     const contratoNum = Number(contratoTexto);
     const contratoValido = Number.isInteger(contratoNum) && contratoNum >= 1 && contratoNum <= 44;
@@ -120,6 +155,24 @@ export default function CalculadoraHorasDocentes() {
 
     const asignadas = asignadasTexto.trim() === '' ? null : Number(asignadasTexto);
     const asignadasValida = asignadas !== null && Number.isFinite(asignadas) && asignadas >= 0;
+
+    const aplica = establecimiento !== 'pagado';
+    const protegidas = Number(protegidasTexto.replace(',', '.'));
+    const protegidasValida = protegidasTexto.trim() !== '' && Number.isFinite(protegidas) && protegidas >= 0;
+    const minimoProtegido = fila ? Math.ceil(fila[3] / 2) : 0;
+
+    const copiarEnlace = async () => {
+        const q = new URLSearchParams({ contrato: contratoTexto, regla, tipo: establecimiento });
+        if (asignadasTexto.trim()) q.set('lectivas', asignadasTexto.trim());
+        if (protegidasTexto.trim()) q.set('protegidas', protegidasTexto.trim());
+        try {
+            await navigator.clipboard.writeText(`${pageUrl}?${q}`);
+            setCopiado(true);
+            window.setTimeout(() => setCopiado(false), 2500);
+        } catch {
+            window.prompt('Copie este enlace:', `${pageUrl}?${q}`);
+        }
+    };
 
     const pedagogicas = Number(pedagogicasTexto.replace(',', '.'));
     const pedagogicasValida = pedagogicasTexto.trim() !== '' && Number.isFinite(pedagogicas) && pedagogicas >= 0;
@@ -143,7 +196,7 @@ export default function CalculadoraHorasDocentes() {
                     Calculadora de horas docentes: lectivas y no lectivas
                 </h1>
                 <p className="text-lg text-[#515154] max-w-3xl leading-relaxed mb-10">
-                    Ingrese las horas de contrato de un docente y obtenga el máximo de horas lectivas, la docencia de aula, el recreo y las horas no lectivas que corresponden según la proporción 65/35 de la Ley 20.903. Los valores salen de las tablas oficiales del Mineduc.
+                    Revise la carga horaria docente: ingrese las horas de contrato y obtenga el máximo de horas lectivas, la docencia de aula, el recreo y las horas no lectivas que corresponden según la proporción 65/35 de la Ley 20.903. Los valores salen de las tablas oficiales del Mineduc.
                 </p>
 
                 {/* Calculadora */}
@@ -153,7 +206,29 @@ export default function CalculadoraHorasDocentes() {
                         Calcular la jornada de un docente
                     </h2>
 
-                    <div className="grid gap-6 md:grid-cols-2 mb-8">
+                    <div className="mb-6">
+                        <label htmlFor={`${ids}-tipo`} className="block text-sm font-semibold mb-2">Tipo de establecimiento</label>
+                        <select
+                            id={`${ids}-tipo`}
+                            value={establecimiento}
+                            onChange={(e) => setEstablecimiento(e.target.value as Establecimiento)}
+                            aria-describedby={`${ids}-tipo-ayuda`}
+                            className={inputClasses}
+                        >
+                            {(Object.keys(ESTABLECIMIENTOS) as Establecimiento[]).map((clave) => (
+                                <option key={clave} value={clave}>{ESTABLECIMIENTOS[clave].etiqueta}</option>
+                            ))}
+                        </select>
+                        <p id={`${ids}-tipo-ayuda`} className="mt-2 text-xs text-[#515154]">{ESTABLECIMIENTOS[establecimiento].norma}</p>
+                        {establecimiento === 'municipal' && (
+                            <label className="mt-3 flex items-start gap-3 text-sm cursor-pointer">
+                                <input type="checkbox" checked={antiguedad} onChange={(e) => setAntiguedad(e.target.checked)} className="mt-1 h-4 w-4 accent-[#007AFF]" />
+                                <span>Docente con 30 o más años de servicio</span>
+                            </label>
+                        )}
+                    </div>
+
+                    <div className="grid gap-6 md:grid-cols-3 mb-8">
                         <div>
                             <label htmlFor={`${ids}-contrato`} className="block text-sm font-semibold mb-2">
                                 Horas cronológicas semanales de contrato
@@ -193,6 +268,22 @@ export default function CalculadoraHorasDocentes() {
                             />
                             <p className="mt-2 text-xs text-[#515154]">Para revisar si la carga actual supera el máximo.</p>
                         </div>
+
+                        <div>
+                            <label htmlFor={`${ids}-protegidas`} className="block text-sm font-semibold mb-2">
+                                Horas no lectivas reservadas <span className="font-normal text-[#515154]">(opcional, de 60 min)</span>
+                            </label>
+                            <input
+                                id={`${ids}-protegidas`}
+                                type="text"
+                                inputMode="decimal"
+                                placeholder="Ej.: 6,5"
+                                value={protegidasTexto}
+                                onChange={(e) => setProtegidasTexto(e.target.value)}
+                                className={inputClasses}
+                            />
+                            <p className="mt-2 text-xs text-[#515154]">Para preparar clases, evaluar y otras actividades que fije el director.</p>
+                        </div>
                     </div>
 
                     <fieldset className="mb-8">
@@ -221,7 +312,15 @@ export default function CalculadoraHorasDocentes() {
                     </fieldset>
 
                     <div aria-live="polite">
-                        {fila ? (
+                        {!aplica ? (
+                            <p className="flex items-start gap-2 rounded-2xl bg-[#FF9500]/10 p-4 text-sm text-[#1D1D1F]">
+                                <Info className="w-5 h-5 shrink-0" aria-hidden="true" />
+                                <span>
+                                    <strong>La proporción 65/35 no se aplica a los colegios particulares pagados.</strong>{' '}
+                                    La jornada se rige por el contrato y el Código del Trabajo (artículos 78 y 80 del Estatuto Docente).
+                                </span>
+                            </p>
+                        ) : fila ? (
                             <>
                                 <div className="grid gap-3 grid-cols-2 lg:grid-cols-4">
                                     <Dato etiqueta="Horas lectivas máx." valor={String(fila[0])} nota="horas de 45 minutos" />
@@ -234,9 +333,30 @@ export default function CalculadoraHorasDocentes() {
                                     <Dato
                                         etiqueta="Horas no lectivas"
                                         valor={formatoHoras(fila[3])}
-                                        nota={`mín. ${formatoHoras(Math.ceil(fila[3] / 2))} para preparar clases y evaluar`}
+                                        nota={`mín. ${formatoHoras(minimoProtegido)} para preparación, evaluación y otras que fije el director`}
                                     />
                                 </div>
+
+                                {establecimiento === 'municipal' && antiguedad && (
+                                    <p className="mt-5 flex items-start gap-2 rounded-2xl bg-[#007AFF]/10 p-4 text-sm text-[#1D1D1F]">
+                                        <Info className="w-5 h-5 shrink-0" aria-hidden="true" />
+                                        <span>Con 30 o más años de servicio puede pedir que su docencia de aula efectiva se reduzca a un máximo de hasta 24 horas (artículo 69). La tabla de arriba no incluye esa reducción.</span>
+                                    </p>
+                                )}
+
+                                {protegidasValida && (
+                                    protegidas * 60 >= minimoProtegido ? (
+                                        <p className="mt-5 flex items-start gap-2 rounded-2xl bg-[#34C759]/10 p-4 text-sm text-[#1F7A38]">
+                                            <CheckCircle2 className="w-5 h-5 shrink-0" aria-hidden="true" />
+                                            <span><strong>Cumple el mínimo reservado.</strong> Se requieren al menos {formatoHoras(minimoProtegido)}.</span>
+                                        </p>
+                                    ) : (
+                                        <p className="mt-5 flex items-start gap-2 rounded-2xl bg-[#FF3B30]/10 p-4 text-sm text-[#A1271F]">
+                                            <AlertTriangle className="w-5 h-5 shrink-0" aria-hidden="true" />
+                                            <span><strong>Faltan {formatoHoras(minimoProtegido - protegidas * 60)} reservadas.</strong> El mínimo es {formatoHoras(minimoProtegido)}.</span>
+                                        </p>
+                                    )
+                                )}
 
                                 {asignadasValida && asignadas !== null && (
                                     asignadas > fila[0] ? (
@@ -259,6 +379,15 @@ export default function CalculadoraHorasDocentes() {
                                         </p>
                                     )
                                 )}
+
+                                <div className="mt-5 flex flex-wrap gap-3 print:hidden">
+                                    <PrimaryButton variant="secondary" size="sm" onClick={copiarEnlace} icon={<Link2 className="w-4 h-4" />}>
+                                        {copiado ? 'Enlace copiado' : 'Copiar enlace del cálculo'}
+                                    </PrimaryButton>
+                                    <PrimaryButton variant="secondary" size="sm" onClick={() => window.print()} icon={<Printer className="w-4 h-4" />}>
+                                        Imprimir
+                                    </PrimaryButton>
+                                </div>
                             </>
                         ) : (
                             <p className="rounded-2xl bg-[#F5F5F7] p-4 text-sm text-[#515154]">Ingrese las horas de contrato para ver el resultado.</p>
@@ -310,7 +439,7 @@ export default function CalculadoraHorasDocentes() {
                             Desde el año escolar 2019, para un contrato de 44 horas la docencia de aula no puede exceder de 28 horas y 30 minutos, excluidos los recreos: son 38 clases de 45 minutos. Para contratos menores, el máximo se calcula en la misma proporción, y la tabla oficial redondea el resultado a clases completas. Por eso la calculadora no aplica un 65 % exacto, sino los valores de la tabla.
                         </p>
                         <p>
-                            En los establecimientos con 80 % o más de alumnos prioritarios, los docentes de 1° a 4° básico tienen un tope menor: 26 horas y 15 minutos de aula en un contrato de 44 horas. Además, la Ley 21.625 exige que al menos la mitad de las horas no lectivas se destine a preparar clases y evaluar aprendizajes.
+                            En los establecimientos con 80 % o más de alumnos prioritarios, los docentes de 1° a 4° básico tienen un tope menor: 26 horas y 15 minutos de aula en un contrato de 44 horas. Al menos la mitad de las horas no lectivas se destina a preparar clases, evaluar y otras actividades relevantes que determine el director, previa consulta al Consejo de Profesores.
                         </p>
                     </div>
                 </section>

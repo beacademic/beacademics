@@ -3,7 +3,7 @@ import { openCookiePreferences } from '../lib/consent';
 import { Link } from 'react-router-dom';
 import Seo from '../components/Seo';
 import HubSpotForm, { HUBSPOT_FORMS } from '../components/HubSpotForm';
-import { INSTITUTIONAL_EMAIL, SALES_PHONE_DISPLAY, SALES_PHONE_TEL, BUSINESS_HOURS, whatsappLink } from '../config/contact';
+import { INSTITUTIONAL_EMAIL, SALES_PHONE_DISPLAY, SALES_PHONE_TEL, BUSINESS_HOURS, whatsappLink, SYNCROTIME_URL } from '../config/contact';
 import { 
     Mail, 
     Phone, 
@@ -41,7 +41,7 @@ export default function Contacto() {
                         <div className="hidden md:flex gap-6 text-[#515154]">
                             <Link to="/" className="hover:text-[#1D1D1F] transition-colors">Ecosistema</Link>
                             <Link to="/syncroedu/" className="hover:text-[#1D1D1F] transition-colors">SyncroEdu</Link>
-                            <Link to="/syncrotime/" className="hover:text-[#1D1D1F] transition-colors">SyncroTime</Link>
+                            <a href={SYNCROTIME_URL} className="hover:text-[#1D1D1F] transition-colors">SyncroTime</a>
                             <span className="text-[#1D1D1F] font-semibold border-b-2 border-[#1D1D1F] pb-0.5">Contacto</span>
                         </div>
                     </div>
@@ -58,7 +58,7 @@ export default function Contacto() {
                             items={[
                                 { label: 'Ecosistema', to: '/' },
                                 { label: 'SyncroEdu', to: '/syncroedu/' },
-                                { label: 'SyncroTime', to: '/syncrotime/' },
+                                { label: 'SyncroTime', href: SYNCROTIME_URL },
                                 { label: 'Skolvik', to: '/skolvik/' },
                             ]}
                         />

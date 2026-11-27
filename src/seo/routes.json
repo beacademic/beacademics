@@ -34,9 +34,9 @@
       "priority": "0.95"
     },
     "/syncroedu/horarios-escolares/": {
-      "title": "Software de horarios para colegios en Chile | SyncroEdu",
-      "description": "Genere el horario escolar en días, con disponibilidad docente, salas y bloques PIE, y valide la regla 65/35 de cada docente. Para colegios en Chile.",
-      "keywords": "software de horarios para colegios, horarios escolares chile, confección de horarios UTP, horario escolar 65/35, alternativa a asc horarios",
+      "title": "Generador de horarios para colegios en Chile | SyncroEdu",
+      "description": "Software generador de horarios escolares: disponibilidad docente, salas y bloques PIE, con validación de la regla 65/35. Para colegios en Chile.",
+      "keywords": "generador de horarios para colegios, software de horarios para colegios, horarios escolares chile, confección de horarios UTP, horario escolar 65/35, alternativa a asc horarios",
       "lang": "es-CL",
       "locale": "es_CL",
       "changefreq": "monthly",
@@ -77,17 +77,6 @@
       "locale": "es_CL",
       "changefreq": "monthly",
       "priority": "0.85"
-    },
-    "/syncrotime/": {
-      "title": "SyncroTime | Generador de horarios escolares sin topes",
-      "description": "Motor de optimización de horarios escolares: genere el horario con sus restricciones docentes y de salas, edítelo con detección de topes y exporte a Excel y PDF.",
-      "keywords": "generador de horarios escolares, software horarios colegios, confección de horarios escolares, horarios sin topes, programa para hacer horarios de clases, algoritmo horarios escolares, motor de optimización de horarios",
-      "lang": "es",
-      "locale": "es_ES",
-      "changefreq": "weekly",
-      "priority": "0.95",
-      "canonical": "https://syncrotime.com/es/",
-      "_comment": "La página que debe posicionar \"generador de horarios\" (ES/EN/PT) es syncrotime.com, donde está la venta. Esta landing declara canonical hacia syncrotime.com/es/ y queda fuera del sitemap."
     },
     "/skolvik/": {
       "title": "Skolvik | Plataforma Integral de Calidad Educativa",
@@ -187,6 +176,33 @@
       "changefreq": "monthly",
       "priority": "0.8"
     },
+    "/recursos/guia-horas-no-lectivas/": {
+      "title": "Horas no lectivas docentes: guía de la Ley 20.903",
+      "description": "Qué son las horas no lectivas, cuántas corresponden, el 50 % reservado para preparar y evaluar, y a qué colegios se aplica. Con fuentes oficiales.",
+      "keywords": "horas no lectivas, ley 20903, ley 20.903 horas no lectivas, actividades curriculares no lectivas",
+      "lang": "es-CL",
+      "locale": "es_CL",
+      "changefreq": "monthly",
+      "priority": "0.8"
+    },
+    "/recursos/guia-horas-pie-decreto-170/": {
+      "title": "Horas PIE y Decreto 170: guía para el horario escolar",
+      "description": "Las 3 horas del profesor de aula, las horas de apoyo por curso con y sin JEC, los cupos y el informe anual que exige el Decreto 170.",
+      "keywords": "decreto 170, horas PIE, programa de integración escolar, horas PIE jornada escolar completa",
+      "lang": "es-CL",
+      "locale": "es_CL",
+      "changefreq": "monthly",
+      "priority": "0.8"
+    },
+    "/recursos/comparativa-programas-horarios-escolares/": {
+      "title": "Programas de horarios escolares en Chile: comparativa",
+      "description": "SyncroEdu, aSc TimeTables, Peñalara GHC, Horaliza y DsHorario: cómo se usan, cómo probarlos y qué revisar antes de elegir.",
+      "keywords": "programa para hacer horarios escolares, asc horarios chile, alternativa a asc horarios, software de horarios para colegios",
+      "lang": "es-CL",
+      "locale": "es_CL",
+      "changefreq": "monthly",
+      "priority": "0.7"
+    },
     "/privacidad/": {
       "title": "Política de privacidad | BE Academic",
       "description": "Cómo BE Academic trata los datos personales de quienes visitan beacademics.com, usan el formulario de contacto o escriben por WhatsApp. Sus derechos y cómo ejercerlos.",
@@ -207,6 +223,7 @@
   "redirects": {
     "_comment": "URL antiguas que tenían tráfico en Google. GitHub Pages no tiene redirecciones de servidor: el build escribe una página con meta refresh 0 y canonical al destino.",
     "/material-gratuito/": "/recursos/calculadora-horas-docentes/",
-    "/nexus/": "/skolvik/"
+    "/nexus/": "/skolvik/",
+    "/syncrotime/": "https://syncrotime.com/es/"
   }
 }

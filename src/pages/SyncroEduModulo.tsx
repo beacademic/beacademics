@@ -171,6 +171,15 @@ export default function SyncroEduModulo({ modulo }: { modulo: ModuloSyncroEdu })
                             </Link>
                         ))}
                     </div>
+                    {modulo.slug === 'horarios-escolares' && (
+                        <Link
+                            to="/recursos/comparativa-programas-horarios-escolares/"
+                            className="mt-3 rounded-2xl bg-white border border-black/5 p-4 font-semibold hover:shadow-sm transition-all flex items-center gap-3"
+                        >
+                            <ArrowRight className="w-5 h-5 text-[#007AFF]" aria-hidden="true" />
+                            <span>Comparativa de programas para hacer horarios escolares</span>
+                        </Link>
+                    )}
                     <Link
                         to="/recursos/calculadora-horas-docentes/"
                         className="mt-3 rounded-2xl bg-white border border-black/5 p-4 font-semibold hover:shadow-sm transition-all flex items-center gap-3"

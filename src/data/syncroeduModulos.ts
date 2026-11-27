@@ -30,9 +30,9 @@ export const MODULOS: ModuloSyncroEdu[] = [
         slug: 'horarios-escolares',
         nombre: 'Horarios escolares',
         badge: 'MÓDULO · GENERACIÓN DE HORARIOS',
-        h1: 'Horarios escolares para colegios en Chile, validados contra la normativa',
+        h1: 'Generador de horarios para colegios en Chile, con validación normativa',
         intro:
-            'SyncroEdu genera el horario de su colegio respetando las variables pedagógicas y, al mismo tiempo, revisa que cada docente cumpla la proporción lectiva y no lectiva de la Ley 20.903. La UTP pasa de semanas de planillas a un horario listo en días.',
+            'SyncroEdu es un software de horarios escolares que genera el horario de su colegio respetando las variables pedagógicas y, al mismo tiempo, revisa que cada docente cumpla la proporción lectiva y no lectiva de la Ley 20.903. La UTP pasa de semanas de planillas a un horario listo en días.',
         imagen: {
             src: '/Generador.webp',
             alt: 'Pantalla de generación de horario de SyncroEdu con barra de progreso',
@@ -70,6 +70,10 @@ export const MODULOS: ModuloSyncroEdu[] = [
             {
                 q: '¿Reemplaza a Excel y a generadores como aSc Horarios?',
                 a: 'Sí. SyncroEdu une la generación de la malla horaria con la validación de las Leyes 20.903, 21.625 y 19.070 y con la gestión de reemplazos, así se evita duplicar planillas y el riesgo de error humano.',
+            },
+            {
+                q: '¿Qué datos se necesitan para generar el horario?',
+                a: 'La dotación y sus contratos, las salas, las asignaturas de cada curso y las restricciones, como la disponibilidad docente y los bloques de co-docencia PIE.',
             },
             {
                 q: '¿Cuánto se demora en tener el horario?',

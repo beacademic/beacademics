@@ -13,6 +13,21 @@ const RECURSOS = [
         texto: 'Qué es, a quién se aplica, la excepción 60/40, las horas PIE y cómo revisar la dotación del colegio.',
     },
     {
+        to: '/recursos/guia-horas-no-lectivas/',
+        titulo: 'Guía de horas no lectivas',
+        texto: 'Qué son según el Estatuto Docente, cuántas corresponden, el 50 % reservado y a qué colegios se aplica.',
+    },
+    {
+        to: '/recursos/guia-horas-pie-decreto-170/',
+        titulo: 'Guía de horas PIE (Decreto 170)',
+        texto: 'Horas de coordinación y de apoyo por curso, cupos e informe anual, y cómo llevarlas al horario.',
+    },
+    {
+        to: '/recursos/comparativa-programas-horarios-escolares/',
+        titulo: 'Comparativa de programas de horarios',
+        texto: 'Cinco alternativas para hacer el horario escolar y qué revisar antes de elegir.',
+    },
+    {
         to: '/recursos/calculadora-horas-docentes/',
         titulo: 'Calculadora de horas docentes',
         texto: 'Ingrese las horas de contrato de un docente y obtenga sus horas lectivas, recreo y horas no lectivas.',
@@ -51,7 +66,7 @@ export default function Recursos() {
         >
             <StatusBadge label="RECURSOS GRATUITOS · NORMATIVA DOCENTE" variant="primary" pulse={false} className="mb-5" />
             <h1 className="text-4xl sm:text-5xl font-bold tracking-tight leading-[1.08] mb-5 font-display" style={{ textWrap: 'balance' }}>
-                Recursos sobre la jornada docente
+                Recursos sobre jornada docente y horarios
             </h1>
             <p className="text-lg text-[#515154] max-w-3xl leading-relaxed mb-10">
                 Herramientas para directivos, jefes de UTP y docentes que necesitan revisar la proporción de horas lectivas y no lectivas de la Ley 20.903.
