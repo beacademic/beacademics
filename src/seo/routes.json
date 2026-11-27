@@ -151,6 +151,24 @@
       "changefreq": "monthly",
       "priority": "0.8"
     },
+    "/recursos/tabla-horas-lectivas-no-lectivas/": {
+      "title": "Tabla 65/35 docentes 2026: horas lectivas y no lectivas",
+      "description": "Tabla oficial de horas lectivas, recreo y horas no lectivas para contratos de 1 a 44 horas (Ley 20.903). Incluye la tabla 60/40 para alumnos prioritarios.",
+      "keywords": "tabla 65/35, tabla 65 35 docentes, tabla horas lectivas y no lectivas 2026, horas no lectivas, tabla 60 40 profesores",
+      "lang": "es-CL",
+      "locale": "es_CL",
+      "changefreq": "monthly",
+      "priority": "0.8"
+    },
+    "/recursos/conversor-horas-pedagogicas-cronologicas/": {
+      "title": "Conversor de horas pedagógicas a cronológicas",
+      "description": "Convierta horas pedagógicas (45 min) a cronológicas y al revés. Con tabla de equivalencias para 16, 20, 38, 44 horas y más, y la fórmula explicada.",
+      "keywords": "horas pedagógicas a cronológicas, horas cronológicas a pedagógicas, conversor de horas, hora pedagógica 45 minutos",
+      "lang": "es-CL",
+      "locale": "es_CL",
+      "changefreq": "monthly",
+      "priority": "0.8"
+    },
     "/privacidad/": {
       "title": "Política de privacidad | BE Academic",
       "description": "Cómo BE Academic trata los datos personales de quienes visitan beacademics.com, usan el formulario de contacto o escriben por WhatsApp. Sus derechos y cómo ejercerlos.",

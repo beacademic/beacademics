@@ -85,7 +85,21 @@
   <!-- 6. Calculadora de horas docentes (recurso gratuito) -->
   <url>
     <loc>https://beacademics.com/recursos/calculadora-horas-docentes/</loc>
-    <lastmod>2026-11-14</lastmod>
+    <lastmod>2026-11-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.80</priority>
+  </url>
+
+  <url>
+    <loc>https://beacademics.com/recursos/tabla-horas-lectivas-no-lectivas/</loc>
+    <lastmod>2026-11-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.80</priority>
+  </url>
+
+  <url>
+    <loc>https://beacademics.com/recursos/conversor-horas-pedagogicas-cronologicas/</loc>
+    <lastmod>2026-11-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.80</priority>
   </url>

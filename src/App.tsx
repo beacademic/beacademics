@@ -17,6 +17,8 @@ import Legal from './pages/Legal';
 import PrivacidadSyncroEdu from './pages/PrivacidadSyncroEdu';
 import CondicionesSyncroEdu from './pages/CondicionesSyncroEdu';
 import CalculadoraHorasDocentes from './pages/CalculadoraHorasDocentes';
+import TablaHorasDocentes from './pages/TablaHorasDocentes';
+import ConversorHoras from './pages/ConversorHoras';
 import SyncroEduModulo from './pages/SyncroEduModulo';
 import Privacidad from './pages/Privacidad';
 import Cookies from './pages/Cookies';
@@ -54,6 +56,8 @@ export default function App() {
                     <Route path="/privacidad-syncroedu" element={<PrivacidadSyncroEdu />} />
                     <Route path="/condiciones-syncroedu" element={<CondicionesSyncroEdu />} />
                     <Route path="/recursos/calculadora-horas-docentes" element={<CalculadoraHorasDocentes />} />
+                    <Route path="/recursos/tabla-horas-lectivas-no-lectivas" element={<TablaHorasDocentes />} />
+                    <Route path="/recursos/conversor-horas-pedagogicas-cronologicas" element={<ConversorHoras />} />
                     {/* URL antigua con tráfico en Google; el build también genera una página de redirección estática. */}
                     <Route path="/material-gratuito" element={<Navigate to="/recursos/calculadora-horas-docentes/" replace />} />
                     <Route path="*" element={<NotFound />} />

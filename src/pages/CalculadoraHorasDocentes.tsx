@@ -1,12 +1,13 @@
 import { useId, useState } from 'react';
-import { openCookiePreferences } from '../lib/consent';
 import { Link } from 'react-router-dom';
-import { ArrowRight, Calculator, CheckCircle2, AlertTriangle, ExternalLink } from 'lucide-react';
+import { ArrowRight, Calculator, CheckCircle2, AlertTriangle } from 'lucide-react';
 import Seo, { canonicalUrl } from '../components/Seo';
 import { PrimaryButton } from '../components/ui/PrimaryButton';
 import { StatusBadge } from '../components/ui/StatusBadge';
-import { LogoContainer } from '../components/ui/LogoContainer';
-import { TABLA_GENERAL, TABLA_PRIORITARIOS, FUENTE_TABLAS_URL, type FilaJornada } from '../data/jornadaDocente';
+import RecursoLayout from '../components/RecursoLayout';
+import TablaJornada from '../components/TablaJornada';
+import { formatoHoras } from '../lib/horas';
+import { TABLA_GENERAL, TABLA_PRIORITARIOS, type FilaJornada } from '../data/jornadaDocente';
 
 const PATH = '/recursos/calculadora-horas-docentes/';
 const pageUrl = canonicalUrl(PATH);
@@ -25,15 +26,6 @@ const REGLAS: Record<Regla, { tabla: Readonly<Record<number, FilaJornada>>; etiq
         detalle: 'Art. cuarto transitorio de la Ley 20.903. Solo para docentes de primer ciclo básico en esos establecimientos.',
     },
 };
-
-/** 1710 → "28 h 30 min" */
-function formatoHoras(minutos: number): string {
-    const total = Math.round(minutos);
-    const h = Math.floor(total / 60);
-    const m = total % 60;
-    if (h === 0) return `${m} min`;
-    return m === 0 ? `${h} h` : `${h} h ${m} min`;
-}
 
 const faqs = [
     {
@@ -104,39 +96,6 @@ const schemaBreadcrumb = {
     ],
 };
 
-function TablaJornada({ tabla, caption }: { tabla: Readonly<Record<number, FilaJornada>>; caption: string }) {
-    const filas = Object.entries(tabla)
-        .map(([contrato, fila]) => [Number(contrato), fila] as const)
-        .sort((a, b) => b[0] - a[0]);
-    return (
-        <div className="overflow-x-auto rounded-2xl border border-black/5 bg-white">
-            <table className="w-full text-sm text-left tabular-nums">
-                <caption className="sr-only">{caption}</caption>
-                <thead className="bg-[#F5F5F7] text-[#1D1D1F]">
-                    <tr>
-                        <th scope="col" className="px-4 py-3 font-semibold">Horas de contrato</th>
-                        <th scope="col" className="px-4 py-3 font-semibold">Horas lectivas (45 min)</th>
-                        <th scope="col" className="px-4 py-3 font-semibold">Docencia de aula</th>
-                        <th scope="col" className="px-4 py-3 font-semibold">Recreo</th>
-                        <th scope="col" className="px-4 py-3 font-semibold">Horas no lectivas</th>
-                    </tr>
-                </thead>
-                <tbody className="divide-y divide-black/5 text-[#515154]">
-                    {filas.map(([contrato, [lectivas, aula, recreo, noLectivas]]) => (
-                        <tr key={contrato}>
-                            <th scope="row" className="px-4 py-2 font-semibold text-[#1D1D1F]">{contrato} h</th>
-                            <td className="px-4 py-2">{lectivas}</td>
-                            <td className="px-4 py-2">{formatoHoras(aula)}</td>
-                            <td className="px-4 py-2">{formatoHoras(recreo)}</td>
-                            <td className="px-4 py-2">{formatoHoras(noLectivas)}</td>
-                        </tr>
-                    ))}
-                </tbody>
-            </table>
-        </div>
-    );
-}
-
 function Dato({ etiqueta, valor, nota }: { etiqueta: string; valor: string; nota?: string }) {
     return (
         <div className="rounded-2xl bg-[#F5F5F7] p-4">
@@ -168,35 +127,16 @@ export default function CalculadoraHorasDocentes() {
         'w-full min-h-12 rounded-xl border border-black/10 bg-white px-4 text-base text-[#1D1D1F] tabular-nums focus:outline-none focus:ring-2 focus:ring-[#007AFF]';
 
     return (
-        <div className="bg-[#F5F5F7] min-h-screen text-[#1D1D1F] font-sans selection:bg-[#007AFF] selection:text-white flex flex-col">
-            <Seo path={PATH}>
-                <script type="application/ld+json">{JSON.stringify(schemaApp)}</script>
-                <script type="application/ld+json">{JSON.stringify(schemaFaq)}</script>
-                <script type="application/ld+json">{JSON.stringify(schemaBreadcrumb)}</script>
-            </Seo>
-
-            <header className="sticky top-0 left-0 right-0 z-50 bg-[#F5F5F7]/80 backdrop-blur-[20px] border-b border-black/5">
-                <nav className="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between text-sm font-medium">
-                    <Link to="/" className="flex items-center gap-2 group transition-opacity hover:opacity-80" aria-label="BE Academic, ir al inicio">
-                        <LogoContainer className="w-9 h-9">
-                            <img src="/Logo-BE-Academic.png" width={400} height={344} alt="" className="h-4 w-auto object-contain" />
-                        </LogoContainer>
-                        <span className="text-xs font-semibold text-[#515154] group-hover:text-[#1D1D1F] transition-colors">BE Academic</span>
-                    </Link>
-                    <PrimaryButton variant="green" size="sm" to="/syncroedu/">
-                        <span className="sm:hidden">SyncroEdu</span>
-                        <span className="hidden sm:inline">Validar toda la dotación</span>
-                    </PrimaryButton>
-                </nav>
-            </header>
-
-            <main id="contenido" tabIndex={-1} className="outline-none flex-1 w-full max-w-5xl mx-auto px-4 sm:px-6 py-12 md:py-16">
-                <nav aria-label="Ruta de navegación" className="text-xs text-[#515154] mb-6">
-                    <Link to="/" className="hover:text-[#1D1D1F]">Inicio</Link>
-                    <span aria-hidden="true"> / </span>
-                    <span>Calculadora de horas docentes</span>
-                </nav>
-
+        <RecursoLayout
+            miga="Calculadora de horas docentes"
+            seo={
+                <Seo path={PATH}>
+                    <script type="application/ld+json">{JSON.stringify(schemaApp)}</script>
+                    <script type="application/ld+json">{JSON.stringify(schemaFaq)}</script>
+                    <script type="application/ld+json">{JSON.stringify(schemaBreadcrumb)}</script>
+                </Seo>
+            }
+        >
                 <StatusBadge label="RECURSO GRATUITO · NORMATIVA DOCENTE" variant="primary" pulse={false} className="mb-5" />
                 <h1 className="text-4xl sm:text-5xl font-bold tracking-tight leading-[1.08] mb-5 font-display" style={{ textWrap: 'balance' }}>
                     Calculadora de horas docentes: lectivas y no lectivas
@@ -328,7 +268,10 @@ export default function CalculadoraHorasDocentes() {
                 {/* Conversor */}
                 <section aria-labelledby={`${ids}-conv`} className="rounded-3xl bg-white border border-black/5 shadow-sm p-5 sm:p-8 mb-12">
                     <h2 id={`${ids}-conv`} className="text-xl font-bold mb-2 font-display">Conversor de horas pedagógicas a cronológicas</h2>
-                    <p className="text-sm text-[#515154] mb-5">Una hora pedagógica dura 45 minutos; una hora cronológica, 60.</p>
+                    <p className="text-sm text-[#515154] mb-5">
+                        Una hora pedagógica dura 45 minutos; una hora cronológica, 60. Para convertir en ambos sentidos y ver equivalencias, use el{' '}
+                        <Link to="/recursos/conversor-horas-pedagogicas-cronologicas/" className="underline hover:text-[#1D1D1F]">conversor de horas pedagógicas y cronológicas</Link>.
+                    </p>
                     <div className="grid gap-4 sm:grid-cols-2 items-end">
                         <div>
                             <label htmlFor={`${ids}-pedagogicas`} className="block text-sm font-semibold mb-2">Horas pedagógicas</label>
@@ -375,7 +318,8 @@ export default function CalculadoraHorasDocentes() {
                 <section className="mb-12">
                     <h2 className="text-2xl font-bold mb-2 font-display">Tabla de horas lectivas y no lectivas (65/35)</h2>
                     <p className="text-sm text-[#515154] mb-5 max-w-3xl">
-                        Distribución oficial para contratos de 1 a 44 horas, vigente desde el año escolar 2019 (arts. 69 y 80 del DFL N° 1 de 1996).
+                        Distribución oficial para contratos de 1 a 44 horas, vigente desde el año escolar 2019 (arts. 69 y 80 del DFL N° 1 de 1996).{' '}
+                        <Link to="/recursos/tabla-horas-lectivas-no-lectivas/" className="underline hover:text-[#1D1D1F]">Ver la tabla 65/35 y la tabla 60/40 en su propia página</Link>.
                     </p>
                     <TablaJornada tabla={TABLA_GENERAL} caption="Distribución de la jornada docente, regla general 65/35" />
 
@@ -411,35 +355,6 @@ export default function CalculadoraHorasDocentes() {
                         Conocer SyncroEdu
                     </PrimaryButton>
                 </section>
-
-                <p className="text-xs text-[#515154] max-w-3xl leading-relaxed">
-                    Herramienta de referencia; no reemplaza la asesoría legal. Fuente:{' '}
-                    <a href={FUENTE_TABLAS_URL} target="_blank" rel="noopener noreferrer" className="underline hover:text-[#1D1D1F] inline-flex items-center gap-1">
-                        Mineduc, Orientaciones sobre el incremento de horas no lectivas (Ley 20.903)
-                        <ExternalLink className="w-3 h-3" aria-hidden="true" />
-                    </a>
-                    . Revise si hay cambios normativos posteriores antes de tomar decisiones de contratación.
-                </p>
-            </main>
-
-            <footer className="bg-[#1C1C1E] text-[#A1A1A6] py-12 text-sm border-t border-white/10 mt-auto">
-                <div className="max-w-7xl mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-4 text-xs">
-                    <div>
-                        <p className="text-white font-semibold mb-1">BE Academic. Ecosistema Tecnológico para la Educación en Chile.</p>
-                        <p>&copy; {new Date().getFullYear()} Sociedad de Formación BE Academic Limitada. Todos los derechos reservados.</p>
-                    </div>
-                    <div className="flex flex-wrap justify-center gap-x-6 gap-y-2">
-                        <Link to="/syncroedu/" className="hover:text-white transition-colors">SyncroEdu</Link>
-                        <Link to="/syncrotime/" className="hover:text-white transition-colors">SyncroTime</Link>
-                        <Link to="/privacidad/" className="hover:text-white transition-colors">Política de privacidad</Link>
-                        <Link to="/cookies/" className="hover:text-white transition-colors">Política de cookies</Link>
-                        <button type="button" onClick={openCookiePreferences} className="hover:text-white transition-colors">Preferencias de cookies</button>
-                        <Link to="/legal/" className="hover:text-white transition-colors">Información Legal</Link>
-                        <Link to="/contacto/" className="hover:text-white transition-colors">Contacto</Link>
-                        <Link to="/" className="hover:text-white transition-colors">Inicio</Link>
-                    </div>
-                </div>
-            </footer>
-        </div>
+        </RecursoLayout>
     );
 }
