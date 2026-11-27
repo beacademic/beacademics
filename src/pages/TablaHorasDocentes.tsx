@@ -13,7 +13,7 @@ const PATH = '/recursos/tabla-horas-lectivas-no-lectivas/';
 const pageUrl = canonicalUrl(PATH);
 
 /** Contratos que se explican con frase, además de aparecer en la tabla. */
-const EJEMPLOS = [44, 37, 30];
+const EJEMPLOS = [44, 37, 33, 30, 28, 22];
 
 const faqs = [
     {
@@ -89,13 +89,14 @@ export default function TablaHorasDocentes() {
             <DescargaPlantilla />
 
             <section className="mb-12 max-w-3xl">
-                <h2 className="text-2xl font-bold mb-4 font-display">Cómo leer la tabla: ejemplos</h2>
+                <h2 className="text-2xl font-bold mb-4 font-display">¿Cuántas horas no lectivas corresponden según el contrato?</h2>
+                <p className="mb-4 text-[#515154] leading-relaxed">Ejemplos con la regla general 65/35:</p>
                 <ul className="space-y-3 text-[#515154] leading-relaxed">
                     {EJEMPLOS.map((contrato) => {
                         const [lectivas, aula, recreo, noLectivas] = TABLA_GENERAL[contrato];
                         return (
                             <li key={contrato}>
-                                <strong className="text-[#1D1D1F]">Contrato de {contrato} horas:</strong> hasta {lectivas} horas lectivas ({formatoHoras(aula)} de aula), {formatoHoras(recreo)} de recreo y {formatoHoras(noLectivas)} no lectivas.
+                                <strong className="text-[#1D1D1F]">Con {contrato} horas de contrato:</strong> {formatoHoras(noLectivas)} no lectivas, hasta {lectivas} horas lectivas ({formatoHoras(aula)} de aula) y {formatoHoras(recreo)} de recreo.
                             </li>
                         );
                     })}

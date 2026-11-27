@@ -199,9 +199,13 @@ export default function CalculadoraHorasDocentes() {
                 <p className="text-lg text-[#515154] max-w-3xl leading-relaxed mb-10">
                     Revise la carga horaria docente: ingrese las horas de contrato y obtenga el máximo de horas lectivas, la docencia de aula, el recreo y las horas no lectivas que corresponden según la proporción 65/35 de la Ley 20.903. Los valores salen de las tablas oficiales del Mineduc.
                 </p>
-                <p className="-mt-6 mb-10">
+                <p className="-mt-6 mb-10 flex flex-wrap gap-x-6 gap-y-2">
                     <Link to="/recursos/tabla-horas-lectivas-no-lectivas/" className="inline-flex items-center gap-1 font-semibold text-[#0066CC] underline underline-offset-2">
                         Ver la tabla 65/35 de horas lectivas y no lectivas
+                        <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                    </Link>
+                    <Link to="/recursos/conversor-horas-pedagogicas-cronologicas/" className="inline-flex items-center gap-1 font-semibold text-[#0066CC] underline underline-offset-2">
+                        Convertir horas pedagógicas a cronológicas
                         <ArrowRight className="w-4 h-4" aria-hidden="true" />
                     </Link>
                 </p>
@@ -409,7 +413,7 @@ export default function CalculadoraHorasDocentes() {
                     <h2 id={`${ids}-conv`} className="text-xl font-bold mb-2 font-display">Conversor de horas pedagógicas a cronológicas</h2>
                     <p className="text-sm text-[#515154] mb-5">
                         Una hora pedagógica dura 45 minutos; una hora cronológica, 60. Para convertir en ambos sentidos y ver equivalencias, use el{' '}
-                        <Link to="/recursos/conversor-horas-pedagogicas-cronologicas/" className="underline hover:text-[#1D1D1F]">conversor de horas pedagógicas y cronológicas</Link>.
+                        <Link to="/recursos/conversor-horas-pedagogicas-cronologicas/" className="underline hover:text-[#1D1D1F]">conversor de horas pedagógicas a cronológicas</Link>.
                     </p>
                     <div className="grid gap-4 sm:grid-cols-2 items-end">
                         <div>

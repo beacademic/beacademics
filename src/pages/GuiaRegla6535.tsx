@@ -31,7 +31,7 @@ const faqs = [
 const schemaArticle = {
     '@context': 'https://schema.org',
     '@type': 'Article',
-    headline: 'Regla 65/35 docente: guía de horas lectivas y no lectivas',
+    headline: 'Regla 65/35 docente: qué es y cómo se aplica (Ley 20.903)',
     inLanguage: 'es-CL',
     mainEntityOfPage: pageUrl,
     author: { '@id': 'https://beacademics.com/#organization' },
@@ -70,10 +70,13 @@ export default function GuiaRegla6535() {
             <article className="max-w-3xl mb-12 text-[#515154] leading-relaxed">
                 <StatusBadge label="GUÍA · NORMATIVA DOCENTE" variant="primary" pulse={false} className="mb-5" />
                 <h1 className="text-4xl sm:text-5xl font-bold tracking-tight leading-[1.08] mb-5 font-display text-[#1D1D1F]" style={{ textWrap: 'balance' }}>
-                    Regla 65/35 docente: guía de horas lectivas y no lectivas
+                    Regla 65/35 docente: qué es y cómo se aplica (Ley 20.903)
                 </h1>
                 <p className="text-lg">
                     La regla 65/35 es la distribución de la jornada docente que rige desde el año escolar 2019 por la Ley 20.903: la docencia de aula se limita a cerca del 65 % de las horas de contrato y el resto se destina a recreos y actividades curriculares no lectivas.
+                </p>
+                <p className="mt-4">
+                    <Link to="/recursos/tabla-horas-lectivas-no-lectivas/" className={enlace}>Ver la tabla 65/35 para contratos de 1 a 44 horas</Link>.
                 </p>
 
                 <h2 className={titulo}>Los tres tiempos de la jornada</h2>
