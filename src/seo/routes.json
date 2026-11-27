@@ -80,7 +80,7 @@
     },
     "/skolvik/": {
       "title": "Skolvik | Plataforma Integral de Calidad Educativa",
-      "description": "Skolvik es la próxima plataforma integral de calidad para colegios en Chile. Basada en los Estándares Indicativos de Desempeño: Liderazgo, Gestión Pedagógica y más.",
+      "description": "Skolvik es la próxima plataforma de calidad para colegios en Chile, basada en los Estándares Indicativos de Desempeño.",
       "ogTitle": "Skolvik | Plataforma de Calidad Educativa",
       "ogDescription": "Basada en los Estándares Indicativos de Desempeño: Liderazgo, Gestión Pedagógica, Convivencia y Recursos.",
       "keywords": "calidad educativa, estándares indicativos de desempeño, skolvik, gestión pedagógica chile, liderazgo escolar",
@@ -203,9 +203,27 @@
       "changefreq": "monthly",
       "priority": "0.7"
     },
+    "/recursos/como-hacer-horario-escolar-chile/": {
+      "title": "Cómo hacer el horario escolar en Chile: 65/35 y PIE",
+      "description": "Orden de trabajo para armar el horario de un colegio chileno: dotación, regla 65/35, bloques PIE, horas no lectivas y revisión final.",
+      "keywords": "como hacer un horario escolar, confección de horarios UTP, horario escolar chile",
+      "lang": "es-CL",
+      "locale": "es_CL",
+      "changefreq": "monthly",
+      "priority": "0.8"
+    },
+    "/recursos/estatuto-docente-jornada/": {
+      "title": "Estatuto Docente: jornada, horas de aula y no lectivas",
+      "description": "Qué fija el Estatuto Docente sobre la jornada: 44 horas, máximo de aula, horas no lectivas, diferencias por colegio y datos del contrato.",
+      "keywords": "estatuto docente, jornada docente, estatuto docente jornada, ley 19070",
+      "lang": "es-CL",
+      "locale": "es_CL",
+      "changefreq": "monthly",
+      "priority": "0.8"
+    },
     "/privacidad/": {
       "title": "Política de privacidad | BE Academic",
-      "description": "Cómo BE Academic trata los datos personales de quienes visitan beacademics.com, usan el formulario de contacto o escriben por WhatsApp. Sus derechos y cómo ejercerlos.",
+      "description": "Cómo BE Academic trata los datos personales de quienes visitan beacademics.com o nos contactan, y cómo ejercer sus derechos.",
       "lang": "es-CL",
       "locale": "es_CL",
       "changefreq": "yearly",

@@ -257,7 +257,7 @@ export default function SyncroEdu() {
             <section id="hero" className="pt-20 pb-16 md:py-24 px-6 max-w-7xl mx-auto flex flex-col lg:flex-row items-center gap-12 lg:gap-16 relative">
                 <div className="flex-1 text-center lg:text-left z-10">
                     <motion.div
-                        initial={{ opacity: 0, y: 16 }}
+                        initial={false}
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ duration: 0.6, ease: "easeOut" }}
                         className="mb-6 flex justify-center lg:justify-start"
@@ -270,7 +270,7 @@ export default function SyncroEdu() {
                     </motion.div>
 
                     <motion.h1 
-                        initial={{ opacity: 0, y: 16 }}
+                        initial={false}
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ duration: 0.6, ease: "easeOut", delay: 0.1 }}
                         className="text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight text-[#1D1D1F] leading-[1.08] mb-6 font-display"
@@ -280,7 +280,7 @@ export default function SyncroEdu() {
                     </motion.h1>
 
                     <motion.p 
-                        initial={{ opacity: 0, y: 16 }}
+                        initial={false}
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ duration: 0.6, ease: "easeOut", delay: 0.2 }}
                         className="text-lg md:text-xl text-[#515154] max-w-2xl mx-auto lg:mx-0 mb-8 leading-relaxed font-normal"
@@ -289,7 +289,7 @@ export default function SyncroEdu() {
                     </motion.p>
 
                     <motion.div 
-                        initial={{ opacity: 0, y: 16 }}
+                        initial={false}
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ duration: 0.6, ease: "easeOut", delay: 0.3 }}
                         className="flex flex-col sm:flex-row items-center lg:items-start gap-4 justify-center lg:justify-start"
@@ -324,7 +324,7 @@ export default function SyncroEdu() {
                     </button>
 
                     <motion.div 
-                        initial={{ opacity: 0 }}
+                        initial={false}
                         animate={{ opacity: 1 }}
                         transition={{ duration: 0.6, delay: 0.4 }}
                         className="flex flex-wrap items-center gap-x-6 gap-y-2 mt-8 text-xs text-[#515154] justify-center lg:justify-start font-medium"
@@ -335,7 +335,7 @@ export default function SyncroEdu() {
                     </motion.div>
 
                     <motion.p
-                        initial={{ opacity: 0 }}
+                        initial={false}
                         animate={{ opacity: 1 }}
                         transition={{ duration: 0.6, delay: 0.5 }}
                         className="mt-6 text-sm text-[#515154] max-w-2xl mx-auto lg:mx-0 leading-relaxed"
@@ -351,7 +351,7 @@ export default function SyncroEdu() {
                 </div>
                 
                 <motion.div 
-                    initial={{ opacity: 0, scale: 0.96 }}
+                    initial={false}
                     animate={{ opacity: 1, scale: 1 }}
                     transition={{ duration: 0.8, ease: "easeOut", delay: 0.2 }}
                     className="flex-1 w-full max-w-2xl"
@@ -371,6 +371,8 @@ export default function SyncroEdu() {
                         <div className="rounded-2xl overflow-hidden border border-black/5 bg-white relative">
                             <img 
                                 src="/Dashboard.webp" 
+                                srcSet="/Dashboard-800.webp 800w, /Dashboard-1200.webp 1200w, /Dashboard.webp 1600w"
+                                sizes="(min-width: 1024px) 640px, 100vw"
                                 alt="Centro de Mando de SyncroEdu: continuidad del aula, mapa de disponibilidad docente e indicadores de dotación" 
                                 width={1600}
                                 height={1231}

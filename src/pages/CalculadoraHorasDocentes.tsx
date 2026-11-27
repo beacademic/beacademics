@@ -5,6 +5,7 @@ import Seo, { canonicalUrl } from '../components/Seo';
 import { PrimaryButton } from '../components/ui/PrimaryButton';
 import { StatusBadge } from '../components/ui/StatusBadge';
 import RecursoLayout from '../components/RecursoLayout';
+import DescargaPlantilla from '../components/DescargaPlantilla';
 import TablaJornada from '../components/TablaJornada';
 import { formatoHoras } from '../lib/horas';
 import { TABLA_GENERAL, TABLA_PRIORITARIOS, type FilaJornada } from '../data/jornadaDocente';
@@ -197,6 +198,12 @@ export default function CalculadoraHorasDocentes() {
                 </h1>
                 <p className="text-lg text-[#515154] max-w-3xl leading-relaxed mb-10">
                     Revise la carga horaria docente: ingrese las horas de contrato y obtenga el máximo de horas lectivas, la docencia de aula, el recreo y las horas no lectivas que corresponden según la proporción 65/35 de la Ley 20.903. Los valores salen de las tablas oficiales del Mineduc.
+                </p>
+                <p className="-mt-6 mb-10">
+                    <Link to="/recursos/tabla-horas-lectivas-no-lectivas/" className="inline-flex items-center gap-1 font-semibold text-[#0066CC] underline underline-offset-2">
+                        Ver la tabla 65/35 de horas lectivas y no lectivas
+                        <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                    </Link>
                 </p>
 
                 {/* Calculadora */}
@@ -394,6 +401,8 @@ export default function CalculadoraHorasDocentes() {
                         )}
                     </div>
                 </section>
+
+            <DescargaPlantilla />
 
                 {/* Conversor */}
                 <section aria-labelledby={`${ids}-conv`} className="rounded-3xl bg-white border border-black/5 shadow-sm p-5 sm:p-8 mb-12">

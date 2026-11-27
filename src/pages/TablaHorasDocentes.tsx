@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 import { ArrowRight, Calculator } from 'lucide-react';
 import Seo, { canonicalUrl } from '../components/Seo';
 import RecursoLayout from '../components/RecursoLayout';
+import DescargaPlantilla from '../components/DescargaPlantilla';
 import TablaJornada from '../components/TablaJornada';
 import { PrimaryButton } from '../components/ui/PrimaryButton';
 import { StatusBadge } from '../components/ui/StatusBadge';
@@ -84,6 +85,8 @@ export default function TablaHorasDocentes() {
                 </p>
                 <TablaJornada tabla={TABLA_GENERAL} caption="Distribución de la jornada docente, regla general 65/35" />
             </section>
+
+            <DescargaPlantilla />
 
             <section className="mb-12 max-w-3xl">
                 <h2 className="text-2xl font-bold mb-4 font-display">Cómo leer la tabla: ejemplos</h2>

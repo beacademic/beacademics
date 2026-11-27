@@ -133,7 +133,7 @@ export default function Home() {
             {/* Hero Section */}
             <section className="pt-36 pb-20 px-6 max-w-5xl mx-auto text-center flex flex-col items-center">
                 <motion.div
-                    initial={{ opacity: 0, y: 15 }}
+                    initial={false}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ type: 'spring', stiffness: 380, damping: 28 }}
                     className="mb-6"
@@ -146,19 +146,19 @@ export default function Home() {
                 </motion.div>
 
                 <motion.h1 
-                    initial={{ opacity: 0, y: 20 }}
+                    initial={false}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ type: 'spring', stiffness: 380, damping: 28, delay: 0.05 }}
                     className="text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight text-[#1D1D1F] leading-[1.08] mb-6"
                 >
-                    Software para que su colegio funcione{' '}
+                    Software para colegios en Chile{' '}
                     <span className="bg-gradient-to-r from-[#007AFF] to-[#5856D6] bg-clip-text text-transparent">
-                        con más orden y más tranquilidad.
+                        con más orden y tranquilidad.
                     </span>
                 </motion.h1>
 
                 <motion.p 
-                    initial={{ opacity: 0, y: 20 }}
+                    initial={false}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ type: 'spring', stiffness: 380, damping: 28, delay: 0.1 }}
                     className="text-lg sm:text-xl text-[#515154] max-w-3xl mb-10 leading-relaxed font-normal"
@@ -167,7 +167,7 @@ export default function Home() {
                 </motion.p>
 
                 <motion.div 
-                    initial={{ opacity: 0, y: 20 }}
+                    initial={false}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ type: 'spring', stiffness: 380, damping: 28, delay: 0.15 }}
                     className="flex flex-col sm:flex-row items-center gap-4 w-full sm:w-auto"
@@ -190,7 +190,7 @@ export default function Home() {
                 </motion.div>
 
                 <motion.p
-                    initial={{ opacity: 0 }}
+                    initial={false}
                     animate={{ opacity: 1 }}
                     transition={{ duration: 0.6, delay: 0.3 }}
                     className="mt-8 text-sm text-[#515154]"

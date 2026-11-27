@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 import Seo, { canonicalUrl } from '../components/Seo';
 import RecursoLayout from '../components/RecursoLayout';
+import DescargaPlantilla from '../components/DescargaPlantilla';
 import { StatusBadge } from '../components/ui/StatusBadge';
 
 const PATH = '/recursos/';
@@ -26,6 +27,16 @@ const RECURSOS = [
         to: '/recursos/comparativa-programas-horarios-escolares/',
         titulo: 'Comparativa de programas de horarios',
         texto: 'Cinco alternativas para hacer el horario escolar y qué revisar antes de elegir.',
+    },
+    {
+        to: '/recursos/como-hacer-horario-escolar-chile/',
+        titulo: 'Guía para hacer el horario escolar',
+        texto: 'Pasos para armar el horario con la regla 65/35 y los bloques PIE, con plantilla de dotación.',
+    },
+    {
+        to: '/recursos/estatuto-docente-jornada/',
+        titulo: 'Estatuto Docente: la jornada',
+        texto: 'Máximos de jornada y de aula, horas no lectivas y diferencias según el tipo de establecimiento.',
     },
     {
         to: '/recursos/calculadora-horas-docentes/',
@@ -85,6 +96,7 @@ export default function Recursos() {
                     </li>
                 ))}
             </ul>
+            <DescargaPlantilla />
         </RecursoLayout>
     );
 }
