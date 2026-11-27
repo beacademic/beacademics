@@ -22,6 +22,7 @@ import Recursos from './pages/Recursos';
 import GuiaRegla6535 from './pages/GuiaRegla6535';
 import GuiaHorasNoLectivas from './pages/GuiaHorasNoLectivas';
 import GuiaHorasPie from './pages/GuiaHorasPie';
+import GuiaCodocencia from './pages/GuiaCodocencia';
 import GuiaHorarioChile from './pages/GuiaHorarioChile';
 import GuiaJornadaEstatuto from './pages/GuiaJornadaEstatuto';
 import ComparativaHorarios from './pages/ComparativaHorarios';
@@ -65,6 +66,7 @@ export default function App() {
                     <Route path="/recursos/guia-regla-65-35" element={<GuiaRegla6535 />} />
                     <Route path="/recursos/guia-horas-no-lectivas" element={<GuiaHorasNoLectivas />} />
                     <Route path="/recursos/guia-horas-pie-decreto-170" element={<GuiaHorasPie />} />
+                    <Route path="/recursos/guia-codocencia-pie" element={<GuiaCodocencia />} />
                     <Route path="/recursos/como-hacer-horario-escolar-chile" element={<GuiaHorarioChile />} />
                     <Route path="/recursos/estatuto-docente-jornada" element={<GuiaJornadaEstatuto />} />
                     <Route path="/recursos/comparativa-programas-horarios-escolares" element={<ComparativaHorarios />} />

@@ -24,6 +24,11 @@ const RECURSOS = [
         texto: 'Horas de coordinación y de apoyo por curso, cupos e informe anual, y cómo llevarlas al horario.',
     },
     {
+        to: '/recursos/guia-codocencia-pie/',
+        titulo: 'Guía de codocencia',
+        texto: 'Los enfoques de co-enseñanza, las 3 horas de trabajo colaborativo del PIE y cómo ubicarlas en el horario.',
+    },
+    {
         to: '/recursos/comparativa-programas-horarios-escolares/',
         titulo: 'Comparativa de programas de horarios',
         texto: 'Cinco alternativas para hacer el horario escolar y qué revisar antes de elegir.',

@@ -58,6 +58,8 @@ export default function GuiaHorasPie() {
                 <p>
                     El artículo 86 letra b) exige que el programa de integración escolar contemple la asignación de 3 horas cronológicas para los profesores de educación regular, destinadas a planificar, evaluar y hacer seguimiento del programa, involucrando a la familia. Sobre cómo se imputan en la jornada, vea la{' '}
                     <Link to="/recursos/guia-regla-65-35/" className={enlace}>guía de la regla 65/35</Link>.
+                    {' '}Para organizar ese trabajo conjunto, vea la{' '}
+                    <Link to="/recursos/guia-codocencia-pie/" className={enlace}>guía de codocencia</Link>.
                 </p>
 
                 <h2 className={titulo}>Apoyo especializado por curso</h2>

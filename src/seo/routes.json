@@ -194,6 +194,15 @@
       "changefreq": "monthly",
       "priority": "0.8"
     },
+    "/recursos/guia-codocencia-pie/": {
+      "title": "Codocencia en el PIE: enfoques y horas de colaboración",
+      "description": "Qué es la codocencia o co-enseñanza, sus cuatro enfoques según el Mineduc, las 3 horas de trabajo colaborativo del PIE y cómo llevarlas al horario.",
+      "keywords": "codocencia, co-docencia, coenseñanza PIE, trabajo colaborativo PIE, decreto 170 horas colaborativas",
+      "lang": "es-CL",
+      "locale": "es_CL",
+      "changefreq": "monthly",
+      "priority": "0.8"
+    },
     "/recursos/comparativa-programas-horarios-escolares/": {
       "title": "Programas de horarios escolares en Chile: comparativa",
       "description": "SyncroEdu, aSc TimeTables, Peñalara GHC, Horaliza y DsHorario: cómo se usan, cómo probarlos y qué revisar antes de elegir.",
