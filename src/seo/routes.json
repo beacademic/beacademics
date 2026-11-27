@@ -143,8 +143,8 @@
       "priority": "0.4"
     },
     "/recursos/calculadora-horas-docentes/": {
-      "title": "Calculadora de horas docentes: lectivas y no lectivas (65/35)",
-      "description": "Calcule las horas lectivas, no lectivas y el recreo de un docente según su contrato, con la tabla oficial 65/35 del Mineduc. Gratis y con la tabla completa.",
+      "title": "Calculadora de horas lectivas y no lectivas 2026 (65/35)",
+      "description": "Ingrese las horas de contrato y vea las horas lectivas, el recreo y las no lectivas según la tabla oficial 65/35 del Mineduc. Gratis y sin registro.",
       "keywords": "calculadora docente, calculadora de horas docentes, horas lectivas y no lectivas, tabla horas lectivas y no lectivas, proporción 65/35, horas pedagógicas a cronológicas, ley 20.903",
       "lang": "es-CL",
       "locale": "es_CL",
@@ -168,6 +168,15 @@
       "locale": "es_CL",
       "changefreq": "monthly",
       "priority": "0.8"
+    },
+    "/recursos/": {
+      "title": "Recursos sobre horas docentes y regla 65/35 | BE Academic",
+      "description": "Calculadora de horas docentes, tabla 65/35 de horas lectivas y no lectivas y conversor de horas pedagógicas. Herramientas gratuitas para colegios.",
+      "keywords": "recursos para UTP, horas docentes, regla 65/35, ley 20.903",
+      "lang": "es-CL",
+      "locale": "es_CL",
+      "changefreq": "monthly",
+      "priority": "0.7"
     },
     "/privacidad/": {
       "title": "Política de privacidad | BE Academic",

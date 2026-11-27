@@ -7,7 +7,15 @@ import { openCookiePreferences } from '../lib/consent';
 import { FUENTE_TABLAS_URL } from '../data/jornadaDocente';
 
 /** Armazón de las páginas de /recursos/: cabecera, ruta de navegación, fuente oficial y pie. */
-export default function RecursoLayout({ miga, seo, children }: { miga: string; seo: ReactNode; children: ReactNode }) {
+interface RecursoLayoutProps {
+    miga: string;
+    seo: ReactNode;
+    /** La propia página /recursos/ no se enlaza a sí misma en la ruta de navegación. */
+    esIndice?: boolean;
+    children: ReactNode;
+}
+
+export default function RecursoLayout({ miga, seo, esIndice = false, children }: RecursoLayoutProps) {
     return (
         <div className="bg-[#F5F5F7] min-h-screen text-[#1D1D1F] font-sans selection:bg-[#007AFF] selection:text-white flex flex-col">
             {seo}
@@ -31,6 +39,12 @@ export default function RecursoLayout({ miga, seo, children }: { miga: string; s
                 <nav aria-label="Ruta de navegación" className="text-xs text-[#515154] mb-6">
                     <Link to="/" className="hover:text-[#1D1D1F]">Inicio</Link>
                     <span aria-hidden="true"> / </span>
+                    {!esIndice && (
+                        <>
+                            <Link to="/recursos/" className="hover:text-[#1D1D1F]">Recursos</Link>
+                            <span aria-hidden="true"> / </span>
+                        </>
+                    )}
                     <span>{miga}</span>
                 </nav>
 

@@ -1,0 +1,70 @@
+import { Link } from 'react-router-dom';
+import { ArrowRight } from 'lucide-react';
+import Seo, { canonicalUrl } from '../components/Seo';
+import RecursoLayout from '../components/RecursoLayout';
+import { StatusBadge } from '../components/ui/StatusBadge';
+
+const PATH = '/recursos/';
+
+const RECURSOS = [
+    {
+        to: '/recursos/calculadora-horas-docentes/',
+        titulo: 'Calculadora de horas docentes',
+        texto: 'Ingrese las horas de contrato de un docente y obtenga sus horas lectivas, recreo y horas no lectivas.',
+    },
+    {
+        to: '/recursos/tabla-horas-lectivas-no-lectivas/',
+        titulo: 'Tabla 65/35 de horas lectivas y no lectivas',
+        texto: 'La distribución oficial para contratos de 1 a 44 horas, junto con la tabla 60/40 para alumnos prioritarios.',
+    },
+    {
+        to: '/recursos/conversor-horas-pedagogicas-cronologicas/',
+        titulo: 'Conversor de horas pedagógicas y cronológicas',
+        texto: 'Convierta horas de 45 minutos a horas de reloj, y al revés, con una tabla de equivalencias.',
+    },
+];
+
+const schemaBreadcrumb = {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Inicio', item: canonicalUrl('/') },
+        { '@type': 'ListItem', position: 2, name: 'Recursos', item: canonicalUrl(PATH) },
+    ],
+};
+
+export default function Recursos() {
+    return (
+        <RecursoLayout
+            miga="Recursos"
+            esIndice
+            seo={
+                <Seo path={PATH}>
+                    <script type="application/ld+json">{JSON.stringify(schemaBreadcrumb)}</script>
+                </Seo>
+            }
+        >
+            <StatusBadge label="RECURSOS GRATUITOS · NORMATIVA DOCENTE" variant="primary" pulse={false} className="mb-5" />
+            <h1 className="text-4xl sm:text-5xl font-bold tracking-tight leading-[1.08] mb-5 font-display" style={{ textWrap: 'balance' }}>
+                Recursos sobre la jornada docente
+            </h1>
+            <p className="text-lg text-[#515154] max-w-3xl leading-relaxed mb-10">
+                Herramientas para directivos, jefes de UTP y docentes que necesitan revisar la proporción de horas lectivas y no lectivas de la Ley 20.903.
+            </p>
+            <ul className="grid gap-4 md:grid-cols-3 mb-12">
+                {RECURSOS.map((recurso) => (
+                    <li key={recurso.to}>
+                        <Link to={recurso.to} className="flex h-full flex-col rounded-3xl bg-white border border-black/5 p-6 shadow-sm hover:shadow-md transition-shadow">
+                            <h2 className="text-lg font-bold mb-2 font-display">{recurso.titulo}</h2>
+                            <p className="text-sm text-[#515154] leading-relaxed mb-4">{recurso.texto}</p>
+                            <span className="mt-auto inline-flex items-center gap-1 text-sm font-semibold text-[#0066CC]">
+                                Abrir
+                                <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                            </span>
+                        </Link>
+                    </li>
+                ))}
+            </ul>
+        </RecursoLayout>
+    );
+}

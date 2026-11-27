@@ -44,7 +44,8 @@ const schemaBreadcrumb = {
     '@type': 'BreadcrumbList',
     itemListElement: [
         { '@type': 'ListItem', position: 1, name: 'Inicio', item: canonicalUrl('/') },
-        { '@type': 'ListItem', position: 2, name: 'Tabla de horas lectivas y no lectivas', item: pageUrl },
+        { '@type': 'ListItem', position: 2, name: 'Recursos', item: canonicalUrl('/recursos/') },
+        { '@type': 'ListItem', position: 3, name: 'Tabla de horas lectivas y no lectivas', item: pageUrl },
     ],
 };
 

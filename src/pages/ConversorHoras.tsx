@@ -52,7 +52,8 @@ const schemaBreadcrumb = {
     '@type': 'BreadcrumbList',
     itemListElement: [
         { '@type': 'ListItem', position: 1, name: 'Inicio', item: canonicalUrl('/') },
-        { '@type': 'ListItem', position: 2, name: 'Conversor de horas pedagógicas y cronológicas', item: pageUrl },
+        { '@type': 'ListItem', position: 2, name: 'Recursos', item: canonicalUrl('/recursos/') },
+        { '@type': 'ListItem', position: 3, name: 'Conversor de horas pedagógicas y cronológicas', item: pageUrl },
     ],
 };
 

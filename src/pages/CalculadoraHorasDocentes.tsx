@@ -92,7 +92,8 @@ const schemaBreadcrumb = {
     '@type': 'BreadcrumbList',
     itemListElement: [
         { '@type': 'ListItem', position: 1, name: 'Inicio', item: canonicalUrl('/') },
-        { '@type': 'ListItem', position: 2, name: 'Calculadora de horas docentes', item: pageUrl },
+        { '@type': 'ListItem', position: 2, name: 'Recursos', item: canonicalUrl('/recursos/') },
+        { '@type': 'ListItem', position: 3, name: 'Calculadora de horas docentes', item: pageUrl },
     ],
 };
 
