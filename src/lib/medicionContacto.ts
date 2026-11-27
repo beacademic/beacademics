@@ -19,6 +19,11 @@ function push(event: string, params: Record<string, string> = {}): void {
     window.dataLayer?.push({ event, ...params });
 }
 
+/** Reproducción de un video del sitio. Igual que los contactos, solo se envía con consentimiento. */
+export function medirVideo(videoId: string): void {
+    push('ver_video', { video_id: videoId });
+}
+
 /** Empieza a escuchar envíos de formulario y clics de contacto. Devuelve cómo dejar de hacerlo. */
 export function watchContacts(): () => void {
     const onSubmit = (event: Event) => {

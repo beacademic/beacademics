@@ -33,10 +33,31 @@ import { PrimaryButton } from '../components/ui/PrimaryButton';
 import { StatusBadge } from '../components/ui/StatusBadge';
 import { LogoContainer } from '../components/ui/LogoContainer';
 import MobileMenu from '../components/MobileMenu';
+import VideoYouTube, { type Video } from '../components/VideoYouTube';
 import Seo, { canonicalUrl } from '../components/Seo';
 import HubSpotForm, { HUBSPOT_FORMS } from '../components/HubSpotForm';
 import { MODULOS } from '../data/syncroeduModulos';
 import { BUSINESS_HOURS, SALES_EMAIL, SALES_PHONE_DISPLAY, SALES_PHONE_TEL, whatsappLink, SYNCROTIME_URL } from '../config/contact';
+
+const VIDEO: Video = {
+    id: 'q4bX3QFBd3Q',
+    titulo: 'SyncroEdu: horarios escolares y regla 65/35 para colegios en Chile',
+    duracion: '1 min',
+    portada: { src: '/Generador.webp', width: 1600, height: 880 },
+};
+
+const schemaVideo = {
+    '@context': 'https://schema.org',
+    '@type': 'VideoObject',
+    name: VIDEO.titulo,
+    description: 'SyncroEdu genera el horario escolar, revisa la proporción 65/35 (Ley 20.903) y las horas PIE (Decreto 170) y gestiona los reemplazos docentes.',
+    thumbnailUrl: `https://i.ytimg.com/vi/${VIDEO.id}/hqdefault.jpg`,
+    uploadDate: '2026-11-27T10:09:03-08:00',
+    duration: 'PT59S',
+    embedUrl: `https://www.youtube-nocookie.com/embed/${VIDEO.id}`,
+    inLanguage: 'es-CL',
+    publisher: { '@id': 'https://beacademics.com/#organization' },
+};
 
 const UrgencyBar = () => {
     const [isVisible, setIsVisible] = useState(true);
@@ -154,6 +175,7 @@ export default function SyncroEdu() {
                 <link rel="alternate" hrefLang="x-default" href={pageUrl} />
 
                 {/* JSON-LD */}
+                <script type="application/ld+json">{JSON.stringify(schemaVideo)}</script>
                 <script type="application/ld+json">
                     {JSON.stringify(schemaData)}
                 </script>
@@ -293,6 +315,14 @@ export default function SyncroEdu() {
                         </PrimaryButton>
                     </motion.div>
 
+                    <button
+                        type="button"
+                        onClick={() => scrollToId('video')}
+                        className="touch-target mt-4 text-sm font-semibold text-[#0066CC] hover:underline underline-offset-2 cursor-pointer"
+                    >
+                        Ver el video (1 min)
+                    </button>
+
                     <motion.div 
                         initial={{ opacity: 0 }}
                         animate={{ opacity: 1 }}
@@ -400,6 +430,14 @@ export default function SyncroEdu() {
                         </div>
                     </div>
                 </div>
+            </section>
+
+            {/* Video del producto */}
+            <section id="video" aria-labelledby="video-titulo" className="px-6 max-w-4xl mx-auto mb-8 scroll-mt-24">
+                <h2 id="video-titulo" className="text-2xl md:text-3xl font-bold tracking-tight text-[#1D1D1F] mb-6 text-center font-display">
+                    Vea SyncroEdu en un minuto
+                </h2>
+                <VideoYouTube video={VIDEO} />
             </section>
 
             {/* SECCIÓN 4 — PROBLEMA / VULNERABILIDADES */}

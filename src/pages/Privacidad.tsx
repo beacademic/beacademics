@@ -53,6 +53,13 @@ const TRATAMIENTOS: Tratamiento[] = [
         conservacion: 'La duración de las cookies (de 90 días a 13 meses); ver Política de cookies',
     },
     {
+        finalidad: 'Mostrar un video del sitio cuando usted lo reproduce',
+        datos: 'Dirección IP, datos del navegador y de la reproducción',
+        base: 'Su consentimiento, al pulsar reproducir después del aviso',
+        destinatarios: 'YouTube (Google)',
+        conservacion: 'Según las condiciones de Google',
+    },
+    {
         finalidad: 'Atender sus derechos y defender los nuestros ante reclamos',
         datos: 'Los datos de su solicitud y de nuestra respuesta',
         base: 'Obligación legal y defensa de derechos',
@@ -65,7 +72,7 @@ export default function Privacidad() {
     return (
         <>
             <Seo path="/privacidad/" />
-            <PoliticaLayout titulo="Política de privacidad del sitio web" actualizacion="18 de noviembre de 2026 · versión 2.0">
+            <PoliticaLayout titulo="Política de privacidad del sitio web" actualizacion="27 de noviembre de 2026 · versión 2.1">
                 <p>
                     Esta política explica cómo <strong>BE Academic</strong> trata los datos personales de quienes visitan <strong>beacademics.com</strong>,
                     escriben a nuestro equipo o solicitan una demostración. Se rige por la Ley N° 19.628 sobre protección de la vida privada y, desde su entrada
@@ -142,6 +149,7 @@ export default function Privacidad() {
                     <li><strong>HubSpot, Inc.</strong>: formulario de contacto y registro de contactos comerciales.</li>
                     <li><strong>GitHub, Inc.</strong> y <strong>Cloudflare, Inc.</strong>: alojamiento del sitio, red de distribución y seguridad.</li>
                     <li><strong>Google LLC</strong>: Google Tag Manager, Google Analytics y Google Ads, únicamente si usted acepta las cookies correspondientes.</li>
+                    <li><strong>YouTube (Google LLC)</strong>: solo si usted reproduce un video del sitio.</li>
                     <li><strong>WhatsApp / Meta Platforms, Inc.</strong>: solo si usted nos escribe por ese canal.</li>
                 </ul>
                 <p>
@@ -153,7 +161,7 @@ export default function Privacidad() {
                 <p>
                     Los proveedores indicados tratan datos principalmente en <strong>Estados Unidos</strong>, fuera de Chile. Esas transferencias se rigen por
                     los acuerdos de tratamiento de datos y las cláusulas contractuales de transferencia que cada proveedor ofrece, y por las garantías que
-                    establece la ley chilena. Si no desea que sus datos de navegación lleguen a Google, rechace las cookies de análisis y de marketing.
+                    establece la ley chilena. Si no desea que sus datos de navegación lleguen a Google, rechace las cookies de análisis y de marketing y no reproduzca los videos de YouTube.
                 </p>
 
                 <h2>7. Sus derechos</h2>

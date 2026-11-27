@@ -63,7 +63,7 @@ export default function Cookies() {
     return (
         <>
             <Seo path="/cookies/" />
-            <PoliticaLayout titulo="Política de cookies" actualizacion="18 de noviembre de 2026 · versión 2.0">
+            <PoliticaLayout titulo="Política de cookies" actualizacion="27 de noviembre de 2026 · versión 2.1">
                 <p>
                     Esta política explica qué cookies y tecnologías similares usa <strong>beacademics.com</strong>, para qué sirven y cómo puede aceptarlas,
                     rechazarlas o cambiar su decisión. Complementa la <Link to="/privacidad/">Política de privacidad</Link>. Se rige por la Ley N° 19.628 y, desde
@@ -110,7 +110,7 @@ export default function Cookies() {
                     <a href="https://policies.google.com/technologies/cookies?hl=es" target="_blank" rel="noopener noreferrer">policies.google.com/technologies/cookies</a>.
                 </p>
 
-                <h2>3. Otros servicios que no usan cookies en este sitio</h2>
+                <h2>3. Otros servicios de terceros</h2>
                 <ul>
                     <li>
                         <strong>Formulario de contacto (HubSpot).</strong> Al llegar al formulario, el navegador se conecta a servidores de HubSpot (Estados
@@ -125,6 +125,14 @@ export default function Cookies() {
                         <strong>Tipografías.</strong> Se sirven desde nuestro propio dominio; no se conecta con Google Fonts.
                     </li>
                 </ul>
+
+                <h3>Video de YouTube (solo si lo reproduce)</h3>
+                <p>
+                    La página de SyncroEdu muestra una portada propia. Solo cuando usted pulsa reproducir, su navegador se conecta con YouTube (Google) en el
+                    dominio youtube-nocookie.com. YouTube recibe su dirección IP y datos del navegador y puede guardar cookies o datos en su equipo, según sus{' '}
+                    <a href="https://policies.google.com/privacy?hl=es" target="_blank" rel="noopener noreferrer">condiciones de privacidad</a>. Si no reproduce el
+                    video, esa conexión no ocurre. Puede borrar lo guardado desde la configuración de su navegador.
+                </p>
 
                 <h2>4. Cómo cambiar o retirar su consentimiento</h2>
                 <ul>

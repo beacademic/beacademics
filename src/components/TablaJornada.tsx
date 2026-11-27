@@ -12,8 +12,8 @@ export default function TablaJornada({ tabla, caption }: { tabla: Readonly<Recor
                 <thead className="bg-[#F5F5F7] text-[#1D1D1F]">
                     <tr>
                         <th scope="col" className="px-4 py-3 font-semibold">Horas de contrato</th>
-                        <th scope="col" className="px-4 py-3 font-semibold">Horas lectivas (45 min)</th>
-                        <th scope="col" className="px-4 py-3 font-semibold">Docencia de aula</th>
+                        <th scope="col" className="px-4 py-3 font-semibold">Horas lectivas (Pedagógicas)</th>
+                        <th scope="col" className="px-4 py-3 font-semibold">Docencia de aula (Cronológica)</th>
                         <th scope="col" className="px-4 py-3 font-semibold">Recreo</th>
                         <th scope="col" className="px-4 py-3 font-semibold">Horas no lectivas</th>
                     </tr>
