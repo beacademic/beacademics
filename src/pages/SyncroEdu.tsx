@@ -59,13 +59,14 @@ const schemaVideo = {
     publisher: { '@id': 'https://beacademics.com/#organization' },
 };
 
+declare const __BUILD_DATE__: string;
+
 const UrgencyBar = () => {
     const [isVisible, setIsVisible] = useState(true);
-    // La fecha se lee después de montar: el HTML se prerenderiza en el build y no debe
-    // depender del mes en que se compiló (evita diferencias al hidratar).
-    const [today, setToday] = useState<Date | null>(null);
+    // Se parte de la fecha de compilación para que el aviso venga en el HTML prerenderizado (sin saltos de
+    // diseño ni diferencias al hidratar) y al montar se actualiza con la fecha real del visitante.
+    const [today, setToday] = useState(() => new Date(`${__BUILD_DATE__}T12:00:00`));
     useEffect(() => setToday(new Date()), []);
-    if (!today) return null;
     const month = today.getMonth() + 1;
     const isUrgency = (month >= 7 || month <= 3);
     const isYearEnd = month >= 7;
