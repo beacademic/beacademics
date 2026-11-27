@@ -72,12 +72,12 @@ export function readConsent(): StoredConsent | null {
     }
 }
 
-function gtmLoaded(): boolean {
+export function isGtmLoaded(): boolean {
     return !!document.querySelector('script[src*="googletagmanager.com/gtm.js"]');
 }
 
 function loadGtm(): void {
-    if (gtmLoaded()) return;
+    if (isGtmLoaded()) return;
     window.dataLayer = window.dataLayer || [];
     window.dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
     const script = document.createElement('script');
@@ -150,7 +150,7 @@ export function saveConsent(choice: ConsentChoice): void {
     const reduced =
         !!previous && ((previous.analytics && !choice.analytics) || (previous.marketing && !choice.marketing));
     applyConsent(choice);
-    if (reduced && gtmLoaded()) {
+    if (reduced && isGtmLoaded()) {
         clearGoogleCookies();
         window.location.reload();
     }

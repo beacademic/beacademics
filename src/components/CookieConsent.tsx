@@ -2,6 +2,7 @@ import { useCallback, useEffect, useId, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Cookie, X } from 'lucide-react';
 import { OPEN_PREFERENCES_EVENT, readConsent, saveConsent, type ConsentChoice } from '../lib/consent';
+import { watchContacts } from '../lib/medicionContacto';
 
 /**
  * Aviso de cookies: banner no bloqueante (el sitio se puede usar sin responder), con "Aceptar todas" y
@@ -65,6 +66,8 @@ export default function CookieConsent() {
         if (stored) setChoice({ analytics: stored.analytics, marketing: stored.marketing });
         setMounted(true);
     }, []);
+
+    useEffect(() => watchContacts(), []);
 
     const openPreferences = useCallback(() => {
         const stored = readConsent();
