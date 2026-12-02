@@ -1,8 +1,7 @@
 import { Link } from 'react-router-dom';
-import { ArrowRight } from 'lucide-react';
 import Seo, { canonicalUrl } from '../components/Seo';
 import RecursoLayout from '../components/RecursoLayout';
-import { PrimaryButton } from '../components/ui/PrimaryButton';
+import CtaDotacion from '../components/CtaDotacion';
 import { StatusBadge } from '../components/ui/StatusBadge';
 import { TABLA_GENERAL, TABLA_PRIORITARIOS } from '../data/jornadaDocente';
 import { formatoHoras } from '../lib/horas';
@@ -130,15 +129,11 @@ export default function GuiaRegla6535() {
                 </div>
             </article>
 
-            <section className="rounded-3xl bg-[#1C1C1E] text-white p-6 sm:p-10 mb-12">
-                <h2 className="text-2xl sm:text-3xl font-bold mb-3 font-display">Revise toda la dotación a la vez</h2>
-                <p className="text-[#A1A1A6] max-w-2xl mb-6 leading-relaxed">
-                    SyncroEdu aplica la tabla a cada docente, marca quién excede el máximo y genera el horario respetando la proporción 65/35 y las horas PIE.
-                </p>
-                <PrimaryButton variant="green" size="lg" to="/syncroedu/" icon={<ArrowRight className="w-4 h-4" />}>
-                    Conocer SyncroEdu
-                </PrimaryButton>
-            </section>
+            <CtaDotacion
+                titulo="¿Cumple toda su dotación la regla 65/35?"
+                texto="Revisarlo docente por docente consume días en marzo. SyncroEdu aplica la tabla a cada contrato, marca quién excede el máximo y genera el horario respetando la proporción 65/35 y las horas PIE."
+                mensaje="Hola, leí la guía de la regla 65/35 y quiero revisar si mi dotación la cumple con SyncroEdu"
+            />
         </RecursoLayout>
     );
 }

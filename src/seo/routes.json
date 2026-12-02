@@ -132,8 +132,8 @@
       "priority": "0.4"
     },
     "/recursos/calculadora-horas-docentes/": {
-      "title": "Calculadora de horas lectivas y no lectivas 2026 (65/35)",
-      "description": "Ingrese las horas de contrato y vea las horas lectivas, el recreo y las no lectivas según la tabla oficial 65/35 del Mineduc. Gratis y sin registro.",
+      "title": "Calculadora 65/35 2026: ¿cuántas horas lectivas le tocan?",
+      "description": "Escriba las horas de contrato y vea al instante las horas lectivas, el recreo y las no lectivas. Datos oficiales del Mineduc. Gratis y sin registro.",
       "keywords": "calculadora docente, calculadora de horas docentes, horas lectivas y no lectivas, tabla horas lectivas y no lectivas, proporción 65/35, horas pedagógicas a cronológicas, ley 20.903",
       "lang": "es-CL",
       "locale": "es_CL",
@@ -142,7 +142,7 @@
     },
     "/recursos/tabla-horas-lectivas-no-lectivas/": {
       "title": "Tabla 65/35 docentes 2026: horas lectivas y no lectivas",
-      "description": "Tabla oficial de horas lectivas, recreo y horas no lectivas para contratos de 1 a 44 horas (Ley 20.903). Incluye la tabla 60/40 para alumnos prioritarios.",
+      "description": "Cuántas horas lectivas y no lectivas corresponden con 1 a 44 horas de contrato (2026). Incluye tabla 60/40 y plantilla Excel gratis para su dotación.",
       "keywords": "tabla 65/35, tabla 65 35 docentes, tabla horas lectivas y no lectivas 2026, horas no lectivas, tabla 60 40 profesores",
       "lang": "es-CL",
       "locale": "es_CL",
@@ -150,8 +150,8 @@
       "priority": "0.8"
     },
     "/recursos/conversor-horas-pedagogicas-cronologicas/": {
-      "title": "Conversor de horas pedagógicas a cronológicas",
-      "description": "Convierta horas pedagógicas (45 min) a cronológicas y al revés. Con tabla de equivalencias para 16, 20, 38, 44 horas y más, y la fórmula explicada.",
+      "title": "Conversor de horas pedagógicas a cronológicas (con tabla)",
+      "description": "Convierta en ambos sentidos al instante, con decimales, y consulte la tabla de 1 a 44 horas. Sin registro, pensado para UTP y directivos.",
       "keywords": "horas pedagógicas a cronológicas, horas cronológicas a pedagógicas, conversor de horas, hora pedagógica 45 minutos",
       "lang": "es-CL",
       "locale": "es_CL",
@@ -168,8 +168,8 @@
       "priority": "0.7"
     },
     "/recursos/guia-regla-65-35/": {
-      "title": "Regla 65/35 docente: qué es y cómo se aplica (Ley 20.903)",
-      "description": "Qué es la regla 65/35 de la Ley 20.903, cómo se calcula, la excepción 60/40, las horas PIE y cómo revisar la dotación docente de su colegio.",
+      "title": "¿Qué es la regla 65/35? Guía 2026 con ejemplos (Ley 20.903)",
+      "description": "Qué es la regla 65/35, cómo se aplica a cada contrato, la excepción 60/40 y las horas PIE. Con ejemplos y pasos para revisar la dotación de su colegio.",
       "keywords": "regla 65/35, proporción horas lectivas y no lectivas, ley 20.903 horas no lectivas, horas PIE",
       "lang": "es-CL",
       "locale": "es_CL",
@@ -186,8 +186,8 @@
       "priority": "0.8"
     },
     "/recursos/guia-horas-pie-decreto-170/": {
-      "title": "Horas PIE y Decreto 170: guía para el horario escolar",
-      "description": "Las 3 horas del profesor de aula, las horas de apoyo por curso con y sin JEC, los cupos y el informe anual que exige el Decreto 170.",
+      "title": "Horas PIE (Decreto 170): ¿cuántas le corresponden a su curso?",
+      "description": "Las 3 horas del profesor de aula, las horas de apoyo por curso con y sin JEC, los cupos y el informe anual del Decreto 170. Con fuentes oficiales del Mineduc.",
       "keywords": "decreto 170, horas PIE, programa de integración escolar, horas PIE jornada escolar completa",
       "lang": "es-CL",
       "locale": "es_CL",
@@ -195,8 +195,8 @@
       "priority": "0.8"
     },
     "/recursos/guia-codocencia-pie/": {
-      "title": "Codocencia en el PIE: enfoques y horas de colaboración",
-      "description": "Qué es la codocencia o co-enseñanza, sus cuatro enfoques según el Mineduc, las 3 horas de trabajo colaborativo del PIE y cómo llevarlas al horario.",
+      "title": "Codocencia en el PIE: 4 enfoques y cómo llevarla al horario",
+      "description": "Qué es la codocencia, los cuatro enfoques del Mineduc y cómo coordinar las 3 horas de trabajo colaborativo entre profesor de aula y especialista en el horario.",
       "keywords": "codocencia, co-docencia, coenseñanza PIE, trabajo colaborativo PIE, decreto 170 horas colaborativas",
       "lang": "es-CL",
       "locale": "es_CL",

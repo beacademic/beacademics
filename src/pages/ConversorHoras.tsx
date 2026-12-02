@@ -5,6 +5,7 @@ import Seo, { canonicalUrl } from '../components/Seo';
 import RecursoLayout from '../components/RecursoLayout';
 import { PrimaryButton } from '../components/ui/PrimaryButton';
 import { StatusBadge } from '../components/ui/StatusBadge';
+import CtaDotacion from '../components/CtaDotacion';
 import { formatoHoras } from '../lib/horas';
 
 const PATH = '/recursos/conversor-horas-pedagogicas-cronologicas/';
@@ -15,6 +16,9 @@ const MINUTOS = { pedagogicas: 45, cronologicas: 60 } as const;
 type Tipo = keyof typeof MINUTOS;
 
 const EQUIVALENCIAS = [1, 2, 4, 6, 8, 10, 12, 16, 20, 24, 30, 36, 38, 40, 44];
+
+/** Cantidades que la gente busca con más frecuencia; se escriben como frases porque así se consultan. */
+const CONSULTADAS = [16, 20, 30, 38, 44];
 
 const numero = (n: number) => n.toLocaleString('es-CL', { maximumFractionDigits: 2 });
 
@@ -84,6 +88,7 @@ export default function ConversorHoras() {
             <p className="text-lg text-[#515154] max-w-3xl leading-relaxed mb-10">
                 Una hora pedagógica dura 45 minutos y una hora cronológica, 60. Ingrese una cantidad y elija en qué sentido convertirla.
             </p>
+            <p className="-mt-6 mb-10 text-sm font-semibold text-[#1F7A38]">Resultado al instante · Con decimales · Gratis y sin registro</p>
 
             <section aria-label="Conversor" className="rounded-3xl bg-white border border-black/5 shadow-sm p-5 sm:p-8 mb-12">
                 <fieldset className="mb-6">
@@ -154,6 +159,17 @@ export default function ConversorHoras() {
             </section>
 
             <section className="mb-12 max-w-3xl">
+                <h2 className="text-2xl font-bold mb-4 font-display">Conversiones más consultadas</h2>
+                <ul className="space-y-2 text-[#515154] leading-relaxed">
+                    {CONSULTADAS.map((n) => (
+                        <li key={n}>
+                            <strong className="text-[#1D1D1F]">{n} horas cronológicas</strong> son {numero((n * MINUTOS.cronologicas) / MINUTOS.pedagogicas)} horas pedagógicas; <strong className="text-[#1D1D1F]">{n} horas pedagógicas</strong> son {formatoHoras(n * MINUTOS.pedagogicas)} de reloj.
+                        </li>
+                    ))}
+                </ul>
+            </section>
+
+            <section className="mb-12 max-w-3xl">
                 <h2 className="text-2xl font-bold mb-5 font-display">Preguntas frecuentes</h2>
                 <div className="space-y-3">
                     {faqs.map((faq) => (
@@ -174,6 +190,11 @@ export default function ConversorHoras() {
                     Abrir la calculadora
                 </PrimaryButton>
             </section>
+            <CtaDotacion
+                titulo="Convertir es el primer paso. Revisar toda la dotación es el segundo."
+                texto="SyncroEdu pasa las horas de cada docente a la unidad correcta y valida que ninguno exceda su máximo de horas lectivas."
+                mensaje="Hola, usé el conversor de horas y quiero ver cómo SyncroEdu valida las horas de todos los docentes de mi colegio"
+            />
         </RecursoLayout>
     );
 }

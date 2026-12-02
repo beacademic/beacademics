@@ -6,6 +6,7 @@ import { PrimaryButton } from '../components/ui/PrimaryButton';
 import { StatusBadge } from '../components/ui/StatusBadge';
 import RecursoLayout from '../components/RecursoLayout';
 import DescargaPlantilla from '../components/DescargaPlantilla';
+import CtaDotacion from '../components/CtaDotacion';
 import TablaJornada from '../components/TablaJornada';
 import { formatoHoras } from '../lib/horas';
 import { TABLA_GENERAL, TABLA_PRIORITARIOS, type FilaJornada } from '../data/jornadaDocente';
@@ -198,6 +199,9 @@ export default function CalculadoraHorasDocentes() {
                 </h1>
                 <p className="text-lg text-[#515154] max-w-3xl leading-relaxed mb-10">
                     Revise la carga horaria docente: ingrese las horas de contrato y obtenga el máximo de horas lectivas, la docencia de aula, el recreo y las horas no lectivas que corresponden según la proporción 65/35 de la Ley 20.903. Los valores salen de las tablas oficiales del Mineduc.
+                </p>
+                <p className="-mt-6 mb-6 text-sm font-semibold text-[#1F7A38]">
+                    Resultado al instante · Datos oficiales del Mineduc · Gratis y sin registro
                 </p>
                 <p className="-mt-6 mb-10 flex flex-wrap gap-x-6 gap-y-2">
                     <Link to="/recursos/tabla-horas-lectivas-no-lectivas/" className="inline-flex items-center gap-1 font-semibold text-[#0066CC] underline underline-offset-2">
@@ -406,6 +410,13 @@ export default function CalculadoraHorasDocentes() {
                     </div>
                 </section>
 
+            <CtaDotacion
+                enLinea
+                titulo="¿Tiene que revisar a más de un docente?"
+                texto="Con 30 docentes son 30 búsquedas en la tabla y 30 comparaciones con el horario. SyncroEdu lo hace de una vez y marca a quien excede su máximo."
+                mensaje="Hola, usé la calculadora de horas docentes y necesito revisar a todos los docentes de mi colegio"
+            />
+
             <DescargaPlantilla />
 
                 {/* Conversor */}
@@ -488,16 +499,7 @@ export default function CalculadoraHorasDocentes() {
                     </div>
                 </section>
 
-                {/* CTA */}
-                <section className="rounded-3xl bg-[#1C1C1E] text-white p-6 sm:p-10 mb-12">
-                    <h2 className="text-2xl sm:text-3xl font-bold mb-3 font-display">¿Necesita revisar a toda la dotación?</h2>
-                    <p className="text-[#A1A1A6] max-w-2xl mb-6 leading-relaxed">
-                        SyncroEdu aplica esta misma tabla a cada docente de su colegio, marca quién excede el máximo y genera el horario respetando la proporción 65/35 y las horas PIE.
-                    </p>
-                    <PrimaryButton variant="green" size="lg" to="/syncroedu/" icon={<ArrowRight className="w-4 h-4" />}>
-                        Conocer SyncroEdu
-                    </PrimaryButton>
-                </section>
+                <CtaDotacion mensaje="Hola, usé la calculadora de horas docentes y quiero ver cómo SyncroEdu revisa a todos los docentes de mi colegio" />
         </RecursoLayout>
     );
 }

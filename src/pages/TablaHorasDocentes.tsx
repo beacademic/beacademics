@@ -3,6 +3,7 @@ import { ArrowRight, Calculator } from 'lucide-react';
 import Seo, { canonicalUrl } from '../components/Seo';
 import RecursoLayout from '../components/RecursoLayout';
 import DescargaPlantilla from '../components/DescargaPlantilla';
+import CtaDotacion from '../components/CtaDotacion';
 import TablaJornada from '../components/TablaJornada';
 import { PrimaryButton } from '../components/ui/PrimaryButton';
 import { StatusBadge } from '../components/ui/StatusBadge';
@@ -68,6 +69,13 @@ export default function TablaHorasDocentes() {
             <p className="text-lg text-[#515154] max-w-3xl leading-relaxed mb-6">
                 Busque las horas de contrato y lea el máximo de horas lectivas, la docencia de aula, el recreo y las horas no lectivas que corresponden según la Ley 20.903. Valores de las tablas oficiales del Mineduc.
             </p>
+            <p className="mb-6 rounded-2xl bg-white border border-black/5 p-4 text-[#1D1D1F] leading-relaxed max-w-3xl">
+                <strong>Respuesta rápida:</strong> con 44 horas de contrato corresponden hasta 38 horas lectivas (28 h 30 min de aula), 3 h de recreo y 12 h 30 min no lectivas. Para otro contrato, búsquelo en la tabla:{' '}
+                {[44, 40, 38, 36, 30, 22].map((n, i) => (
+                    <span key={n}>{i > 0 && ' · '}<a href="#tabla-65-35" className="underline font-semibold">{n} horas</a></span>
+                ))}
+                . <span className="text-[#515154]">Actualizada a 2026.</span>
+            </p>
             <div className="flex flex-wrap gap-x-6 gap-y-2 text-sm font-semibold mb-10">
                 <a href="#tabla-65-35" className="underline">Tabla 65/35</a>
                 <a href="#tabla-60-40" className="underline">Tabla 60/40 (alumnos prioritarios)</a>
@@ -124,15 +132,11 @@ export default function TablaHorasDocentes() {
                 </div>
             </section>
 
-            <section className="rounded-3xl bg-[#1C1C1E] text-white p-6 sm:p-10 mb-12">
-                <h2 className="text-2xl sm:text-3xl font-bold mb-3 font-display">¿Necesita aplicar la tabla a toda la dotación?</h2>
-                <p className="text-[#A1A1A6] max-w-2xl mb-6 leading-relaxed">
-                    SyncroEdu aplica esta tabla a cada docente de su colegio, marca quién excede el máximo y genera el horario respetando la proporción 65/35 y las horas PIE.
-                </p>
-                <PrimaryButton variant="green" size="lg" to="/syncroedu/" icon={<ArrowRight className="w-4 h-4" />}>
-                    Conocer SyncroEdu
-                </PrimaryButton>
-            </section>
+            <CtaDotacion
+                titulo="¿Tiene 30 docentes? Son 30 filas que revisar."
+                texto="Esta tabla le da el máximo de un contrato. SyncroEdu la aplica a cada docente de su colegio y marca a quien excede su máximo de horas lectivas."
+                mensaje="Hola, vi la tabla 65/35 y quiero ver cómo SyncroEdu la aplica a todos los docentes de mi colegio"
+            />
         </RecursoLayout>
     );
 }

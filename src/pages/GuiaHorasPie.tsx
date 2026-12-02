@@ -1,8 +1,7 @@
 import { Link } from 'react-router-dom';
-import { ArrowRight } from 'lucide-react';
 import Seo, { canonicalUrl } from '../components/Seo';
 import RecursoLayout from '../components/RecursoLayout';
-import { PrimaryButton } from '../components/ui/PrimaryButton';
+import CtaDotacion from '../components/CtaDotacion';
 import { StatusBadge } from '../components/ui/StatusBadge';
 import { esquemasGuia } from '../lib/esquemasGuia';
 
@@ -109,15 +108,11 @@ export default function GuiaHorasPie() {
                 </div>
             </article>
 
-            <section className="rounded-3xl bg-[#1C1C1E] text-white p-6 sm:p-10 mb-12">
-                <h2 className="text-2xl sm:text-3xl font-bold mb-3 font-display">Coordine los bloques PIE en el horario</h2>
-                <p className="text-[#A1A1A6] max-w-2xl mb-6 leading-relaxed">
-                    SyncroEdu coordina los bloques de co-docencia PIE entre profesores de aula y especialistas y audita las horas PIE por curso.
-                </p>
-                <PrimaryButton variant="green" size="lg" to="/syncroedu/" icon={<ArrowRight className="w-4 h-4" />}>
-                    Conocer SyncroEdu
-                </PrimaryButton>
-            </section>
+            <CtaDotacion
+                titulo="¿Están bien cubiertas las horas PIE de cada curso?"
+                texto="SyncroEdu coordina los bloques de co-docencia entre profesores de aula y especialistas, y audita las horas PIE por curso para que el informe anual no sea una sorpresa."
+                mensaje="Hola, leí la guía de horas PIE y quiero ver cómo SyncroEdu audita las horas PIE de mi colegio"
+            />
         </RecursoLayout>
     );
 }

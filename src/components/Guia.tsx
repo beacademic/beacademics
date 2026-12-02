@@ -1,8 +1,7 @@
 import type { ReactNode } from 'react';
-import { ArrowRight } from 'lucide-react';
 import Seo from './Seo';
 import RecursoLayout from './RecursoLayout';
-import { PrimaryButton } from './ui/PrimaryButton';
+import CtaDotacion from './CtaDotacion';
 import { StatusBadge } from './ui/StatusBadge';
 import { esquemasGuia } from '../lib/esquemasGuia';
 
@@ -52,13 +51,7 @@ export default function Guia({ path, titulo, miga, etiqueta, intro, faqs, fuente
                 </div>
             </article>
 
-            <section className="rounded-3xl bg-[#1C1C1E] text-white p-6 sm:p-10 mb-12">
-                <h2 className="text-2xl sm:text-3xl font-bold mb-3 font-display">{cierre.titulo}</h2>
-                <p className="text-[#A1A1A6] max-w-2xl mb-6 leading-relaxed">{cierre.texto}</p>
-                <PrimaryButton variant="green" size="lg" to="/syncroedu/" icon={<ArrowRight className="w-4 h-4" />}>
-                    Conocer SyncroEdu
-                </PrimaryButton>
-            </section>
+            <CtaDotacion titulo={cierre.titulo} texto={cierre.texto} mensaje={`Hola, leí la guía «${titulo}» y quiero conocer SyncroEdu`} />
         </RecursoLayout>
     );
 }
