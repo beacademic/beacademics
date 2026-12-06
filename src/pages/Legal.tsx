@@ -2,6 +2,7 @@ import { motion } from 'motion/react';
 import { openCookiePreferences } from '../lib/consent';
 import { Link } from 'react-router-dom';
 import Seo from '../components/Seo';
+import SocialLinks from '../components/SocialLinks';
 import { INSTITUTIONAL_EMAIL, SALES_PHONE_DISPLAY, whatsappLink } from '../config/contact';
 
 export default function Legal() {
@@ -69,6 +70,7 @@ export default function Legal() {
                     <div>
                         <p className="mb-2">BE Academic. Ecosistema Tecnológico para la Educación en Chile.</p>
                         <p>&copy; {new Date().getFullYear()} Sociedad de Formación BE Academic Limitada. Todos los derechos reservados.</p>
+                        <SocialLinks variante="dark" className="mt-3 justify-center md:justify-start" />
                     </div>
                     <div className="flex gap-4">
                         <Link to="/privacidad/" className="hover:text-white transition-colors">Política de privacidad</Link>

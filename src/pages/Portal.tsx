@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 import { openCookiePreferences } from '../lib/consent';
 import { motion } from 'motion/react';
 import Seo from '../components/Seo';
+import SocialLinks from '../components/SocialLinks';
 
 export default function Portal() {
     return (
@@ -77,6 +78,7 @@ export default function Portal() {
                     <div>
                         <p className="mb-2">BE Academic. Ecosistema Tecnológico para la Educación en Chile.</p>
                         <p>&copy; {new Date().getFullYear()} Sociedad de Formación BE Academic Limitada. Todos los derechos reservados.</p>
+                        <SocialLinks variante="dark" className="mt-3 justify-center md:justify-start" />
                     </div>
                     <div className="flex gap-4">
                         <Link to="/privacidad/" className="hover:text-white transition-colors">Política de privacidad</Link>
