@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import SocialLinks from './SocialLinks';
 import { Link } from 'react-router-dom';
 import { LogoContainer } from './ui/LogoContainer';
 import { openCookiePreferences } from '../lib/consent';
@@ -42,6 +43,7 @@ export default function PoliticaLayout({
                     <div>
                         <p className="text-white font-semibold mb-1">BE Academic. Ecosistema Tecnológico para la Educación en Chile.</p>
                         <p>&copy; {new Date().getFullYear()} Sociedad de Formación BE Academic Limitada · RUT 77.650.439-4. Todos los derechos reservados.</p>
+                        <SocialLinks variante="dark" className="mt-3" />
                     </div>
                     <div className="flex flex-wrap justify-center gap-x-6 gap-y-2">
                         <Link to="/privacidad/" className="hover:text-white transition-colors">Política de privacidad</Link>

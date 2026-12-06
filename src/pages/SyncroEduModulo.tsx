@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import SocialLinks from '../components/SocialLinks';
 import { openCookiePreferences } from '../lib/consent';
 import { ArrowRight, CheckCircle2, AlertTriangle, Calculator } from 'lucide-react';
 import Seo, { canonicalUrl } from '../components/Seo';
@@ -216,6 +217,7 @@ export default function SyncroEduModulo({ modulo }: { modulo: ModuloSyncroEdu })
                     <div>
                         <p className="text-white font-semibold mb-1">SyncroEdu, desarrollado por BE Academic.</p>
                         <p>&copy; {new Date().getFullYear()} Sociedad de Formación BE Academic Limitada. Todos los derechos reservados.</p>
+                        <SocialLinks variante="dark" className="mt-3" />
                     </div>
                     <div className="flex flex-wrap justify-center gap-x-6 gap-y-2">
                         <Link to="/syncroedu/" className="hover:text-white transition-colors">SyncroEdu</Link>

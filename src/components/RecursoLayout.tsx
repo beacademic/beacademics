@@ -1,4 +1,5 @@
 import { Fragment, type ReactNode } from 'react';
+import SocialLinks from './SocialLinks';
 import { Link } from 'react-router-dom';
 import { ExternalLink } from 'lucide-react';
 import { PrimaryButton } from './ui/PrimaryButton';
@@ -75,6 +76,7 @@ export default function RecursoLayout({ miga, seo, esIndice = false, fuentes = F
                     <div>
                         <p className="text-white font-semibold mb-1">BE Academic. Ecosistema Tecnológico para la Educación en Chile.</p>
                         <p>&copy; {new Date().getFullYear()} Sociedad de Formación BE Academic Limitada. Todos los derechos reservados.</p>
+                        <SocialLinks variante="dark" className="mt-3" />
                     </div>
                     <div className="flex flex-wrap justify-center gap-x-6 gap-y-2">
                         <Link to="/syncroedu/" className="hover:text-white transition-colors">SyncroEdu</Link>

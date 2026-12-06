@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import SocialLinks from '../components/SocialLinks';
 import { openCookiePreferences } from '../lib/consent';
 import { Link } from 'react-router-dom';
 import { motion, AnimatePresence } from 'motion/react';
@@ -1286,6 +1287,7 @@ export default function SyncroEdu() {
                         <p className="text-xs text-[#A1A1A6] max-w-md leading-relaxed">
                             La plataforma de Compliance Escolar, Continuidad Operativa y Optimización de Recursos Humanos para establecimientos educacionales en Chile. Desarrollada por BE Academic.
                         </p>
+                        <SocialLinks variante="dark" />
                     </div>
 
                     <div>

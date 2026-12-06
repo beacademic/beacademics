@@ -1,4 +1,6 @@
 import { Link } from 'react-router-dom';
+import { SOCIAL_LINKS } from '../config/social';
+import SocialLinks from '../components/SocialLinks';
 import { openCookiePreferences } from '../lib/consent';
 import { motion } from 'motion/react';
 import Seo from '../components/Seo';
@@ -56,10 +58,12 @@ export default function Home() {
                     "contactType": "customer service",
                     "email": INSTITUTIONAL_EMAIL
                 },
-                // Perfiles oficiales de la empresa (agregar Instagram cuando esté confirmado).
+                // Perfiles oficiales de la empresa.
                 // No usar los dominios de producto (syncroedu.com, syncrotime.com): no son perfiles de la empresa.
                 "sameAs": [
-                    "https://www.linkedin.com/company/be-academic/"
+                    SOCIAL_LINKS.linkedin,
+                    SOCIAL_LINKS.instagram,
+                    SOCIAL_LINKS.facebook
                 ]
             },
             {
@@ -482,6 +486,7 @@ export default function Home() {
                         <div>
                             <p className="font-semibold text-[#1D1D1F]">BE Academic</p>
                             <p className="text-[#515154]">&copy; {new Date().getFullYear()} Sociedad de Formación BE Academic Limitada. Todos los derechos reservados.</p>
+                            <SocialLinks variante="light" className="mt-3" />
                         </div>
                     </div>
                     <div className="flex flex-wrap justify-center gap-6 font-medium">

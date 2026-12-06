@@ -1,4 +1,5 @@
 import { motion } from 'motion/react';
+import SocialLinks from '../components/SocialLinks';
 import { openCookiePreferences } from '../lib/consent';
 import { Link } from 'react-router-dom';
 import Seo from '../components/Seo';
@@ -181,6 +182,7 @@ export default function Contacto() {
                     <div>
                         <p className="text-white font-semibold mb-1">BE Academic. Ecosistema Tecnológico para la Educación en Chile.</p>
                         <p>&copy; {new Date().getFullYear()} Sociedad de Formación BE Academic Limitada. Todos los derechos reservados.</p>
+                        <SocialLinks variante="dark" className="mt-3" />
                     </div>
                     <div className="flex flex-wrap justify-center gap-x-6">
                         <Link to="/privacidad/" className="hover:text-white transition-colors">Política de privacidad</Link>
