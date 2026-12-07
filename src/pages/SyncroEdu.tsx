@@ -1101,7 +1101,7 @@ export default function SyncroEdu() {
                     <BentoCard glowColor="#007AFF">
                         <Cloud className="w-8 h-8 text-[#007AFF] mb-4" />
                         <h3 className="font-bold text-base text-[#1D1D1F] mb-2 font-display">Google Cloud Platform</h3>
-                        <p className="text-sm text-[#515154] leading-relaxed">Infraestructura en Google Cloud (Cloud Run y Cloud SQL), región Santiago, con alta disponibilidad, respaldo automático y disponibilidad objetivo de 99,5%.</p>
+                        <p className="text-sm text-[#515154] leading-relaxed">Infraestructura en Google Cloud (Cloud Run y Cloud SQL), región Santiago, con alta disponibilidad, respaldo automático y disponibilidad objetivo mensual de 99,5 %.</p>
                     </BentoCard>
 
                     <BentoCard glowColor="#34C759">
