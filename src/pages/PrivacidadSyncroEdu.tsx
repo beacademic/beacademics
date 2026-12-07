@@ -77,9 +77,9 @@ export default function PrivacidadSyncroEdu() {
                         <p className="mb-4">La seguridad de sus datos también implica no guardarlos más tiempo del necesario:</p>
                         <ul className="list-disc pl-6 mb-8 space-y-2">
                             <li><strong>Mientras dure el contrato:</strong> Toda la información se mantiene disponible mientras el establecimiento educacional tenga una cuenta activa en SyncroEdu.</li>
-                            <li><strong>Al finalizar el servicio:</strong> Si el establecimiento decide cerrar su cuenta, eliminaremos permanentemente todos los datos de nuestros servidores activos en un plazo máximo de 30 días hábiles.</li>
+                            <li><strong>Al finalizar el servicio:</strong> El establecimiento puede descargar sus datos durante 30 días corridos desde el término del contrato. Vencido ese plazo, o antes si lo pide por escrito, eliminaremos sus datos de nuestros servidores de producción dentro de 10 días hábiles y le entregaremos un acta de eliminación.</li>
                             <li><strong>Obligaciones legales:</strong> Solo conservaremos información bloqueada posterior a este plazo si la ley chilena (como normativas de la Superintendencia de Educación o de carácter tributario) nos obliga a mantener registros históricos de los horarios y reemplazos.</li>
-                            <li><strong>Copias de seguridad:</strong> Las copias de respaldo de nuestros servidores se sobrescriben automáticamente en ciclos máximos de 90 días, eliminando por completo cualquier rastro anterior.</li>
+                            <li><strong>Copias de seguridad:</strong> Las copias en los respaldos automáticos de nuestros servidores se eliminan al cumplirse su ciclo de retención, que no excede de 15 días corridos desde la eliminación.</li>
                         </ul>
 
                         <h2 className="text-2xl font-bold text-gray-900 mt-12 mb-6">3. ¿Compartimos los datos con terceras personas o empresas?</h2>
@@ -87,7 +87,6 @@ export default function PrivacidadSyncroEdu() {
                         <p className="mb-4">Solo compartimos información de forma confidencial con proveedores tecnológicos indispensables para que la plataforma funcione:</p>
                         <ul className="list-disc pl-6 mb-8 space-y-2">
                             <li><strong>Hospedaje de datos:</strong> Proveedores de bases de datos y servidores en la nube que almacenan la información ingresada.</li>
-                            <li><strong>Pasarela de pagos en línea:</strong> Entidades financieras seguras que procesan el pago de su suscripción (en SyncroEdu nunca guardamos los datos de sus tarjetas de crédito o débito).</li>
                             <li><strong>Servicio de correos automatizados:</strong> Plataformas que envían los mensajes para recuperar contraseñas o alertas de reemplazo de turnos.</li>
                         </ul>
 

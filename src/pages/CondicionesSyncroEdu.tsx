@@ -33,7 +33,8 @@ export default function CondicionesSyncroEdu() {
                     <h1 className="text-4xl md:text-5xl font-bold tracking-tight text-gray-900 mb-6">
                         Condiciones de Servicio de SyncroEdu
                     </h1>
-                    <p className="text-gray-600 mb-10">Última actualización: Septiembre de 2026</p>
+                    {/* Borrador para revisión de un abogado: alineado con el Contrato SyncroEdu v1 (07-12-2026). */}
+                    <p className="text-gray-600 mb-10">Última actualización: Diciembre de 2026</p>
                     
                     <div className="bg-white p-8 md:p-12 rounded-3xl shadow-sm border border-gray-100 prose prose-lg max-w-none text-gray-600">
                         <p className="text-xl leading-relaxed text-gray-800 mb-8">
@@ -73,6 +74,7 @@ export default function CondicionesSyncroEdu() {
                         <ul className="list-disc pl-6 mb-6 space-y-2">
                             <li><strong>Condiciones Particulares:</strong> El precio de la suscripción, la forma de pago (mensual, semestral o anual) y las fechas de facturación serán las estipuladas de mutuo acuerdo en la propuesta comercial firmada por el Cliente.</li>
                             <li><strong>Estandarización Futura:</strong> SyncroEdu podrá, en el futuro, establecer planes con tarifas estandarizadas de carácter público. No obstante, para los contratos vigentes siempre prevalecerán las tarifas y condiciones pactadas en el acuerdo comercial firmado individualmente por cada Institución hasta el término de su vigencia.</li>
+                            <li><strong>Valor en UF:</strong> Los precios se expresan en Unidades de Fomento (UF) y son netos. Se facturan en pesos chilenos, al valor de la UF del día de emisión de la factura, más el IVA que corresponda.</li>
                             <li><strong>Mora o No Pago:</strong> El retraso en el pago de las suscripciones según los plazos acordados podrá facultar a SyncroEdu a suspender temporalmente el acceso a la plataforma previo aviso por escrito de al menos 5 días hábiles.</li>
                         </ul>
 
@@ -100,26 +102,24 @@ export default function CondicionesSyncroEdu() {
 
                         <h2 className="text-2xl font-bold text-gray-900 mt-12 mb-6">7. Disponibilidad, Soporte y Mantenimiento</h2>
                         <ul className="list-disc pl-6 mb-6 space-y-2">
-                            <li><strong>Disponibilidad del Servicio:</strong> Nos esforzamos por mantener la plataforma operativa las 24 horas del día, los 7 días de la semana, con un porcentaje de disponibilidad (Uptime) del 99,5%.</li>
+                            <li><strong>Disponibilidad del Servicio:</strong> Nos esforzamos por mantener la plataforma operativa las 24 horas del día, los 7 días de la semana, con un objetivo mensual de disponibilidad (Uptime) de 99,5 %. No se cuentan como indisponibilidad las mantenciones avisadas, las fallas de internet de la Institución, las fallas generales de proveedores de nube o telecomunicaciones ni los casos de fuerza mayor.</li>
                             <li><strong>Mantenimiento Programado:</strong> Ocasionalmente realizaremos tareas de mantenimiento, actualizaciones o mejoras de seguridad. Estas interrupciones se programarán preferentemente durante la noche o fines de semana (horas de baja actividad escolar) y serán notificadas previamente a los administradores.</li>
                             <li><strong>Exclusión por Servicios de Terceros y Fuerza Mayor:</strong> SyncroEdu no se hace responsable por interrupciones en el servicio, pérdida de datos o indisponibilidad temporal causadas por fallas en la infraestructura de terceros proveedores de hosting en la nube (como Google Cloud y Firebase), fallas generales en redes de telecomunicaciones, proveedores de internet de la Institución o eventos fortuitos y de fuerza mayor fuera del control directo de SyncroEdu.</li>
                             <li><strong>Soporte Técnico:</strong> Brindamos asistencia técnica remota (vía telefónica, correo electrónico y/o videollamada) para resolver dudas de uso o incidentes dentro del horario laboral acordado en el contrato de servicio.</li>
                         </ul>
 
-                        <h2 className="text-2xl font-bold text-gray-900 mt-12 mb-6">8. Propiedad Intelectual</h2>
-                        <p className="mb-6">Todos los derechos de propiedad intelectual e industrial sobre el software SyncroEdu, incluyendo el código fuente, la arquitectura, el diseño visual, las marcas comerciales, los logotipos y las tecnologías de optimización (motores de generación de horarios), pertenecen exclusivamente a SyncroEdu. La Institución no adquiere ningún derecho de propiedad sobre el software, limitándose su derecho al uso del servicio según lo descrito en estas Condiciones.</p>
-
-                        <h2 className="text-2xl font-bold text-gray-900 mt-12 mb-6">9. Duración y Término del Contrato</h2>
+                        <h2 className="text-2xl font-bold text-gray-900 mt-12 mb-6">8. Duración y Término del Contrato</h2>
                         <ul className="list-disc pl-6 mb-6 space-y-2">
                             <li><strong>Plazo de Vigencia:</strong> La duración de la suscripción será la definida en la propuesta comercial firmada (usualmente de renovación anual automática).</li>
                             <li><strong>Término Anticipado:</strong> Cualquiera de las partes podrá poner término al servicio de forma anticipada en caso de incumplimiento grave de las obligaciones de la otra parte, o bien mediante aviso previo por escrito según los plazos establecidos en el contrato de suscripción individual.</li>
-                            <li><strong>Eliminación de Datos:</strong> Al término de la relación contractual, y según lo señalado en nuestra Política de Privacidad, los datos cargados por la Institución serán borrados de nuestros sistemas activos en un plazo de 30 días hábiles, salvo que exista una obligación legal de retención.</li>
+                            <li><strong>Descarga y Eliminación de Datos:</strong> Al término de la relación contractual, la Institución podrá descargar sus datos durante 30 días corridos. Vencido ese plazo, o antes si la Institución lo pide por escrito, SyncroEdu eliminará sus datos de los sistemas de producción dentro de 10 días hábiles y le entregará un acta de eliminación, según el Anexo de Encargo de Tratamiento de Datos. Las copias en los respaldos automáticos se eliminan al cumplirse su ciclo de retención, que no excede de 15 días corridos desde la eliminación. Solo se conservarán los datos que la ley obligue a mantener, por el plazo legal.</li>
                         </ul>
 
-                        <h2 className="text-2xl font-bold text-gray-900 mt-12 mb-6">10. Limitación de Responsabilidad (Techo de Indemnización)</h2>
-                        <p className="mb-6"><strong>Límite de Responsabilidad:</strong> En la medida máxima permitida por la ley aplicable, la responsabilidad civil total y agregada de SyncroEdu derivada de o en relación con este servicio, sea contractual, extracontractual o de cualquier otra naturaleza, estará estrictamente limitada a la suma total que el Cliente haya pagado efectivamente a SyncroEdu por concepto de la suscripción durante los últimos seis (6) meses inmediatamente anteriores al evento que originó la reclamación. SyncroEdu no será responsable en ningún caso por lucro cesante, pérdida de datos o daños indirectos sufridos por la Institución.</p>
+                        <h2 className="text-2xl font-bold text-gray-900 mt-12 mb-6">9. Limitación de Responsabilidad (Techo de Indemnización)</h2>
+                        <p className="mb-4"><strong>Límite de Responsabilidad:</strong> Cada parte responde de los perjuicios directos que cause su incumplimiento. La responsabilidad total de SyncroEdu por cada año de contrato se limita al valor anual neto de la suscripción, esto es, doce (12) veces la mensualidad pactada.</p>
+                        <p className="mb-6">Este límite no se aplica en caso de dolo o culpa grave, a los incumplimientos en materia de datos personales, ni cuando la ley no permita limitar la responsabilidad. Ninguna parte responde por caso fortuito o fuerza mayor.</p>
 
-                        <h2 className="text-2xl font-bold text-gray-900 mt-12 mb-6">11. Ley Aplicable y Jurisdicción</h2>
+                        <h2 className="text-2xl font-bold text-gray-900 mt-12 mb-6">10. Ley Aplicable y Jurisdicción</h2>
                         <p className="mb-6">Estas Condiciones se rigen e interpretan bajo las leyes de la República de Chile. Para cualquier controversia derivada de la interpretación, validez o ejecución de estas Condiciones, las partes fijan su domicilio y competencia territorial en la comuna de Concepción, sometiéndose a la jurisdicción de sus Tribunales Ordinarios de Justicia. (Nota: La Institución declara conocer y aceptar esta cláusula de jurisdicción y prórroga de competencia, la cual se ratificará formalmente de manera destacada en el respectivo Acuerdo Comercial firmado físicamente o por firma digital por el representante de la Institución).</p>
                     </div>
                 </motion.div>
