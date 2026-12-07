@@ -108,18 +108,21 @@ export default function CondicionesSyncroEdu() {
                             <li><strong>Soporte Técnico:</strong> Brindamos asistencia técnica remota (vía telefónica, correo electrónico y/o videollamada) para resolver dudas de uso o incidentes dentro del horario laboral acordado en el contrato de servicio.</li>
                         </ul>
 
-                        <h2 className="text-2xl font-bold text-gray-900 mt-12 mb-6">8. Duración y Término del Contrato</h2>
+                        <h2 className="text-2xl font-bold text-gray-900 mt-12 mb-6">8. Propiedad Intelectual</h2>
+                        <p className="mb-6">Todos los derechos de propiedad intelectual e industrial sobre el software SyncroEdu, incluyendo el código fuente, la arquitectura, el diseño visual, las marcas comerciales, los logotipos y las tecnologías de optimización (motores de generación de horarios), pertenecen exclusivamente a SyncroEdu. La Institución no adquiere ningún derecho de propiedad sobre el software, limitándose su derecho al uso del servicio según lo descrito en estas Condiciones.</p>
+
+                        <h2 className="text-2xl font-bold text-gray-900 mt-12 mb-6">9. Duración y Término del Contrato</h2>
                         <ul className="list-disc pl-6 mb-6 space-y-2">
                             <li><strong>Plazo de Vigencia:</strong> La duración de la suscripción será la definida en la propuesta comercial firmada (usualmente de renovación anual automática).</li>
                             <li><strong>Término Anticipado:</strong> Cualquiera de las partes podrá poner término al servicio de forma anticipada en caso de incumplimiento grave de las obligaciones de la otra parte, o bien mediante aviso previo por escrito según los plazos establecidos en el contrato de suscripción individual.</li>
                             <li><strong>Descarga y Eliminación de Datos:</strong> Al término de la relación contractual, la Institución podrá descargar sus datos durante 30 días corridos. Vencido ese plazo, o antes si la Institución lo pide por escrito, SyncroEdu eliminará sus datos de los sistemas de producción dentro de 10 días hábiles y le entregará un acta de eliminación, según el Anexo de Encargo de Tratamiento de Datos. Las copias en los respaldos automáticos se eliminan al cumplirse su ciclo de retención, que no excede de 15 días corridos desde la eliminación. Solo se conservarán los datos que la ley obligue a mantener, por el plazo legal.</li>
                         </ul>
 
-                        <h2 className="text-2xl font-bold text-gray-900 mt-12 mb-6">9. Limitación de Responsabilidad (Techo de Indemnización)</h2>
+                        <h2 className="text-2xl font-bold text-gray-900 mt-12 mb-6">10. Limitación de Responsabilidad (Techo de Indemnización)</h2>
                         <p className="mb-4"><strong>Límite de Responsabilidad:</strong> Cada parte responde de los perjuicios directos que cause su incumplimiento. La responsabilidad total de SyncroEdu por cada año de contrato se limita al valor anual neto de la suscripción, esto es, doce (12) veces la mensualidad pactada.</p>
                         <p className="mb-6">Este límite no se aplica en caso de dolo o culpa grave, a los incumplimientos en materia de datos personales, ni cuando la ley no permita limitar la responsabilidad. Ninguna parte responde por caso fortuito o fuerza mayor.</p>
 
-                        <h2 className="text-2xl font-bold text-gray-900 mt-12 mb-6">10. Ley Aplicable y Jurisdicción</h2>
+                        <h2 className="text-2xl font-bold text-gray-900 mt-12 mb-6">11. Ley Aplicable y Jurisdicción</h2>
                         <p className="mb-6">Estas Condiciones se rigen e interpretan bajo las leyes de la República de Chile. Para cualquier controversia derivada de la interpretación, validez o ejecución de estas Condiciones, las partes fijan su domicilio y competencia territorial en la comuna de Concepción, sometiéndose a la jurisdicción de sus Tribunales Ordinarios de Justicia. (Nota: La Institución declara conocer y aceptar esta cláusula de jurisdicción y prórroga de competencia, la cual se ratificará formalmente de manera destacada en el respectivo Acuerdo Comercial firmado físicamente o por firma digital por el representante de la Institución).</p>
                     </div>
                 </motion.div>
