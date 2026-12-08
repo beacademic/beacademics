@@ -1,5 +1,13 @@
 import { canonicalUrl } from '../components/Seo';
 
+/** Autor con nombre: los buscadores leen cada página por separado y no resuelven un @id definido solo en la portada. */
+export const ORGANIZACION = {
+    '@type': 'Organization',
+    '@id': 'https://beacademics.com/#organization',
+    name: 'BE Academic',
+    url: 'https://beacademics.com/',
+};
+
 /** Datos estructurados comunes de las guías de /recursos/: artículo, preguntas frecuentes y ruta. */
 export function esquemasGuia(path: string, titulo: string, miga: string, faqs: { q: string; a: string }[]) {
     const url = canonicalUrl(path);
@@ -10,8 +18,8 @@ export function esquemasGuia(path: string, titulo: string, miga: string, faqs: {
             headline: titulo,
             inLanguage: 'es-CL',
             mainEntityOfPage: url,
-            author: { '@id': 'https://beacademics.com/#organization' },
-            publisher: { '@id': 'https://beacademics.com/#organization' },
+            author: ORGANIZACION,
+            publisher: ORGANIZACION,
         },
         {
             '@context': 'https://schema.org',

@@ -1,0 +1,31 @@
+# BE Academic
+
+> Empresa chilena de software para colegios (Sociedad de Formación BE Academic Limitada). Desarrolla SyncroEdu, para horarios y cumplimiento de la normativa docente chilena, y SyncroTime, generador de horarios en línea.
+
+SyncroEdu y SyncroTime son productos distintos. SyncroEdu es para colegios de Chile, se contrata con demostración y su valor depende de la dotación. SyncroTime es de autoservicio, para colegios y universidades de cualquier país. Skolvik aún no está disponible.
+
+## SyncroEdu
+- [SyncroEdu](https://beacademics.com/syncroedu/): qué hace, planes Básico y Premium, preguntas frecuentes
+- [Horarios escolares](https://beacademics.com/syncroedu/horarios-escolares/): generador de horarios con validación normativa (Plan Premium)
+- [Cumplimiento normativo](https://beacademics.com/syncroedu/cumplimiento-normativo/): revisión de la proporción 65/35 por docente
+- [Reemplazos docentes](https://beacademics.com/syncroedu/reemplazos-docentes/): gestión de ausencias y reemplazos
+- [Auditoría PIE](https://beacademics.com/syncroedu/auditoria-pie/): horas del Decreto 170
+- [Gestión de personas](https://beacademics.com/syncroedu/gestion-de-personas/): analítica de personal
+
+## SyncroTime
+- [SyncroTime](https://syncrotime.com/es/): generador de horarios escolares y universitarios, USD 42 al mes o USD 400 al año, prueba de 7 días
+
+## Recursos gratuitos sobre jornada docente en Chile
+- [Calculadora de horas docentes](https://beacademics.com/recursos/calculadora-horas-docentes/): horas lectivas, recreo y no lectivas según contrato
+- [Tabla 65/35](https://beacademics.com/recursos/tabla-horas-lectivas-no-lectivas/): contratos de 1 a 44 horas, con los valores oficiales del Mineduc
+- [Conversor de horas](https://beacademics.com/recursos/conversor-horas-pedagogicas-cronologicas/): pedagógicas a cronológicas
+- [Guía de la regla 65/35](https://beacademics.com/recursos/guia-regla-65-35/): Ley 20.903
+- [Guía de horas no lectivas](https://beacademics.com/recursos/guia-horas-no-lectivas/)
+- [Guía de horas PIE](https://beacademics.com/recursos/guia-horas-pie-decreto-170/): Decreto 170
+- [Guía de codocencia](https://beacademics.com/recursos/guia-codocencia-pie/)
+- [Estatuto Docente y jornada](https://beacademics.com/recursos/estatuto-docente-jornada/)
+- [Cómo hacer el horario escolar en Chile](https://beacademics.com/recursos/como-hacer-horario-escolar-chile/)
+- [Comparativa de programas de horarios](https://beacademics.com/recursos/comparativa-programas-horarios-escolares/)
+
+## Contacto
+- [Contacto y demostraciones](https://beacademics.com/contacto/)

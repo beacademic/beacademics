@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import SocialLinks from '../components/SocialLinks';
 import { openCookiePreferences } from '../lib/consent';
 import { Link } from 'react-router-dom';
-import { motion, AnimatePresence } from 'motion/react';
+import { motion } from 'motion/react';
 import { 
     Check, 
     CheckCircle2, 
@@ -106,6 +106,14 @@ const pageUrl = canonicalUrl('/syncroedu/');
 
 const faqs = [
     {
+        q: "¿Qué es SyncroEdu?",
+        a: "SyncroEdu es un software chileno de BE Academic para colegios. Ayuda a la UTP y a la dirección a armar el horario escolar, revisar la proporción 65/35 de cada docente (Ley 20.903), controlar las horas PIE (Decreto 170) y gestionar los reemplazos."
+    },
+    {
+        q: "¿En qué se diferencia SyncroEdu de SyncroTime?",
+        a: "Son dos productos distintos de BE Academic. SyncroTime genera horarios para colegios y universidades de cualquier país y se contrata en línea. SyncroEdu está hecho para colegios chilenos: además del horario, revisa la regla 65/35 y las horas PIE y gestiona reemplazos, con puesta en marcha acompañada."
+    },
+    {
         q: "¿Reemplaza completamente el Excel y generadores tradicionales como aSc Timetables?",
         a: "Sí, de manera integral. SyncroEdu unifica la generación de la malla horaria con la validación de la legislación chilena (Leyes 20.903, 21.625 y 19.070) y la gestión de reemplazos en terreno, reduciendo la duplicación de planillas y el riesgo de error humano."
     },
@@ -142,6 +150,7 @@ const schemaData = {
     "description": "Plataforma chilena de compliance educativo y generación de horarios escolares. Valida la Ley 20.903, 21.625 y 19.070, calcula proporción 65/35, horas PIE Decreto 170 y gestiona reemplazos docentes.",
     "creator": {
         "@type": "Organization",
+        "@id": "https://beacademics.com/#organization",
         "name": "BE Academic",
         "url": canonicalUrl('/')
     }
@@ -1146,15 +1155,12 @@ export default function SyncroEdu() {
                                 <span className="pr-4 font-display text-base md:text-lg">{faq.q}</span>
                                 <span aria-hidden="true" className="text-xl font-bold text-[#1F7A38] shrink-0">{faqOpen === i ? '−' : '+'}</span>
                             </button>
-                            <AnimatePresence>
-                                {faqOpen === i && (
-                                    <motion.div id={`faq-respuesta-${i}`} role="region" aria-labelledby={`faq-pregunta-${i}`} initial={{ height: 0 }} animate={{ height: 'auto' }} exit={{ height: 0 }} className="overflow-hidden">
-                                        <div className="px-6 pb-6 text-[#515154] text-sm leading-relaxed border-t border-black/5 pt-4">
-                                            {faq.a}
-                                        </div>
-                                    </motion.div>
-                                )}
-                            </AnimatePresence>
+                            {/* La respuesta siempre está en el HTML (oculta) para los buscadores que no ejecutan JavaScript. */}
+                            <div id={`faq-respuesta-${i}`} role="region" aria-labelledby={`faq-pregunta-${i}`} hidden={faqOpen !== i}>
+                                <div className="px-6 pb-6 text-[#515154] text-sm leading-relaxed border-t border-black/5 pt-4">
+                                    {faq.a}
+                                </div>
+                            </div>
                         </div>
                     ))}
                 </div>

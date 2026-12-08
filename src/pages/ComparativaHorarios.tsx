@@ -22,6 +22,12 @@ const PRODUCTOS = [
         destaca: 'Genera el horario, valida la regla 65/35 y las horas PIE y gestiona reemplazos.',
     },
     {
+        nombre: 'SyncroTime',
+        uso: 'En la nube, desde el navegador',
+        prueba: 'Prueba de 7 días sin tarjeta; los PDF llevan sello de agua. USD 42 al mes o USD 400 al año.',
+        destaca: 'Generación automática para colegios y universidades, control de carga docente y exportación a PDF y Excel. No valida la normativa chilena.',
+    },
+    {
         nombre: 'aSc TimeTables',
         uso: 'En línea o programa para Windows que funciona sin internet',
         prueba: 'Prueba sin la función de exportar y con marca de agua en las impresiones. Precio a pedido.',
@@ -53,12 +59,21 @@ const faqs = [
         a: 'Depende del colegio: cuántos docentes tiene, si necesita revisar la normativa chilena, si trabaja en línea y cuánto apoyo requiere. Pruebe con sus propios datos antes de decidir.',
     },
     {
+        q: '¿Qué alternativas en línea hay a aSc Horarios?',
+        a: 'De esta comparativa, funcionan en línea SyncroTime, SyncroEdu, Horaliza y DsHorario. aSc TimeTables también tiene versión en línea, además de su programa para Windows.',
+    },
+    {
+        q: '¿En qué se diferencian SyncroEdu y SyncroTime?',
+        a: 'Son dos productos distintos de BE Academic. SyncroTime genera horarios para colegios y universidades de cualquier país y se contrata en línea. SyncroEdu es para colegios chilenos: además del horario, revisa la regla 65/35 y las horas PIE y gestiona reemplazos, con puesta en marcha acompañada.',
+    },
+    {
         q: '¿Hay opciones gratuitas?',
         a: 'Según sus sitios, Horaliza y DsHorario tienen un nivel gratuito limitado, y aSc TimeTables y Peñalara GHC ofrecen versiones de prueba con restricciones.',
     },
 ];
 
 const FUENTES = [
+    { url: SYNCROTIME_URL, texto: 'SyncroTime' },
     { url: 'https://www.asctimetables.com/', texto: 'aSc TimeTables' },
     { url: 'https://www.penalara.com/es/queesghc', texto: 'Peñalara GHC' },
     { url: 'https://www.penalara.com/es/descargaghc', texto: 'descarga de GHC' },
@@ -84,10 +99,10 @@ export default function ComparativaHorarios() {
                 {TITULO}
             </h1>
             <p className="text-lg text-[#515154] max-w-3xl leading-relaxed mb-4">
-                Cinco alternativas para armar el horario de un colegio, con lo que cada proveedor publica en su sitio.
+                Seis alternativas para armar el horario de un colegio, con lo que cada proveedor publica en su sitio.
             </p>
             <p className="text-sm text-[#515154] max-w-3xl leading-relaxed mb-8">
-                Aviso: SyncroEdu es un producto de BE Academic, autora de esta página. Datos revisados el {REVISADO}; que una función no aparezca aquí no significa que el producto no la tenga. Confirme condiciones y precios con cada proveedor. Las marcas pertenecen a sus dueños.
+                Aviso: SyncroEdu y SyncroTime son productos de BE Academic, autora de esta página. Datos revisados el {REVISADO}; que una función no aparezca aquí no significa que el producto no la tenga. Confirme condiciones y precios con cada proveedor. Las marcas pertenecen a sus dueños.
             </p>
 
             <div className="overflow-x-auto rounded-2xl border border-black/5 bg-white mb-12" tabIndex={0} role="region" aria-label="Tabla comparativa">

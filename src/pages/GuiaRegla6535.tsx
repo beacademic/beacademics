@@ -5,6 +5,7 @@ import CtaDotacion from '../components/CtaDotacion';
 import { StatusBadge } from '../components/ui/StatusBadge';
 import { TABLA_GENERAL, TABLA_PRIORITARIOS } from '../data/jornadaDocente';
 import { formatoHoras } from '../lib/horas';
+import { ORGANIZACION } from '../lib/esquemasGuia';
 
 const PATH = '/recursos/guia-regla-65-35/';
 const pageUrl = canonicalUrl(PATH);
@@ -33,8 +34,8 @@ const schemaArticle = {
     headline: 'Regla 65/35 docente: qué es y cómo se aplica (Ley 20.903)',
     inLanguage: 'es-CL',
     mainEntityOfPage: pageUrl,
-    author: { '@id': 'https://beacademics.com/#organization' },
-    publisher: { '@id': 'https://beacademics.com/#organization' },
+    author: ORGANIZACION,
+    publisher: ORGANIZACION,
 };
 const schemaFaq = {
     '@context': 'https://schema.org',

@@ -81,6 +81,8 @@ const faqs = [
     },
 ];
 
+const [lectivas30, aula30, recreo30, noLectivas30] = TABLA_GENERAL[30];
+
 const schemaApp = {
     '@context': 'https://schema.org',
     '@type': 'WebApplication',
@@ -408,6 +410,14 @@ export default function CalculadoraHorasDocentes() {
                             <p className="rounded-2xl bg-[#F5F5F7] p-4 text-sm text-[#515154]">Ingrese las horas de contrato para ver el resultado.</p>
                         )}
                     </div>
+                </section>
+
+                {/* Respuesta corta para quien busca el método (y para los buscadores que la citan) */}
+                <section className="max-w-3xl mb-10 text-[#515154] leading-relaxed">
+                    <h2 className="text-2xl font-bold mb-3 font-display text-[#1D1D1F]">Cómo calcular las horas lectivas de un docente</h2>
+                    <p>
+                        Busque las horas de contrato en la tabla oficial del Mineduc; no multiplique por 0,65 y 0,35. La tabla redondea a clases de 45 minutos y separa el recreo, que no es lectivo ni no lectivo. Ejemplo: un contrato de 30 horas tiene como máximo {lectivas30} horas lectivas ({formatoHoras(aula30)} de aula), {formatoHoras(recreo30)} de recreo y {formatoHoras(noLectivas30)} no lectivas. Multiplicar por 0,35 daría 10 h 30 min no lectivas, porque suma el recreo.
+                    </p>
                 </section>
 
             <CtaDotacion
