@@ -127,7 +127,7 @@ const faqs = [
     },
     {
         q: "¿Todas estas funciones vienen en un solo plan?",
-        a: "No. El Plan Básico incluye generación de horarios, cargas horarias y el cumplimiento normativo 65/35. El Plan Premium agrega la Auditoría PIE (Decreto 170) con simulador financiero, la gestión de reemplazos de docentes y asistentes, la Ronda de Aula y el Radar de Patios, la Analítica de RRHH (Factor de Bradford) y la app móvil."
+        a: "No. El Plan Básico incluye las cargas horarias de docentes, la jornada de asistentes, los horarios de cursos y la alerta 65/35. El Plan Premium agrega el generador de horarios, la auditoría formal 65/35, la Auditoría PIE (Decreto 170) con simulador financiero, la gestión de reemplazos de docentes y asistentes, la Ronda de Aula y el Radar de Patios, la Analítica de RRHH (Factor de Bradford) y la app móvil."
     }
 ];
 

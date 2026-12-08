@@ -64,8 +64,8 @@ export const MODULOS: ModuloSyncroEdu[] = [
             'Editor interactivo con registro auditable de cada modificación.',
             'Envío automático de la malla horaria aprobada a los docentes.',
         ],
-        planes: ['Básico', 'Premium'],
-        planNota: 'La generación de horarios y las cargas horarias vienen desde el Plan Básico.',
+        planes: ['Premium'],
+        planNota: 'El generador de horarios es parte del Plan Premium. Las cargas horarias y los horarios de cursos vienen desde el Plan Básico.',
         faqs: [
             {
                 q: '¿Reemplaza a Excel y a generadores como aSc Horarios?',
@@ -123,7 +123,7 @@ export const MODULOS: ModuloSyncroEdu[] = [
             'Validación continua cada vez que cambia el horario o un contrato.',
         ],
         planes: ['Básico', 'Premium'],
-        planNota: 'El cumplimiento normativo 65/35 viene desde el Plan Básico.',
+        planNota: 'La alerta 65/35 viene desde el Plan Básico. La auditoría formal para fiscalización es parte del Plan Premium.',
         faqs: [
             {
                 q: '¿Qué leyes revisa SyncroEdu?',
