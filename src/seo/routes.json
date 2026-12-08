@@ -214,6 +214,11 @@
     },
     "/recursos/syncroedu-y-asc-horarios/": {
       "title": "aSc Horarios en Chile: comparación con SyncroEdu",
+      "alternates": {
+        "es-CL": "https://beacademics.com/recursos/syncroedu-y-asc-horarios/",
+        "es": "https://syncrotime.com/es/alternativa-asc-horarios/",
+        "x-default": "https://syncrotime.com/es/alternativa-asc-horarios/"
+      },
       "description": "aSc Horarios y SyncroEdu comparados para colegios chilenos: generación del horario, regla 65/35, horas PIE, reemplazos, prueba y precio.",
       "keywords": "asc horarios, asc horarios chile, alternativa a asc horarios, programa asc horarios",
       "lang": "es-CL",

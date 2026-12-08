@@ -172,15 +172,19 @@ export default function SyncroEduModulo({ modulo }: { modulo: ModuloSyncroEdu })
                             </Link>
                         ))}
                     </div>
-                    {modulo.slug === 'horarios-escolares' && (
+                    {modulo.slug === 'horarios-escolares' && [
+                        ['/recursos/comparativa-programas-horarios-escolares/', 'Comparativa de programas para hacer horarios escolares'],
+                        ['/recursos/syncroedu-y-asc-horarios/', 'aSc Horarios en Chile: comparación con SyncroEdu'],
+                    ].map(([to, texto]) => (
                         <Link
-                            to="/recursos/comparativa-programas-horarios-escolares/"
+                            key={to}
+                            to={to}
                             className="mt-3 rounded-2xl bg-white border border-black/5 p-4 font-semibold hover:shadow-sm transition-all flex items-center gap-3"
                         >
                             <ArrowRight className="w-5 h-5 text-[#007AFF]" aria-hidden="true" />
-                            <span>Comparativa de programas para hacer horarios escolares</span>
+                            <span>{texto}</span>
                         </Link>
-                    )}
+                    ))}
                     <Link
                         to="/recursos/calculadora-horas-docentes/"
                         className="mt-3 rounded-2xl bg-white border border-black/5 p-4 font-semibold hover:shadow-sm transition-all flex items-center gap-3"

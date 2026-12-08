@@ -19,6 +19,8 @@ export interface RouteMeta {
     noindex?: boolean;
     /** Canonical absoluto distinto de la propia URL (por ejemplo, otro dominio). La ruta queda fuera del sitemap. */
     canonical?: string;
+    /** Versiones por país o idioma (hreflang). Cada página enlazada debe declarar las mismas. */
+    alternates?: Record<string, string>;
 }
 
 const routes = seoData.routes as Record<string, RouteMeta>;
@@ -88,6 +90,9 @@ export default function Seo({
             {pageKeywords && <meta name="keywords" content={pageKeywords} />}
             {isNoindex && <meta name="robots" content="noindex, follow" />}
             <link rel="canonical" href={canonicalHref} />
+            {Object.entries(meta.alternates ?? {}).map(([hrefLang, href]) => (
+                <link key={hrefLang} rel="alternate" hrefLang={hrefLang} href={href} />
+            ))}
 
             {/* Open Graph */}
             <meta property="og:type" content="website" />

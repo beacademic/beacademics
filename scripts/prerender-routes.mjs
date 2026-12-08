@@ -54,6 +54,7 @@ function seoBlock(route, meta) {
     tag('meta', { name: 'description', content: meta.description }),
     ...(meta.noindex ? [tag('meta', { name: 'robots', content: 'noindex, follow' })] : []),
     tag('link', { rel: 'canonical', href: url }),
+    ...Object.entries(meta.alternates ?? {}).map(([hreflang, href]) => tag('link', { rel: 'alternate', hreflang, href })),
     tag('meta', { property: 'og:type', content: 'website' }),
     tag('meta', { property: 'og:site_name', content: site.name }),
     tag('meta', { property: 'og:locale', content: meta.locale }),

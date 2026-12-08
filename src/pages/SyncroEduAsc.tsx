@@ -42,8 +42,8 @@ export default function SyncroEduAsc() {
     return (
         <Guia
             path="/recursos/syncroedu-y-asc-horarios/"
-            titulo="SyncroEdu y aSc Horarios: comparación para colegios en Chile"
-            miga="SyncroEdu y aSc Horarios"
+            titulo="aSc Horarios en Chile: comparación con SyncroEdu"
+            miga="aSc Horarios en Chile"
             etiqueta="COMPARATIVA · ASC HORARIOS"
             intro="aSc Horarios (aSc TimeTables) es un generador de horarios escolares que se usa en distintos países. SyncroEdu está hecho para colegios chilenos: además de generar el horario, revisa la regla 65/35 y las horas PIE de cada docente. Si solo necesita generar el horario, SyncroTime es otra alternativa en línea."
             faqs={faqs}
