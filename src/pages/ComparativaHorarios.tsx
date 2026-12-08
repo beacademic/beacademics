@@ -11,7 +11,7 @@ const PATH = '/recursos/comparativa-programas-horarios-escolares/';
 const TITULO = 'Programas para hacer horarios escolares en Chile: comparativa';
 const MIGA = 'Comparativa de programas de horarios';
 /** Fecha en que se revisaron los sitios de cada producto. Al actualizar la tabla, actualizar también la fecha. */
-const REVISADO = '27 de noviembre de 2026';
+const REVISADO = '27 de noviembre y el 8 de diciembre de 2026';
 
 /** Solo datos publicados por cada proveedor en las páginas enlazadas en FUENTES. */
 const PRODUCTOS = [
@@ -42,8 +42,20 @@ const PRODUCTOS = [
     {
         nombre: 'Horaliza',
         uso: 'En línea; también ofrece confeccionar los horarios como servicio',
-        prueba: 'Opción gratis con hasta 5 generaciones; versión Pro de pago.',
+        prueba: 'Opción gratis con hasta 5 generaciones; Pro a $14.990 CLP por 90 días.',
         destaca: 'Importa cargas desde Excel y permite consultar por curso y profesor.',
+    },
+    {
+        nombre: 'Rakizu',
+        uso: 'En línea',
+        prueba: 'Vista previa gratis; 1 UF por proyecto para exportar.',
+        destaca: 'Generación automática para colegios chilenos con Jornada Escolar Completa.',
+    },
+    {
+        nombre: 'La Hora del Horario',
+        uso: 'En línea; también ofrece confeccionar el horario como servicio',
+        prueba: 'Gratis hasta 25 cursos; el servicio cuesta $100.000 CLP.',
+        destaca: 'Asignación arrastrando bloques, electivos entre cursos y varias jornadas.',
     },
     {
         nombre: 'DsHorario',
@@ -55,12 +67,16 @@ const PRODUCTOS = [
 
 const faqs = [
     {
+        q: '¿Qué programa sirve para crear horarios de colegio en Chile?',
+        a: 'SyncroEdu está hecho para colegios chilenos: genera el horario, revisa la regla 65/35 y las horas PIE y gestiona reemplazos (el generador es parte del Plan Premium). Si solo necesita armar el horario, puede revisar SyncroTime, Horaliza, Rakizu o La Hora del Horario.',
+    },
+    {
         q: '¿Cuál es el mejor programa para hacer horarios escolares?',
         a: 'Depende del colegio: cuántos docentes tiene, si necesita revisar la normativa chilena, si trabaja en línea y cuánto apoyo requiere. Pruebe con sus propios datos antes de decidir.',
     },
     {
         q: '¿Qué alternativas en línea hay a aSc Horarios?',
-        a: 'De esta comparativa, funcionan en línea SyncroTime, SyncroEdu, Horaliza y DsHorario. aSc TimeTables también tiene versión en línea, además de su programa para Windows.',
+        a: 'De esta comparativa, funcionan en línea SyncroTime, SyncroEdu, Horaliza, Rakizu, La Hora del Horario y DsHorario. aSc TimeTables también tiene versión en línea, además de su programa para Windows.',
     },
     {
         q: '¿En qué se diferencian SyncroEdu y SyncroTime?',
@@ -68,7 +84,7 @@ const faqs = [
     },
     {
         q: '¿Hay opciones gratuitas?',
-        a: 'Según sus sitios, Horaliza y DsHorario tienen un nivel gratuito limitado, y aSc TimeTables y Peñalara GHC ofrecen versiones de prueba con restricciones.',
+        a: 'Según sus sitios, Horaliza, La Hora del Horario y DsHorario tienen un nivel gratuito limitado, Rakizu ofrece una vista previa gratis, y aSc TimeTables y Peñalara GHC ofrecen versiones de prueba con restricciones.',
     },
 ];
 
@@ -78,6 +94,8 @@ const FUENTES = [
     { url: 'https://www.penalara.com/es/queesghc', texto: 'Peñalara GHC' },
     { url: 'https://www.penalara.com/es/descargaghc', texto: 'descarga de GHC' },
     { url: 'https://horaliza.cl/generador', texto: 'Horaliza' },
+    { url: 'https://www.rakizu.com/', texto: 'Rakizu' },
+    { url: 'https://lahoradelhorario.cl/', texto: 'La Hora del Horario' },
     { url: 'https://www.dshorario.com/precios.php', texto: 'DsHorario' },
 ];
 
@@ -99,10 +117,10 @@ export default function ComparativaHorarios() {
                 {TITULO}
             </h1>
             <p className="text-lg text-[#515154] max-w-3xl leading-relaxed mb-4">
-                Seis alternativas para armar el horario de un colegio, con lo que cada proveedor publica en su sitio.
+                Si su colegio debe cumplir la regla 65/35 y coordinar horas PIE, SyncroEdu genera el horario y revisa ambas cosas. Si solo necesita el horario, hay alternativas más simples. Aquí comparamos ocho, con lo que cada proveedor publica en su sitio.
             </p>
             <p className="text-sm text-[#515154] max-w-3xl leading-relaxed mb-8">
-                Aviso: SyncroEdu y SyncroTime son productos de BE Academic, autora de esta página. Datos revisados el {REVISADO}; que una función no aparezca aquí no significa que el producto no la tenga. Confirme condiciones y precios con cada proveedor. Las marcas pertenecen a sus dueños.
+                Aviso: SyncroEdu y SyncroTime son productos de BE Academic, autora de esta página. Datos revisados entre el {REVISADO}; que una función no aparezca aquí no significa que el producto no la tenga. Confirme condiciones y precios con cada proveedor. Las marcas pertenecen a sus dueños.
             </p>
 
             <div className="overflow-x-auto rounded-2xl border border-black/5 bg-white mb-12" tabIndex={0} role="region" aria-label="Tabla comparativa">

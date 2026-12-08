@@ -72,6 +72,10 @@ export const MODULOS: ModuloSyncroEdu[] = [
                 a: 'Sí. SyncroEdu une la generación de la malla horaria con la validación de las Leyes 20.903, 21.625 y 19.070 y con la gestión de reemplazos, así se evita duplicar planillas y el riesgo de error humano.',
             },
             {
+                q: '¿SyncroEdu sirve para optimizar los horarios docentes?',
+                a: 'Sí. El generador considera la disponibilidad, las horas máximas por día y las horas consecutivas de cada docente, y reduce las horas muertas. La UTP puede ajustar la propuesta a mano antes de aprobarla.',
+            },
+            {
                 q: '¿Qué datos se necesitan para generar el horario?',
                 a: 'La dotación y sus contratos, las salas, las asignaturas de cada curso y las restricciones, como la disponibilidad docente y los bloques de co-docencia PIE.',
             },

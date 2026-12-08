@@ -31,7 +31,12 @@ const RECURSOS = [
     {
         to: '/recursos/comparativa-programas-horarios-escolares/',
         titulo: 'Comparativa de programas de horarios',
-        texto: 'Cinco alternativas para hacer el horario escolar y qué revisar antes de elegir.',
+        texto: 'Ocho alternativas para hacer el horario escolar y qué revisar antes de elegir.',
+    },
+    {
+        to: '/recursos/programa-cargas-horarias-docentes/',
+        titulo: 'Programa para cargas horarias docentes',
+        texto: 'Qué debe hacer un programa de cargas horarias, el método paso a paso y una plantilla Excel.',
     },
     {
         to: '/recursos/como-hacer-horario-escolar-chile/',

@@ -205,12 +205,21 @@
     },
     "/recursos/comparativa-programas-horarios-escolares/": {
       "title": "Programas de horarios escolares en Chile: comparativa",
-      "description": "SyncroEdu, aSc TimeTables, Peñalara GHC, Horaliza y DsHorario: cómo se usan, cómo probarlos y qué revisar antes de elegir.",
+      "description": "Programas para crear horarios de colegio en Chile: SyncroEdu, SyncroTime, aSc, Horaliza, Rakizu y más. Cómo se usan, cómo probarlos y cuál elegir.",
       "keywords": "programa para hacer horarios escolares, asc horarios chile, alternativa a asc horarios, software de horarios para colegios",
       "lang": "es-CL",
       "locale": "es_CL",
       "changefreq": "monthly",
       "priority": "0.7"
+    },
+    "/recursos/programa-cargas-horarias-docentes/": {
+      "title": "Programa para cargas horarias docentes en Chile",
+      "description": "Cómo hacer la carga horaria docente según la regla 65/35: qué debe tener un programa, método paso a paso, plantilla Excel y calculadora gratis.",
+      "keywords": "programa para hacer cargas horarias, carga horaria docente, optimizar horarios docentes chile, planilla carga horaria docente",
+      "lang": "es-CL",
+      "locale": "es_CL",
+      "changefreq": "monthly",
+      "priority": "0.8"
     },
     "/recursos/como-hacer-horario-escolar-chile/": {
       "title": "Cómo hacer el horario escolar en Chile: 65/35 y PIE",

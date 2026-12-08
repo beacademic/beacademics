@@ -24,6 +24,7 @@ import GuiaHorasNoLectivas from './pages/GuiaHorasNoLectivas';
 import GuiaHorasPie from './pages/GuiaHorasPie';
 import GuiaCodocencia from './pages/GuiaCodocencia';
 import GuiaHorarioChile from './pages/GuiaHorarioChile';
+import GuiaCargasHorarias from './pages/GuiaCargasHorarias';
 import GuiaJornadaEstatuto from './pages/GuiaJornadaEstatuto';
 import ComparativaHorarios from './pages/ComparativaHorarios';
 import SyncroEduModulo from './pages/SyncroEduModulo';
@@ -67,6 +68,7 @@ export default function App() {
                     <Route path="/recursos/guia-horas-no-lectivas" element={<GuiaHorasNoLectivas />} />
                     <Route path="/recursos/guia-horas-pie-decreto-170" element={<GuiaHorasPie />} />
                     <Route path="/recursos/guia-codocencia-pie" element={<GuiaCodocencia />} />
+                    <Route path="/recursos/programa-cargas-horarias-docentes" element={<GuiaCargasHorarias />} />
                     <Route path="/recursos/como-hacer-horario-escolar-chile" element={<GuiaHorarioChile />} />
                     <Route path="/recursos/estatuto-docente-jornada" element={<GuiaJornadaEstatuto />} />
                     <Route path="/recursos/comparativa-programas-horarios-escolares" element={<ComparativaHorarios />} />
