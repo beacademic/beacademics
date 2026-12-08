@@ -111,7 +111,7 @@ const faqs = [
     },
     {
         q: "¿En qué se diferencia SyncroEdu de SyncroTime?",
-        a: "Son dos productos distintos de BE Academic. SyncroTime genera horarios para colegios y universidades de cualquier país y se contrata en línea. SyncroEdu está hecho para colegios chilenos: además del horario, revisa la regla 65/35 y las horas PIE y gestiona reemplazos, con puesta en marcha acompañada."
+        a: "Son dos productos distintos de BE Academic. SyncroTime genera horarios para colegios y universidades de cualquier país y se contrata en línea; no calcula horas lectivas y no lectivas. SyncroEdu está hecho para colegios chilenos: además del horario, revisa la regla 65/35 y las horas PIE y gestiona reemplazos, con puesta en marcha acompañada."
     },
     {
         q: "¿Reemplaza completamente el Excel y generadores tradicionales como aSc Timetables?",

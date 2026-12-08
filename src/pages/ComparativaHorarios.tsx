@@ -25,7 +25,7 @@ const PRODUCTOS = [
         nombre: 'SyncroTime',
         uso: 'En la nube, desde el navegador',
         prueba: 'Prueba de 7 días sin tarjeta; los PDF llevan sello de agua. USD 42 al mes o USD 400 al año.',
-        destaca: 'Generación automática para colegios y universidades, control de carga docente y exportación a PDF y Excel. No valida la normativa chilena.',
+        destaca: 'Generación automática para colegios y universidades, comparación de horas de contrato con horas asignadas y exportación a PDF y Excel. No calcula horas lectivas ni valida la normativa chilena.',
     },
     {
         nombre: 'aSc TimeTables',
@@ -64,7 +64,7 @@ const faqs = [
     },
     {
         q: '¿En qué se diferencian SyncroEdu y SyncroTime?',
-        a: 'Son dos productos distintos de BE Academic. SyncroTime genera horarios para colegios y universidades de cualquier país y se contrata en línea. SyncroEdu es para colegios chilenos: además del horario, revisa la regla 65/35 y las horas PIE y gestiona reemplazos, con puesta en marcha acompañada.',
+        a: 'Son dos productos distintos de BE Academic. SyncroTime genera horarios para colegios y universidades de cualquier país y se contrata en línea; no calcula horas lectivas y no lectivas. SyncroEdu es para colegios chilenos: además del horario, revisa la regla 65/35 y las horas PIE y gestiona reemplazos, con puesta en marcha acompañada.',
     },
     {
         q: '¿Hay opciones gratuitas?',
