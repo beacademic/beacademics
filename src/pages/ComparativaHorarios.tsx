@@ -160,7 +160,8 @@ export default function ComparativaHorarios() {
                 </ul>
                 <p className="mt-4">
                     Si su establecimiento no necesita validar la normativa chilena y quiere trabajar por su cuenta, BE Academic también ofrece{' '}
-                    <a href={SYNCROTIME_URL} className="underline">SyncroTime</a>, un generador de horarios en línea.
+                    <a href={SYNCROTIME_URL} className="underline">SyncroTime</a>, un generador de horarios en línea. Si hoy usa aSc, vea la{' '}
+                    <Link to="/recursos/syncroedu-y-asc-horarios/" className="underline">comparación entre SyncroEdu y aSc Horarios</Link>.
                 </p>
             </section>
 

@@ -27,6 +27,7 @@ SyncroEdu y SyncroTime son productos distintos. SyncroEdu es para colegios de Ch
 - [Programa para hacer cargas horarias docentes en Chile](https://beacademics.com/recursos/programa-cargas-horarias-docentes/): método, plantilla y SyncroEdu
 - [Cómo hacer el horario escolar en Chile](https://beacademics.com/recursos/como-hacer-horario-escolar-chile/)
 - [Comparativa de programas de horarios](https://beacademics.com/recursos/comparativa-programas-horarios-escolares/)
+- [SyncroEdu y aSc Horarios](https://beacademics.com/recursos/syncroedu-y-asc-horarios/): comparación para colegios en Chile
 
 ## Contacto
 - [Contacto y demostraciones](https://beacademics.com/contacto/)

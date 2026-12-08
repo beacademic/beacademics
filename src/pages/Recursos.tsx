@@ -34,6 +34,11 @@ const RECURSOS = [
         texto: 'Ocho alternativas para hacer el horario escolar y qué revisar antes de elegir.',
     },
     {
+        to: '/recursos/syncroedu-y-asc-horarios/',
+        titulo: 'SyncroEdu y aSc Horarios',
+        texto: 'Comparación para colegios chilenos: horario, regla 65/35, horas PIE, reemplazos y precio.',
+    },
+    {
         to: '/recursos/programa-cargas-horarias-docentes/',
         titulo: 'Programa para cargas horarias docentes',
         texto: 'Qué debe hacer un programa de cargas horarias, el método paso a paso y una plantilla Excel.',

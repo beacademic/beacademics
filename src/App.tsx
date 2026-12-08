@@ -27,6 +27,7 @@ import GuiaHorarioChile from './pages/GuiaHorarioChile';
 import GuiaCargasHorarias from './pages/GuiaCargasHorarias';
 import GuiaJornadaEstatuto from './pages/GuiaJornadaEstatuto';
 import ComparativaHorarios from './pages/ComparativaHorarios';
+import SyncroEduAsc from './pages/SyncroEduAsc';
 import SyncroEduModulo from './pages/SyncroEduModulo';
 import Privacidad from './pages/Privacidad';
 import Cookies from './pages/Cookies';
@@ -72,6 +73,7 @@ export default function App() {
                     <Route path="/recursos/como-hacer-horario-escolar-chile" element={<GuiaHorarioChile />} />
                     <Route path="/recursos/estatuto-docente-jornada" element={<GuiaJornadaEstatuto />} />
                     <Route path="/recursos/comparativa-programas-horarios-escolares" element={<ComparativaHorarios />} />
+                    <Route path="/recursos/syncroedu-y-asc-horarios" element={<SyncroEduAsc />} />
                     <Route path="/recursos/tabla-horas-lectivas-no-lectivas" element={<TablaHorasDocentes />} />
                     <Route path="/recursos/conversor-horas-pedagogicas-cronologicas" element={<ConversorHoras />} />
                     {/* URL antigua con tráfico en Google; el build también genera una página de redirección estática. */}

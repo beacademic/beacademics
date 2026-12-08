@@ -212,6 +212,15 @@
       "changefreq": "monthly",
       "priority": "0.7"
     },
+    "/recursos/syncroedu-y-asc-horarios/": {
+      "title": "aSc Horarios en Chile: comparación con SyncroEdu",
+      "description": "aSc Horarios y SyncroEdu comparados para colegios chilenos: generación del horario, regla 65/35, horas PIE, reemplazos, prueba y precio.",
+      "keywords": "asc horarios, asc horarios chile, alternativa a asc horarios, programa asc horarios",
+      "lang": "es-CL",
+      "locale": "es_CL",
+      "changefreq": "monthly",
+      "priority": "0.8"
+    },
     "/recursos/programa-cargas-horarias-docentes/": {
       "title": "Programa para cargas horarias docentes en Chile",
       "description": "Cómo hacer la carga horaria docente según la regla 65/35: qué debe tener un programa, método paso a paso, plantilla Excel y calculadora gratis.",
