@@ -33,6 +33,14 @@
       "changefreq": "weekly",
       "priority": "0.95"
     },
+    "/syncroedu/planes/": {
+      "title": "Planes y precios de SyncroEdu | BE Academic",
+      "description": "Precios de lista de SyncroEdu en UF más IVA según la dotación del colegio, implementación única y qué incluye cada plan, Basic y Premium.",
+      "lang": "es-CL",
+      "locale": "es_CL",
+      "changefreq": "monthly",
+      "priority": "0.9"
+    },
     "/syncroedu/horarios-escolares/": {
       "title": "Generador de horarios para colegios en Chile | SyncroEdu",
       "description": "Software generador de horarios escolares: disponibilidad docente, salas y bloques PIE, con validación de la regla 65/35. Para colegios en Chile.",

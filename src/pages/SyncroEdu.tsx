@@ -131,11 +131,11 @@ const faqs = [
     },
     {
         q: "¿El valor de la suscripción varía según el número de funcionarios?",
-        a: "Sí. Contamos con planes adaptados por tramos de dotación total (docentes y asistentes de la educación), lo que permite a colegios pequeños, medianos y grandes acceder a la plataforma con tarifas proporcionales."
+        a: "Sí. Contamos con planes adaptados por tramos de dotación total (docentes y asistentes de la educación), desde 3 UF + IVA al mes en Basic y 4 UF + IVA en Premium, más una implementación de pago único. Los precios de lista están en beacademics.com/syncroedu/planes/."
     },
     {
         q: "¿Todas estas funciones vienen en un solo plan?",
-        a: "No. El Plan Básico incluye las cargas horarias de docentes, la jornada de asistentes, los horarios de cursos y la alerta 65/35. El Plan Premium agrega el generador de horarios, la auditoría formal 65/35, la Auditoría PIE (Decreto 170) con simulador financiero, la gestión de reemplazos de docentes y asistentes, la Ronda de Aula y el Radar de Patios, la Analítica de RRHH (Factor de Bradford) y la app móvil."
+        a: "No. El Plan Básico incluye las cargas horarias de docentes, la jornada de asistentes, los horarios de cursos y la alerta 65/35. El Plan Premium agrega el generador de horarios, la auditoría formal 65/35, la Auditoría PIE (Decreto 170) con simulador financiero, la gestión de reemplazos de docentes y asistentes, la Ronda de Aula y el Radar de Patios, la Analítica de RRHH (Factor de Bradford) y, cuando se publique, la app móvil."
     }
 ];
 
@@ -714,7 +714,7 @@ export default function SyncroEdu() {
                             </li>
                             <li className="flex items-start gap-3">
                                 <Check className="w-4 h-4 text-[#34C759] shrink-0 mt-0.5" />
-                                <span>Gestión de reemplazos desde app móvil con bitácora oficial en PDF.</span>
+                                <span>Gestión de reemplazos con bitácora oficial en PDF.</span>
                             </li>
                             <li className="flex items-start gap-3">
                                 <Check className="w-4 h-4 text-[#34C759] shrink-0 mt-0.5" />
@@ -848,15 +848,15 @@ export default function SyncroEdu() {
                             <div className="flex-1 space-y-6">
                                 <StatusBadge label="MÓDULO 03 · CONTINUIDAD EN TERRENO" variant="purple" pulse={false} />
                                 <h3 className="text-3xl md:text-4xl font-bold text-[#1D1D1F] font-display">
-                                    Reemplazos urgentes desde el celular en segundos.
+                                    Reemplazos urgentes resueltos en segundos.
                                 </h3>
                                 <p className="text-[#515154] text-base md:text-lg leading-relaxed font-normal">
-                                    Los directivos pueden resolver ausencias imprevistas mientras recorren los pasillos del establecimiento. El buscador examina toda la dotación disponible y sugiere al docente o reemplazante idóneo.
+                                    Los directivos pueden resolver ausencias imprevistas apenas se producen. El buscador examina toda la dotación disponible y sugiere al docente o reemplazante idóneo.
                                 </p>
                                 <div className="space-y-3 text-sm text-[#1D1D1F]">
                                     <div className="flex items-center gap-3">
                                         <CheckCircle2 className="w-5 h-5 text-[#34C759] shrink-0" />
-                                        <span>App Directiva nativa para iOS y Android.</span>
+                                        <span>App directiva para iOS y Android, próximamente en App Store y Google Play.</span>
                                     </div>
                                     <div className="flex items-center gap-3">
                                         <CheckCircle2 className="w-5 h-5 text-[#34C759] shrink-0" />
@@ -1025,7 +1025,7 @@ export default function SyncroEdu() {
                         <ul className="space-y-3 text-sm text-[#515154]">
                             <li className="flex items-start gap-2">
                                 <Check className="w-4 h-4 text-[#34C759] shrink-0 mt-0.5" />
-                                <span>Reemplazos asignados desde el celular.</span>
+                                <span>Reemplazos asignados en la plataforma.</span>
                             </li>
                             <li className="flex items-start gap-2">
                                 <Check className="w-4 h-4 text-[#34C759] shrink-0 mt-0.5" />
@@ -1128,7 +1128,7 @@ export default function SyncroEdu() {
                     <BentoCard glowColor="#FF9500">
                         <Zap className="w-8 h-8 text-[#FF9500] mb-4" />
                         <h3 className="font-bold text-base text-[#1D1D1F] mb-2 font-display">Sincronización Continua</h3>
-                        <p className="text-sm text-[#515154] leading-relaxed">Cualquier ajuste realizado en la web se propaga a la app móvil de los directivos al instante.</p>
+                        <p className="text-sm text-[#515154] leading-relaxed">Cualquier ajuste queda disponible al instante para el equipo directivo.</p>
                     </BentoCard>
                 </div>
             </section>
@@ -1164,6 +1164,12 @@ export default function SyncroEdu() {
                         </div>
                     ))}
                 </div>
+
+                <p className="mt-8 text-center">
+                    <Link to="/syncroedu/planes/" className="touch-target font-semibold text-[#0066CC] hover:underline underline-offset-2">
+                        Ver planes y precios
+                    </Link>
+                </p>
             </section>
 
             {/* SECCIÓN 13 — FORMULARIO & CONTACTO BENTO */}
@@ -1189,7 +1195,7 @@ export default function SyncroEdu() {
                             </div>
                             <div className="flex items-center gap-3 text-sm text-[#1D1D1F]">
                                 <CheckCircle2 className="w-5 h-5 text-[#34C759] shrink-0" />
-                                <span>Demostración de la App Móvil para reemplazos urgentes.</span>
+                                <span>Demostración de la gestión de reemplazos urgentes.</span>
                             </div>
                             <div className="flex items-center gap-3 text-sm text-[#1D1D1F]">
                                 <CheckCircle2 className="w-5 h-5 text-[#34C759] shrink-0" />
@@ -1303,6 +1309,7 @@ export default function SyncroEdu() {
                             <button onClick={() => scrollToId('riesgo-financiero')} className="hover:text-white transition-colors text-left cursor-pointer">Riesgo Financiero</button>
                             <button onClick={() => scrollToId('caso-piloto')} className="hover:text-white transition-colors text-left cursor-pointer">Caso real</button>
                             <button onClick={() => scrollToId('faq')} className="hover:text-white transition-colors text-left cursor-pointer">Preguntas Frecuentes</button>
+                            <Link to="/syncroedu/planes/" className="hover:text-white transition-colors">Planes y precios</Link>
                             {MODULOS.map((modulo) => (
                                 <Link key={modulo.slug} to={`/syncroedu/${modulo.slug}/`} className="hover:text-white transition-colors">{modulo.nombre}</Link>
                             ))}

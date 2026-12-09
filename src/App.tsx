@@ -10,6 +10,7 @@ import { MotionConfig } from 'motion/react';
 import Home from './pages/Home';
 import Portal from './pages/Portal';
 import SyncroEdu from './pages/SyncroEdu';
+import SyncroEduPlanes from './pages/SyncroEduPlanes';
 import Contacto from './pages/Contacto';
 import Skolvik from './pages/Skolvik';
 import Legal from './pages/Legal';
@@ -48,6 +49,7 @@ export default function App() {
                 <Routes>
                     <Route path="/" element={<Home />} />
                     <Route path="/syncroedu" element={<SyncroEdu />} />
+                    <Route path="/syncroedu/planes" element={<SyncroEduPlanes />} />
                     {MODULOS.map((modulo) => (
                         <Fragment key={modulo.slug}>
                             <Route path={`/syncroedu/${modulo.slug}`} element={<SyncroEduModulo modulo={modulo} />} />

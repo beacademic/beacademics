@@ -147,9 +147,9 @@ export const MODULOS: ModuloSyncroEdu[] = [
         slug: 'reemplazos-docentes',
         nombre: 'Reemplazos docentes',
         badge: 'MÓDULO · CONTINUIDAD EN TERRENO',
-        h1: 'Gestión de reemplazos docentes desde el celular',
+        h1: 'Gestión de reemplazos docentes para colegios',
         intro:
-            'Cuando falta un docente, SyncroEdu busca en toda la dotación quién está disponible según su especialidad y sugiere el reemplazo idóneo. La dirección lo resuelve desde la app mientras recorre el colegio, y cada cobertura queda registrada.',
+            'Cuando falta un docente, SyncroEdu busca en toda la dotación quién está disponible según su especialidad y sugiere el reemplazo idóneo. La dirección lo resuelve en el momento y cada cobertura queda registrada.',
         imagen: {
             src: '/Dashboard-movil.webp',
             alt: 'App móvil de SyncroEdu con el resumen operativo y la cobertura de reemplazos del día',
@@ -175,14 +175,14 @@ export const MODULOS: ModuloSyncroEdu[] = [
         solucionTexto:
             'El buscador revisa en tiempo real la disponibilidad de docentes y asistentes de la educación según el horario y la especialidad, y sugiere a quién asignar. Cada reemplazo genera un registro oficial en PDF listo para fiscalizaciones.',
         funciones: [
-            'App directiva para iOS y Android.',
+            'App directiva para iOS y Android, próximamente en App Store y Google Play.',
             'Buscador de personal disponible en tiempo real según especialidad.',
             'Reemplazos de docentes y de asistentes de la educación.',
             'Bitácora oficial en PDF lista para fiscalizaciones del MINEDUC.',
             'Ronda de Aula y Radar de Patios para el seguimiento en terreno.',
         ],
         planes: ['Premium'],
-        planNota: 'La gestión de reemplazos y la app móvil son parte del Plan Premium.',
+        planNota: 'La gestión de reemplazos es parte del Plan Premium, igual que la app móvil cuando se publique.',
         faqs: [
             {
                 q: '¿Funciona para asistentes de la educación?',
@@ -194,7 +194,7 @@ export const MODULOS: ModuloSyncroEdu[] = [
             },
             {
                 q: '¿Se necesita instalar algo?',
-                a: 'La plataforma funciona en la nube desde el navegador, y la app directiva está disponible para iOS y Android.',
+                a: 'La plataforma funciona en la nube desde el navegador, sin instalar nada. La app directiva para iOS y Android aún no está publicada en las tiendas.',
             },
         ],
     },
@@ -248,7 +248,7 @@ export const MODULOS: ModuloSyncroEdu[] = [
             },
             {
                 q: '¿El precio depende del número de funcionarios?',
-                a: 'Sí. Los planes van por tramos de dotación total (docentes y asistentes de la educación), con tarifas proporcionales para colegios pequeños, medianos y grandes.',
+                a: 'Sí. Los planes van por tramos de dotación total (docentes y asistentes de la educación), y los precios de lista están publicados en beacademics.com/syncroedu/planes/.',
             },
         ],
     },
@@ -302,7 +302,7 @@ export const MODULOS: ModuloSyncroEdu[] = [
             },
             {
                 q: '¿En qué plan está?',
-                a: 'La Auditoría PIE con simulador financiero es parte del Plan Premium, junto con reemplazos, analítica de RRHH y la app móvil.',
+                a: 'La Auditoría PIE con simulador financiero es parte del Plan Premium, junto con reemplazos y analítica de RRHH.',
             },
         ],
     },

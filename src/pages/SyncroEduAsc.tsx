@@ -9,14 +9,14 @@ const REVISADO = '8 de diciembre de 2026';
 
 const FILAS = [
     ['Para quién es', 'Colegios chilenos', 'Colegios de distintos países'],
-    ['Cómo se usa', 'En la nube, desde el navegador; app directiva para iOS y Android (Plan Premium)', 'En línea o programa para Windows que funciona sin internet; tiene aplicación móvil'],
+    ['Cómo se usa', 'En la nube, desde el navegador; app directiva aún no publicada en las tiendas', 'En línea o programa para Windows que funciona sin internet; tiene aplicación móvil'],
     ['Generación automática', 'Sí, en el Plan Premium', 'Sí'],
     ['Regla 65/35', 'Alerta por docente desde el Plan Básico', 'No aparece en su sitio'],
     ['Horas PIE (Decreto 170)', 'Auditoría PIE en el Plan Premium', 'No aparece en su sitio'],
     ['Reemplazos', 'Sugiere a quién asignar y deja registro en PDF (Plan Premium)', 'Módulo de sustituciones que sugiere al docente'],
     ['Libro de clases', 'No es un libro de clases', 'Incluye registro de clases'],
     ['Para probarlo', 'Demostración guiada', 'Prueba gratuita sin la función de exportar y con marca de agua en las impresiones'],
-    ['Precio', 'Cotización según el colegio', 'No publicado en su sitio'],
+    ['Precio', 'Publicado: desde 3 UF + IVA al mes (Basic) o 4 UF (Premium), según dotación', 'No publicado en su sitio'],
 ];
 
 const faqs = [

@@ -6,6 +6,7 @@ SyncroEdu y SyncroTime son productos distintos. SyncroEdu es para colegios de Ch
 
 ## SyncroEdu
 - [SyncroEdu](https://beacademics.com/syncroedu/): qué hace, planes Básico y Premium, preguntas frecuentes
+- [Planes y precios](https://beacademics.com/syncroedu/planes/): precios de lista en UF más IVA por dotación; Basic desde 3 UF y Premium desde 4 UF al mes
 - [Horarios escolares](https://beacademics.com/syncroedu/horarios-escolares/): generador de horarios con validación normativa (Plan Premium)
 - [Cumplimiento normativo](https://beacademics.com/syncroedu/cumplimiento-normativo/): revisión de la proporción 65/35 por docente
 - [Reemplazos docentes](https://beacademics.com/syncroedu/reemplazos-docentes/): gestión de ausencias y reemplazos
