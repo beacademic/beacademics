@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Check, Minus } from 'lucide-react';
 import Seo from '../components/Seo';
@@ -47,6 +48,62 @@ function Celda({ valor }: { valor: boolean | string }) {
     );
 }
 
+/** Tope de funcionarios de cada fila de TRAMOS. */
+const TOPES = [30, 60, 100, 150, Infinity];
+const IMPLEMENTACION = [8.5, 9.5];
+
+const uf = (valor: number) => valor.toLocaleString('es-CL', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
+function Calculador() {
+    const [texto, setTexto] = useState('45');
+    const funcionarios = Math.floor(Number(texto));
+    const valido = funcionarios >= 1;
+    const tramo = TRAMOS[TOPES.findIndex((tope) => funcionarios <= tope)];
+
+    return (
+        <section aria-labelledby="calculador" className="mt-10 rounded-3xl border border-black/5 bg-white p-5 sm:p-8">
+            <h2 id="calculador" className="text-2xl font-bold mb-4 font-display">Calcule el precio de su colegio</h2>
+            <label htmlFor="funcionarios" className="block text-sm font-semibold mb-2">Número de funcionarios (docentes y asistentes)</label>
+            <div className="flex items-center gap-4">
+                <input
+                    type="range" min={1} max={200} value={valido ? Math.min(funcionarios, 200) : 1}
+                    onChange={(e) => setTexto(e.target.value)}
+                    aria-label="Mover para elegir el número de funcionarios"
+                    className="flex-1 min-w-0 h-11 accent-[#1F7A38] cursor-pointer"
+                />
+                <input
+                    id="funcionarios" type="number" inputMode="numeric" min={1} value={texto}
+                    onChange={(e) => setTexto(e.target.value)}
+                    className="w-24 h-11 rounded-xl border border-black/15 px-3 text-base text-center"
+                />
+            </div>
+
+            <div aria-live="polite" className="mt-5">
+                {valido ? (
+                    <>
+                        <p className="text-sm text-[#515154] mb-3">Tramo: {tramo[0].replace(' (sin límite)', '')} funcionarios</p>
+                        <div className="grid sm:grid-cols-2 gap-4">
+                            {['Basic', 'Premium'].map((plan, i) => {
+                                const mensual = Number(tramo[i + 1].replace(',', '.'));
+                                return (
+                                    <div key={plan} className="rounded-2xl bg-[#F5F5F7] p-5">
+                                        <h3 className="font-semibold">Plan {plan}</h3>
+                                        <p className="mt-1"><span className="text-3xl font-bold font-display">{tramo[i + 1]} UF</span> + IVA al mes</p>
+                                        <p className="mt-3 text-sm text-[#515154]">Implementación única: {uf(IMPLEMENTACION[i])} UF + IVA</p>
+                                        <p className="text-sm text-[#515154]">Primer año (12 meses e implementación): {uf(mensual * 12 + IMPLEMENTACION[i])} UF + IVA</p>
+                                    </div>
+                                );
+                            })}
+                        </div>
+                    </>
+                ) : (
+                    <p className="text-sm text-[#515154]">Escriba cuántos funcionarios tiene el colegio.</p>
+                )}
+            </div>
+        </section>
+    );
+}
+
 const titulo = 'text-2xl font-bold mt-12 mb-4 font-display';
 const caja = 'overflow-x-auto rounded-2xl border border-black/5 bg-white';
 const celda = 'px-3 sm:px-4 py-3 border-t border-black/5';
@@ -70,6 +127,8 @@ export default function SyncroEduPlanes() {
                 <p className="text-lg text-[#515154] leading-relaxed">
                     Dos planes para colegios en Chile. El valor depende de la dotación total (docentes y asistentes de la educación) y no hay un número máximo de funcionarios.
                 </p>
+
+                <Calculador />
 
                 <h2 className={titulo}>Suscripción mensual</h2>
                 <div className={caja}>
