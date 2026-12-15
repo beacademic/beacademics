@@ -18,7 +18,7 @@ type Plan = { nombre: string; para: string; hasta60: number; desde61: number };
 const PLANES: Plan[] = [
     { nombre: 'Horarios', para: 'Colegio de cualquier tamaño', hasta60: 2, desde61: 2 },
     { nombre: 'Gestión', para: 'Un colegio', hasta60: 3, desde61: 4 },
-    { nombre: 'Red', para: 'Sostenedor con 3 o más colegios, por colegio', hasta60: 2.55, desde61: 3.4 },
+    { nombre: 'Red', para: 'Sostenedor con 3 o más colegios, por colegio', hasta60: 3.4, desde61: 3.4 },
 ];
 
 const uf = (valor: number) => valor.toLocaleString('es-CL', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
@@ -110,8 +110,7 @@ const FILAS_PRECIO: [string, number][] = [
     ['Horarios (cualquier tamaño)', 2],
     ['Gestión, hasta 60 funcionarios', 3],
     ['Gestión, desde 61 funcionarios', 4],
-    ['Red, hasta 60 funcionarios (3 o más colegios, por colegio)', 2.55],
-    ['Red, desde 61 funcionarios (3 o más colegios, por colegio)', 3.4],
+    ['Red (3 o más colegios, por colegio, sin tramos)', 3.4],
 ];
 
 export default function SyncroEduPlanes() {
@@ -158,7 +157,7 @@ export default function SyncroEduPlanes() {
                         </tbody>
                     </table>
                 </div>
-                <p className="text-sm text-[#515154] mt-3">Precios de lista vigentes desde el {VIGENTES_DESDE}. El plan Red cuesta 15 % menos que Gestión del mismo tamaño.</p>
+                <p className="text-sm text-[#515154] mt-3">Precios de lista vigentes desde el {VIGENTES_DESDE}. El plan Red es para sostenedores con 3 o más colegios: 3,4 UF por colegio, 15 % menos que Gestión de 4 UF, sin tramos por número de funcionarios.</p>
 
                 <h2 className={titulo}>Qué incluye cada plan</h2>
                 <div className={caja}>
