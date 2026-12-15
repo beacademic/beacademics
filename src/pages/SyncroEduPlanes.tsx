@@ -190,7 +190,6 @@ export default function SyncroEduPlanes() {
                 <ul className="list-disc pl-6 space-y-2 text-[#515154] leading-relaxed">
                     <li><strong>{IMPLEMENTACION_UF} UF + IVA</strong>, en todos los planes.</li>
                     <li>Se cobra también con contrato anual, salvo que el colegio traiga a otro cliente que firme (programa de referidos).</li>
-                    <li><strong>Programa fundadores:</strong> implementación a costo cero para los 5 primeros colegios que firmen antes del 31 de marzo de 2027.</li>
                 </ul>
 
                 <h2 className={titulo}>Condiciones</h2>
