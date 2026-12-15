@@ -80,7 +80,7 @@ export default function CondicionesSyncroEdu() {
 
                         <h2 className="text-2xl font-bold text-gray-900 mt-12 mb-6">4. Cuentas de Usuario y Seguridad</h2>
                         <ul className="list-disc pl-6 mb-6 space-y-2">
-                            <li><strong>Administración y Creación de Accesos:</strong> SyncroEdu administra de manera centralizada la creación y habilitación de todas las cuentas de usuario de la plataforma. El precio de SyncroEdu no depende del número de usuarios: no se cobra por usuario.</li>
+                            <li><strong>Administración y Creación de Accesos:</strong> SyncroEdu administra de manera centralizada la creación y habilitación de todas las cuentas de usuario de la plataforma. No se cobra por usuario. El Plan Horarios incluye 3 usuarios web; los planes Gestión y Red, usuarios web ilimitados.</li>
                             <li><strong>Custodia de Contraseñas:</strong> El Cliente es responsable de mantener la confidencialidad de sus contraseñas. Cualquier acción realizada con las cuentas creadas bajo la administración del colegio será responsabilidad exclusiva de la Institución.</li>
                             <li><strong>Acceso Móvil:</strong> La aplicación móvil aún no está publicada en App Store ni Google Play. Cuando esté disponible, será parte de los planes Gestión y Red y el Administrador del establecimiento podrá permitir o bloquear su uso desde el panel de control.</li>
                         </ul>

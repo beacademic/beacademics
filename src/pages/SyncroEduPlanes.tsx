@@ -34,6 +34,7 @@ const FUNCIONES: [string, boolean | string, boolean | string, boolean | string][
     ['Auditoría 65/35 y analítica de personas', false, true, true],
     ['Ronda de Aula y Radar de Patios', false, true, true],
     ['App móvil para directivos (aún no está en App Store ni Google Play)', false, 'Cuando se publique', 'Cuando se publique'],
+    ['Usuarios web', '3', 'Sin límite', 'Sin límite'],
     ['Soporte', 'Correo, respuesta en 48 horas hábiles', 'Correo y WhatsApp', 'Correo y WhatsApp con prioridad'],
     ['Puesta en marcha', 'Carga inicial y capacitación', 'Carga de datos, 3 capacitaciones y 2 meses de acompañamiento', 'Como Gestión, más una capacitación extra al año'],
     ['Facturación', 'Por colegio', 'Por colegio', 'Una sola factura'],
@@ -189,11 +190,14 @@ export default function SyncroEduPlanes() {
                 <ul className="list-disc pl-6 space-y-2 text-[#515154] leading-relaxed">
                     <li><strong>{IMPLEMENTACION_UF} UF + IVA</strong>, en todos los planes.</li>
                     <li>Se cobra también con contrato anual, salvo que el colegio traiga a otro cliente que firme (programa de referidos).</li>
+                    <li>Se paga en dos partes: 50 % al iniciar la capacitación y 50 % al terminarla.</li>
                 </ul>
 
                 <h2 className={titulo}>Condiciones</h2>
                 <ul className="list-disc pl-6 space-y-2 mb-12 text-[#515154] leading-relaxed">
                     <li>Los precios se expresan en UF y no incluyen IVA. Se factura en pesos chilenos al valor de la UF del día de emisión de la factura.</li>
+                    <li>El plan Gestión hasta 60 funcionarios admite un exceso de hasta 10 % (66 funcionarios) sin cambio de precio. Sobre ese margen no se pueden agregar funcionarios hasta la renovación, y el cambio de tramo se aplica en la renovación anual.</li>
+                    <li>El plan Red se contrata solo como Gestión para 3 o más colegios; no aplica sobre el plan Horarios.</li>
                     <li>El soporte se atiende de lunes a viernes hábiles, de 9:00 a 18:00.</li>
                     <li>
                         Rigen las <Link to="/condiciones-syncroedu/" className="underline">Condiciones de Servicio</Link> y la propuesta comercial firmada.
