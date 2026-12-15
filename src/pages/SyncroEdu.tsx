@@ -135,7 +135,7 @@ const faqs = [
     },
     {
         q: "¿Todas estas funciones vienen en un solo plan?",
-        a: "No. El plan Horarios incluye las cargas horarias de docentes, la jornada de asistentes, los horarios de cursos, el generador de horarios y la alerta 65/35; reemplazos y PIE con auditoría son módulos opcionales. El plan Gestión agrega reemplazos y ausencias, la auditoría 65/35, la Auditoría PIE (Decreto 170) con simulador financiero, la analítica de personas, la Ronda de Aula, el Radar de Patios y, cuando se publique, la app móvil. El plan Red es Gestión con 15 % menos para sostenedores con 3 o más colegios."
+        a: "No. El plan Horarios incluye las cargas horarias de docentes, la jornada de asistentes, los horarios de cursos, el generador de horarios y la alerta 65/35; reemplazos y PIE con auditoría son módulos opcionales. El plan Gestión agrega reemplazos y ausencias, la auditoría 65/35, la Auditoría PIE (Decreto 170) con simulador financiero, la analítica de personas, la Ronda de Aula, el Radar de Patios y, cuando se publique, la app móvil. El plan Red es Gestión para sostenedores con 3 o más colegios: 3,4 UF por colegio, sin mínimo ni máximo de funcionarios."
     }
 ];
 
