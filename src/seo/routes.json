@@ -35,7 +35,7 @@
     },
     "/syncroedu/planes/": {
       "title": "Planes y precios de SyncroEdu | BE Academic",
-      "description": "Precios de lista de SyncroEdu en UF más IVA según la dotación del colegio, implementación única y qué incluye cada plan, Basic y Premium.",
+      "description": "Precios de lista de SyncroEdu por colegio en UF más IVA, implementación única y qué incluye cada plan: Horarios, Gestión y Red.",
       "lang": "es-CL",
       "locale": "es_CL",
       "changefreq": "monthly",

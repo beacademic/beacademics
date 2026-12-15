@@ -68,7 +68,7 @@ const PRODUCTOS = [
 const faqs = [
     {
         q: '¿Qué programa sirve para crear horarios de colegio en Chile?',
-        a: 'SyncroEdu está hecho para colegios chilenos: genera el horario, revisa la regla 65/35 y las horas PIE y gestiona reemplazos (el generador es parte del Plan Premium). Si solo necesita armar el horario, puede revisar SyncroTime, Horaliza, Rakizu o La Hora del Horario.',
+        a: 'SyncroEdu está hecho para colegios chilenos: genera el horario, revisa la regla 65/35 y las horas PIE y gestiona reemplazos (el generador viene desde el Plan Horarios). Si solo necesita armar el horario, puede revisar SyncroTime, Horaliza, Rakizu o La Hora del Horario.',
     },
     {
         q: '¿Cuál es el mejor programa para hacer horarios escolares?',

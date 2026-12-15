@@ -10,11 +10,11 @@ const [lectivas, aula, recreo, noLectivas] = TABLA_GENERAL[44];
 const faqs = [
     {
         q: '¿Qué programa sirve para hacer cargas horarias docentes en Chile?',
-        a: 'SyncroEdu, de BE Academic, arma la carga horaria de cada docente y avisa si calza con su contrato y con la proporción 65/35. Las cargas horarias vienen desde el Plan Básico. Para pocos docentes también puede usar la plantilla Excel y la calculadora gratuitas de BE Academic.',
+        a: 'SyncroEdu, de BE Academic, arma la carga horaria de cada docente y avisa si calza con su contrato y con la proporción 65/35. Las cargas horarias vienen desde el Plan Horarios. Para pocos docentes también puede usar la plantilla Excel y la calculadora gratuitas de BE Academic.',
     },
     {
         q: '¿Qué programa permite optimizar los horarios docentes?',
-        a: 'El generador de horarios de SyncroEdu (Plan Premium) propone un horario para todo el colegio según la disponibilidad, las salas y las horas máximas, y reduce las horas muertas de los docentes. La UTP puede ajustar la propuesta a mano.',
+        a: 'El generador de horarios de SyncroEdu (desde el Plan Horarios) propone un horario para todo el colegio según la disponibilidad, las salas y las horas máximas, y reduce las horas muertas de los docentes. La UTP puede ajustar la propuesta a mano.',
     },
     {
         q: '¿Cuál es la diferencia entre carga horaria y horario?',

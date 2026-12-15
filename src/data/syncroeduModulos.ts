@@ -5,7 +5,7 @@
  *
  * Los títulos y descripciones para buscadores están en src/seo/routes.json.
  */
-export type Plan = 'Básico' | 'Premium';
+export type Plan = 'Horarios' | 'Gestión';
 
 export interface ModuloSyncroEdu {
     slug: string;
@@ -64,8 +64,8 @@ export const MODULOS: ModuloSyncroEdu[] = [
             'Editor interactivo con registro auditable de cada modificación.',
             'Envío automático de la malla horaria aprobada a los docentes.',
         ],
-        planes: ['Premium'],
-        planNota: 'El generador de horarios es parte del Plan Premium. Las cargas horarias y los horarios de cursos vienen desde el Plan Básico.',
+        planes: ['Horarios', 'Gestión'],
+        planNota: 'El generador de horarios viene desde el Plan Horarios, junto con las cargas horarias y los horarios de cursos.',
         faqs: [
             {
                 q: '¿Reemplaza a Excel y a generadores como aSc Horarios?',
@@ -126,8 +126,8 @@ export const MODULOS: ModuloSyncroEdu[] = [
             'Clasificación MINEDUC automática para anexos contractuales.',
             'Validación continua cada vez que cambia el horario o un contrato.',
         ],
-        planes: ['Básico', 'Premium'],
-        planNota: 'La alerta 65/35 viene desde el Plan Básico. La auditoría formal para fiscalización es parte del Plan Premium.',
+        planes: ['Horarios', 'Gestión'],
+        planNota: 'La alerta 65/35 viene desde el Plan Horarios. La auditoría 65/35 para fiscalización es parte del Plan Gestión.',
         faqs: [
             {
                 q: '¿Qué leyes revisa SyncroEdu?',
@@ -181,12 +181,12 @@ export const MODULOS: ModuloSyncroEdu[] = [
             'Bitácora oficial en PDF lista para fiscalizaciones del MINEDUC.',
             'Ronda de Aula y Radar de Patios para el seguimiento en terreno.',
         ],
-        planes: ['Premium'],
-        planNota: 'La gestión de reemplazos es parte del Plan Premium, igual que la app móvil cuando se publique.',
+        planes: ['Gestión'],
+        planNota: 'La gestión de reemplazos es parte del Plan Gestión y un módulo opcional de 1 UF al mes en el Plan Horarios. La app móvil es parte de Gestión cuando se publique.',
         faqs: [
             {
                 q: '¿Funciona para asistentes de la educación?',
-                a: 'Sí. El Plan Premium incluye la gestión de reemplazos de docentes y de asistentes de la educación.',
+                a: 'Sí. El Plan Gestión, igual que el módulo opcional del Plan Horarios, incluye la gestión de reemplazos y ausencias de docentes y de asistentes de la educación.',
             },
             {
                 q: '¿Queda registro de cada reemplazo?',
@@ -235,8 +235,8 @@ export const MODULOS: ModuloSyncroEdu[] = [
             'Simulador de costos y proyecciones presupuestarias para sostenedores.',
             'Simulador financiero del programa PIE.',
         ],
-        planes: ['Premium'],
-        planNota: 'La analítica de RRHH es parte del Plan Premium.',
+        planes: ['Gestión'],
+        planNota: 'La analítica de personas es parte del Plan Gestión.',
         faqs: [
             {
                 q: '¿Qué es el Factor de Bradford?',
@@ -248,7 +248,7 @@ export const MODULOS: ModuloSyncroEdu[] = [
             },
             {
                 q: '¿El precio depende del número de funcionarios?',
-                a: 'Sí. Los planes van por tramos de dotación total (docentes y asistentes de la educación), y los precios de lista están publicados en beacademics.com/syncroedu/planes/.',
+                a: 'Sí, un poco. Se cobra por colegio, en UF más IVA al mes y sin cobro por usuario: el Plan Horarios cuesta lo mismo para cualquier tamaño y el Plan Gestión sube a partir de 61 funcionarios. Los precios de lista están en beacademics.com/syncroedu/planes/.',
             },
         ],
     },
@@ -289,8 +289,8 @@ export const MODULOS: ModuloSyncroEdu[] = [
             'Simulador financiero del programa PIE.',
             'Integración con el horario general y con la validación 65/35.',
         ],
-        planes: ['Premium'],
-        planNota: 'La Auditoría PIE con simulador financiero es parte del Plan Premium.',
+        planes: ['Gestión'],
+        planNota: 'La Auditoría PIE con simulador financiero es parte del Plan Gestión. El Plan Horarios tiene un módulo opcional de PIE con auditoría, de 1 UF al mes.',
         faqs: [
             {
                 q: '¿Cómo funciona para colegios con PIE?',
@@ -302,7 +302,7 @@ export const MODULOS: ModuloSyncroEdu[] = [
             },
             {
                 q: '¿En qué plan está?',
-                a: 'La Auditoría PIE con simulador financiero es parte del Plan Premium, junto con reemplazos y analítica de RRHH.',
+                a: 'La Auditoría PIE con simulador financiero es parte del Plan Gestión, junto con reemplazos y analítica de personas.',
             },
         ],
     },

@@ -131,11 +131,11 @@ const faqs = [
     },
     {
         q: "¿El valor de la suscripción varía según el número de funcionarios?",
-        a: "Sí. Contamos con planes adaptados por tramos de dotación total (docentes y asistentes de la educación), desde 3 UF + IVA al mes en Basic y 4 UF + IVA en Premium, más una implementación de pago único. Los precios de lista están en beacademics.com/syncroedu/planes/."
+        a: "Sí, un poco. Se cobra por colegio, en UF más IVA al mes y sin cobro por usuario. El plan Horarios cuesta 2 UF para cualquier tamaño; el plan Gestión, 3 UF hasta 60 funcionarios y 4 UF desde 61. Los precios de lista, con una calculadora, están en beacademics.com/syncroedu/planes/."
     },
     {
         q: "¿Todas estas funciones vienen en un solo plan?",
-        a: "No. El Plan Básico incluye las cargas horarias de docentes, la jornada de asistentes, los horarios de cursos y la alerta 65/35. El Plan Premium agrega el generador de horarios, la auditoría formal 65/35, la Auditoría PIE (Decreto 170) con simulador financiero, la gestión de reemplazos de docentes y asistentes, la Ronda de Aula y el Radar de Patios, la Analítica de RRHH (Factor de Bradford) y, cuando se publique, la app móvil."
+        a: "No. El plan Horarios incluye las cargas horarias de docentes, la jornada de asistentes, los horarios de cursos, el generador de horarios y la alerta 65/35; reemplazos y PIE con auditoría son módulos opcionales. El plan Gestión agrega reemplazos y ausencias, la auditoría 65/35, la Auditoría PIE (Decreto 170) con simulador financiero, la analítica de personas, la Ronda de Aula, el Radar de Patios y, cuando se publique, la app móvil. El plan Red es Gestión con 15 % menos para sostenedores con 3 o más colegios."
     }
 ];
 

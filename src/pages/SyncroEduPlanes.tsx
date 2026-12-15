@@ -6,31 +6,37 @@ import SocialLinks from '../components/SocialLinks';
 import CtaDotacion from '../components/CtaDotacion';
 import { openCookiePreferences } from '../lib/consent';
 
-/** Precios de lista de SyncroEdu, en UF y sin IVA. */
-const VIGENTES_DESDE = '8 de diciembre de 2026';
+/** Precios de lista de SyncroEdu por colegio, en UF más IVA al mes. Vigentes desde el 15-12-2026. */
+const VIGENTES_DESDE = '15 de diciembre de 2026';
+const IMPLEMENTACION_UF = 8;
+/** El pago anual adelantado equivale a 10 meses por 12 de uso. */
+const MESES_ANUAL = 10;
+const LIMITE_GESTION = 60;
 
-const TRAMOS = [
-    ['1 a 30', '3,00', '4,00'],
-    ['31 a 60', '3,90', '5,20'],
-    ['61 a 100', '5,07', '6,76'],
-    ['101 a 150', '6,59', '8,79'],
-    ['151 o más (sin límite)', '8,57', '11,43'],
+type Plan = { nombre: string; para: string; hasta60: number; desde61: number };
+
+const PLANES: Plan[] = [
+    { nombre: 'Horarios', para: 'Colegio de cualquier tamaño', hasta60: 2, desde61: 2 },
+    { nombre: 'Gestión', para: 'Un colegio', hasta60: 3, desde61: 4 },
+    { nombre: 'Red', para: 'Sostenedor con 3 o más colegios, por colegio', hasta60: 2.55, desde61: 3.4 },
 ];
 
-/** [función, incluida en Basic, incluida en Premium] */
-const FUNCIONES: [string, boolean | string, boolean | string][] = [
-    ['Panel con alerta de riesgo 65/35', true, true],
-    ['Cargas horarias de docentes y jornada de asistentes', true, true],
-    ['Horarios de cursos y análisis de horarios', true, true],
-    ['Registro de cambios y respaldos', true, true],
-    ['Generador automático de horarios', false, true],
-    ['Reemplazos de docentes y ausencias de asistentes', false, true],
-    ['Auditoría 65/35 y auditoría PIE (Decreto 170) con simulador', false, true],
-    ['Analítica de personas', false, true],
-    ['Ronda de Aula y Radar de Patios', false, true],
-    ['App móvil para directivos (aún no está en App Store ni Google Play)', false, 'Cuando se publique'],
-    ['Usuarios de acceso web', '3', 'Sin límite'],
-    ['Soporte', 'Correo, respuesta en 48 horas hábiles', 'WhatsApp, con prioridad'],
+const uf = (valor: number) => valor.toLocaleString('es-CL', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const precio = (plan: Plan, funcionarios: number) => (funcionarios <= LIMITE_GESTION ? plan.hasta60 : plan.desde61);
+
+/** [función, Horarios, Gestión, Red] */
+const FUNCIONES: [string, boolean | string, boolean | string, boolean | string][] = [
+    ['Cargas horarias, jornada de asistentes, horarios de cursos y su análisis', true, true, true],
+    ['Generador automático de horarios', true, true, true],
+    ['Alerta 65/35, registro de cambios y respaldos', true, true, true],
+    ['Reemplazos y ausencias', 'Módulo opcional: 1 UF al mes', true, true],
+    ['PIE (Decreto 170)', 'Módulo opcional con auditoría: 1 UF al mes', 'Con simulador', 'Con simulador'],
+    ['Auditoría 65/35 y analítica de personas', false, true, true],
+    ['Ronda de Aula y Radar de Patios', false, true, true],
+    ['App móvil para directivos (aún no está en App Store ni Google Play)', false, 'Cuando se publique', 'Cuando se publique'],
+    ['Soporte', 'Correo, respuesta en 48 horas hábiles', 'Correo y WhatsApp', 'Correo y WhatsApp con prioridad'],
+    ['Puesta en marcha', 'Carga inicial y capacitación', 'Carga de datos, 3 capacitaciones y 2 meses de acompañamiento', 'Como Gestión, más una capacitación extra al año'],
+    ['Facturación', 'Por colegio', 'Por colegio', 'Una sola factura'],
 ];
 
 function Celda({ valor }: { valor: boolean | string }) {
@@ -48,17 +54,10 @@ function Celda({ valor }: { valor: boolean | string }) {
     );
 }
 
-/** Tope de funcionarios de cada fila de TRAMOS. */
-const TOPES = [30, 60, 100, 150, Infinity];
-const IMPLEMENTACION = [8.5, 9.5];
-
-const uf = (valor: number) => valor.toLocaleString('es-CL', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-
 function Calculador() {
     const [texto, setTexto] = useState('45');
     const funcionarios = Math.floor(Number(texto));
     const valido = funcionarios >= 1;
-    const tramo = TRAMOS[TOPES.findIndex((tope) => funcionarios <= tope)];
 
     return (
         <section aria-labelledby="calculador" className="mt-10 rounded-3xl border border-black/5 bg-white p-5 sm:p-8">
@@ -80,25 +79,24 @@ function Calculador() {
 
             <div aria-live="polite" className="mt-5">
                 {valido ? (
-                    <>
-                        <p className="text-sm text-[#515154] mb-3">Tramo: {tramo[0].replace(' (sin límite)', '')} funcionarios</p>
-                        <div className="grid sm:grid-cols-2 gap-4">
-                            {['Basic', 'Premium'].map((plan, i) => {
-                                const mensual = Number(tramo[i + 1].replace(',', '.'));
-                                return (
-                                    <div key={plan} className="rounded-2xl bg-[#F5F5F7] p-5">
-                                        <h3 className="font-semibold">Plan {plan}</h3>
-                                        <p className="mt-1"><span className="text-3xl font-bold font-display">{tramo[i + 1]} UF</span> + IVA al mes</p>
-                                        <p className="mt-3 text-sm text-[#515154]">Implementación única: {uf(IMPLEMENTACION[i])} UF + IVA</p>
-                                        <p className="text-sm text-[#515154]">Primer año (12 meses e implementación): {uf(mensual * 12 + IMPLEMENTACION[i])} UF + IVA</p>
-                                    </div>
-                                );
-                            })}
-                        </div>
-                    </>
+                    <div className="grid sm:grid-cols-3 gap-4">
+                        {PLANES.map((plan) => {
+                            const mensual = precio(plan, funcionarios);
+                            return (
+                                <div key={plan.nombre} className="rounded-2xl bg-[#F5F5F7] p-5">
+                                    <h3 className="font-semibold">Plan {plan.nombre}</h3>
+                                    <p className="text-xs text-[#515154]">{plan.para}</p>
+                                    <p className="mt-2"><span className="text-3xl font-bold font-display">{uf(mensual)} UF</span></p>
+                                    <p className="text-sm text-[#515154]">+ IVA al mes</p>
+                                    <p className="mt-3 text-sm text-[#515154]">Pagando el año adelantado: {uf(mensual * MESES_ANUAL)} UF + IVA</p>
+                                </div>
+                            );
+                        })}
+                    </div>
                 ) : (
                     <p className="text-sm text-[#515154]">Escriba cuántos funcionarios tiene el colegio.</p>
                 )}
+                {valido && <p className="mt-3 text-sm text-[#515154]">Más la implementación: {IMPLEMENTACION_UF} UF + IVA, pago único.</p>}
             </div>
         </section>
     );
@@ -106,7 +104,15 @@ function Calculador() {
 
 const titulo = 'text-2xl font-bold mt-12 mb-4 font-display';
 const caja = 'overflow-x-auto rounded-2xl border border-black/5 bg-white';
-const celda = 'px-3 sm:px-4 py-3 border-t border-black/5';
+const celda = 'px-3 sm:px-4 py-3 border-t border-black/5 align-top';
+
+const FILAS_PRECIO: [string, number][] = [
+    ['Horarios (cualquier tamaño)', 2],
+    ['Gestión, hasta 60 funcionarios', 3],
+    ['Gestión, desde 61 funcionarios', 4],
+    ['Red, hasta 60 funcionarios (3 o más colegios, por colegio)', 2.55],
+    ['Red, desde 61 funcionarios (3 o más colegios, por colegio)', 3.4],
+];
 
 export default function SyncroEduPlanes() {
     return (
@@ -125,71 +131,71 @@ export default function SyncroEduPlanes() {
             <main id="contenido" tabIndex={-1} className="outline-none flex-1 w-full max-w-4xl mx-auto px-4 sm:px-6 py-12">
                 <h1 className="text-4xl sm:text-5xl font-bold tracking-tight mb-5 font-display">Planes y precios de SyncroEdu</h1>
                 <p className="text-lg text-[#515154] leading-relaxed">
-                    Dos planes para colegios en Chile. El valor depende de la dotación total (docentes y asistentes de la educación) y no hay un número máximo de funcionarios.
+                    Tres planes para colegios en Chile. Se cobra por colegio, en UF más IVA al mes, y no hay cobro por usuario. El contrato es por año escolar y, si paga el año adelantado, paga 10 meses por 12 de uso.
                 </p>
 
                 <Calculador />
 
-                <h2 className={titulo}>Suscripción mensual</h2>
+                <h2 className={titulo}>Suscripción por colegio</h2>
                 <div className={caja}>
                     <table className="w-full text-sm text-left">
-                        <caption className="sr-only">Precio mensual en UF, más IVA, según dotación</caption>
+                        <caption className="sr-only">Precio por colegio en UF, más IVA, al mes y pagando el año adelantado</caption>
                         <thead>
                             <tr>
-                                <th scope="col" className="px-3 sm:px-4 py-3">Funcionarios</th>
-                                <th scope="col" className="px-3 sm:px-4 py-3">Plan Basic</th>
-                                <th scope="col" className="px-3 sm:px-4 py-3">Plan Premium</th>
+                                <th scope="col" className="px-3 sm:px-4 py-3">Plan</th>
+                                <th scope="col" className="px-3 sm:px-4 py-3">UF + IVA al mes</th>
+                                <th scope="col" className="px-3 sm:px-4 py-3">Año adelantado (10 meses)</th>
                             </tr>
                         </thead>
                         <tbody>
-                            {TRAMOS.map(([tramo, basic, premium]) => (
-                                <tr key={tramo}>
-                                    <th scope="row" className={`${celda} font-medium`}>{tramo}</th>
-                                    <td className={celda}>{basic} UF + IVA</td>
-                                    <td className={celda}>{premium} UF + IVA</td>
+                            {FILAS_PRECIO.map(([nombre, mensual]) => (
+                                <tr key={nombre}>
+                                    <th scope="row" className={`${celda} font-medium`}>{nombre}</th>
+                                    <td className={celda}>{uf(mensual)} UF</td>
+                                    <td className={celda}>{uf(mensual * MESES_ANUAL)} UF</td>
                                 </tr>
                             ))}
                         </tbody>
                     </table>
                 </div>
-                <p className="text-sm text-[#515154] mt-3">Precios de lista vigentes desde el {VIGENTES_DESDE}.</p>
-
-                <h2 className={titulo}>Implementación (pago único)</h2>
-                <ul className="list-disc pl-6 space-y-2 text-[#515154] leading-relaxed">
-                    <li><strong>Basic: 8,5 UF + IVA. Premium: 9,5 UF + IVA.</strong></li>
-                    <li>Incluye la carga inicial de docentes, asistentes y asignaturas, la configuración de la jornada, 3 capacitaciones y 2 meses de acompañamiento.</li>
-                    <li>Se paga en dos cuotas: 50 % al iniciar la capacitación y 50 % al terminarla.</li>
-                    <li>El traslado y viático de las sesiones presenciales se cotizan aparte.</li>
-                </ul>
+                <p className="text-sm text-[#515154] mt-3">Precios de lista vigentes desde el {VIGENTES_DESDE}. El plan Red cuesta 15 % menos que Gestión del mismo tamaño.</p>
 
                 <h2 className={titulo}>Qué incluye cada plan</h2>
                 <div className={caja}>
                     <table className="w-full text-sm text-left">
-                        <caption className="sr-only">Funciones, usuarios y soporte de los planes Basic y Premium</caption>
+                        <caption className="sr-only">Funciones, soporte y puesta en marcha de los planes Horarios, Gestión y Red</caption>
                         <thead>
                             <tr>
                                 <th scope="col" className="px-3 sm:px-4 py-3">Función</th>
-                                <th scope="col" className="px-3 sm:px-4 py-3 text-center">Basic</th>
-                                <th scope="col" className="px-3 sm:px-4 py-3 text-center">Premium</th>
+                                <th scope="col" className="px-3 sm:px-4 py-3 text-center">Horarios</th>
+                                <th scope="col" className="px-3 sm:px-4 py-3 text-center">Gestión</th>
+                                <th scope="col" className="px-3 sm:px-4 py-3 text-center">Red</th>
                             </tr>
                         </thead>
                         <tbody>
-                            {FUNCIONES.map(([nombre, basic, premium]) => (
+                            {FUNCIONES.map(([nombre, horarios, gestion, red]) => (
                                 <tr key={nombre}>
                                     <th scope="row" className={`${celda} font-medium`}>{nombre}</th>
-                                    <td className={`${celda} text-center`}><Celda valor={basic} /></td>
-                                    <td className={`${celda} text-center`}><Celda valor={premium} /></td>
+                                    <td className={`${celda} text-center`}><Celda valor={horarios} /></td>
+                                    <td className={`${celda} text-center`}><Celda valor={gestion} /></td>
+                                    <td className={`${celda} text-center`}><Celda valor={red} /></td>
                                 </tr>
                             ))}
                         </tbody>
                     </table>
                 </div>
+                <p className="text-sm text-[#515154] mt-3">Los módulos opcionales del plan Horarios se activan en la plataforma y tienen 30 días de prueba.</p>
+
+                <h2 className={titulo}>Implementación (pago único)</h2>
+                <ul className="list-disc pl-6 space-y-2 text-[#515154] leading-relaxed">
+                    <li><strong>{IMPLEMENTACION_UF} UF + IVA</strong>, en todos los planes.</li>
+                    <li>Se cobra también con contrato anual, salvo que el colegio traiga a otro cliente que firme (programa de referidos).</li>
+                    <li><strong>Programa fundadores:</strong> implementación a costo cero para los 5 primeros colegios que firmen antes del 31 de marzo de 2027.</li>
+                </ul>
 
                 <h2 className={titulo}>Condiciones</h2>
                 <ul className="list-disc pl-6 space-y-2 mb-12 text-[#515154] leading-relaxed">
                     <li>Los precios se expresan en UF y no incluyen IVA. Se factura en pesos chilenos al valor de la UF del día de emisión de la factura.</li>
-                    <li>El pago puede ser mensual, semestral o anual, según la propuesta que firme el colegio.</li>
-                    <li>Cada tramo admite un 10 % de holgura y el cambio de tramo se aplica solo en la renovación anual.</li>
                     <li>El soporte se atiende de lunes a viernes hábiles, de 9:00 a 18:00.</li>
                     <li>
                         Rigen las <Link to="/condiciones-syncroedu/" className="underline">Condiciones de Servicio</Link> y la propuesta comercial firmada.
@@ -197,7 +203,7 @@ export default function SyncroEduPlanes() {
                 </ul>
 
                 <CtaDotacion
-                    titulo="¿Qué tramo le corresponde a su colegio?"
+                    titulo="¿Qué plan le corresponde a su colegio?"
                     texto="Cuéntenos cuántos docentes y asistentes tiene y le enviamos la propuesta formal."
                     mensaje="Hola, vi los planes de SyncroEdu y quiero una propuesta para mi colegio"
                 />
