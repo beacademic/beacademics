@@ -219,7 +219,7 @@ export default function SyncroEduModulo({ modulo }: { modulo: ModuloSyncroEdu })
                 </section>
 
                 <section className="rounded-3xl bg-[#1C1C1E] text-white p-6 sm:p-10">
-                    <h2 className="text-2xl sm:text-3xl font-bold mb-3 font-display">Vea SyncroEdu con los datos de su colegio</h2>
+                    <h2 className="text-2xl sm:text-3xl font-bold mb-3 font-display">Vea SyncroEdu con un caso similar al suyo</h2>
                     <p className="text-[#A1A1A6] max-w-2xl mb-6 leading-relaxed">
                         En una demo de 30 a 45 minutos le mostramos la plataforma con datos modelo y revisamos la estructura de su dotación.
                     </p>

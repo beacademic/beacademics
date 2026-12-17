@@ -36,7 +36,7 @@
   <!-- 2b. Módulos de SyncroEdu -->
   <url>
     <loc>https://beacademics.com/syncroedu/horarios-escolares/</loc>
-    <lastmod>2026-11-14</lastmod>
+    <lastmod>2026-12-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
@@ -48,18 +48,24 @@
   </url>
   <url>
     <loc>https://beacademics.com/syncroedu/reemplazos-docentes/</loc>
-    <lastmod>2026-11-14</lastmod>
+    <lastmod>2026-12-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://beacademics.com/syncroedu/gestion-de-personas/</loc>
-    <lastmod>2026-11-14</lastmod>
+    <lastmod>2026-12-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://beacademics.com/syncroedu/auditoria-pie/</loc>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://beacademics.com/syncroedu/acompanamiento-docente/</loc>
     <lastmod>2026-12-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>

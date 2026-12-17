@@ -43,7 +43,7 @@
     },
     "/syncroedu/horarios-escolares/": {
       "title": "Generador de horarios para colegios en Chile | SyncroEdu",
-      "description": "Software generador de horarios escolares: disponibilidad docente, salas y bloques PIE, con validación de la regla 65/35. Para colegios en Chile.",
+      "description": "Genere el horario de su colegio con disponibilidad docente, salas y PIE, ajústelo arrastrando bloques y revise la proporción 65/35. Para Chile.",
       "keywords": "generador de horarios para colegios, software de horarios para colegios, horarios escolares chile, confección de horarios UTP, horario escolar 65/35, alternativa a asc horarios",
       "lang": "es-CL",
       "locale": "es_CL",
@@ -52,7 +52,7 @@
     },
     "/syncroedu/cumplimiento-normativo/": {
       "title": "Cumplimiento normativo docente y regla 65/35 | SyncroEdu",
-      "description": "Revise en tiempo real que cada docente cumpla la proporción 65/35 de la Ley 20.903, con semáforo por docente. Ayuda a reducir el riesgo de multas.",
+      "description": "Compare el horario y el contrato de cada docente con la tabla oficial 65/35 y 60/40 de la Ley 20.903, y tenga la evidencia a mano.",
       "keywords": "cumplimiento normativo colegios, ley 20.903, proporción 65/35, compliance escolar, superintendencia de educación multas, estatuto docente",
       "lang": "es-CL",
       "locale": "es_CL",
@@ -61,7 +61,7 @@
     },
     "/syncroedu/reemplazos-docentes/": {
       "title": "Gestión de reemplazos docentes para colegios | SyncroEdu",
-      "description": "Resuelva ausencias desde el celular: SyncroEdu sugiere el reemplazo disponible según especialidad y deja una bitácora en PDF para fiscalizaciones.",
+      "description": "Vea quién puede cubrir cada clase, asigne la jornada completa y lleve el balance de horas de cada docente, con respaldo en PDF.",
       "keywords": "reemplazos docentes, gestión de reemplazos colegio, ausencia docente, app para directivos, bitácora de reemplazos",
       "lang": "es-CL",
       "locale": "es_CL",
@@ -70,7 +70,7 @@
     },
     "/syncroedu/gestion-de-personas/": {
       "title": "Gestión de personas y RRHH en colegios | SyncroEdu",
-      "description": "Indicadores de RRHH para colegios: ausentismo con Factor de Bradford, ocupación docente y simulador de costos de dotación para sostenedores.",
+      "description": "Indicadores para colegios: ausentismo con factor Bradford, clases perdidas por curso, ocupación docente y costos de personal.",
       "keywords": "gestión de personas colegios, recursos humanos colegios, ausentismo docente, factor de bradford, dotación docente, sostenedor",
       "lang": "es-CL",
       "locale": "es_CL",
@@ -79,8 +79,17 @@
     },
     "/syncroedu/auditoria-pie/": {
       "title": "Auditoría de horas PIE (Decreto 170) | SyncroEdu",
-      "description": "Coordine los bloques de 3 horas del Decreto 170 entre profesores de aula y especialistas, audite las horas PIE por curso y proteja la subvención.",
+      "description": "Calcule las horas PIE que pide el Decreto 170 en cada curso, compárelas con sus horarios y proyecte la subvención y el costo del programa.",
       "keywords": "horas PIE, decreto 170, programa de integración escolar, co-docencia, subvención PIE, auditoría PIE",
+      "lang": "es-CL",
+      "locale": "es_CL",
+      "changefreq": "monthly",
+      "priority": "0.85"
+    },
+    "/syncroedu/acompanamiento-docente/": {
+      "title": "Acompañamiento docente y visitas de aula | SyncroEdu",
+      "description": "Organice visitas de aula con el Marco para la Buena Enseñanza, entregue retroalimentación y siga los compromisos de mejora de cada docente.",
+      "keywords": "acompañamiento docente, acompañamiento al aula, observación de clases, pauta de observación de aula, marco para la buena enseñanza, retroalimentación docente",
       "lang": "es-CL",
       "locale": "es_CL",
       "changefreq": "monthly",

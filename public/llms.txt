@@ -12,6 +12,7 @@ SyncroEdu y SyncroTime son productos distintos. SyncroEdu es para colegios de Ch
 - [Reemplazos docentes](https://beacademics.com/syncroedu/reemplazos-docentes/): gestión de ausencias y reemplazos
 - [Auditoría PIE](https://beacademics.com/syncroedu/auditoria-pie/): horas del Decreto 170
 - [Gestión de personas](https://beacademics.com/syncroedu/gestion-de-personas/): analítica de personal
+- [Acompañamiento docente](https://beacademics.com/syncroedu/acompanamiento-docente/): visitas de aula formativas con el Marco para la Buena Enseñanza, retroalimentación y compromisos (planes Gestión y Red)
 - [Dotación Comparada y Comparativo Anual](https://beacademics.com/syncroedu/dotacion-comparada/): dotación frente a colegios similares con datos abiertos del Mineduc, simulador y 99 indicadores por año (planes Gestión y Red)
 
 ## SyncroTime

@@ -592,7 +592,7 @@ export default function SyncroEdu() {
                         </div>
                         <h3 className="font-bold text-[#1D1D1F] text-base mb-2 font-display">Subvención PIE en contingencia</h3>
                         <p className="text-sm text-[#515154] leading-relaxed">
-                            Riesgo de reintegro por no acreditar las 3 horas de co-docencia requeridas en un curso de 5 alumnos NEE.
+                            Riesgo de reintegro por no acreditar las 3 horas de trabajo colaborativo requeridas en un curso de 5 alumnos NEE.
                         </p>
                     </BentoCard>
 

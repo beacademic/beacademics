@@ -34,18 +34,18 @@ export const MODULOS: ModuloSyncroEdu[] = [
         badge: 'MÓDULO · GENERACIÓN DE HORARIOS',
         h1: 'Generador de horarios para colegios en Chile, con validación normativa',
         intro:
-            'SyncroEdu es un software de horarios escolares que genera el horario de su colegio respetando las variables pedagógicas y, al mismo tiempo, revisa que cada docente cumpla la proporción lectiva y no lectiva de la Ley 20.903. La UTP pasa de semanas de planillas a un horario listo en días.',
+            'SyncroEdu es un software de horarios escolares que genera el horario de su colegio según la disponibilidad, las salas y las reglas que usted define, y ayuda a revisar la proporción lectiva y no lectiva de cada docente según la Ley 20.903. El motor propone el horario completo y la UTP hace el ajuste fino.',
         imagen: {
-            src: '/Generador.webp',
-            alt: 'Pantalla de generación de horario de SyncroEdu con barra de progreso',
+            src: '/syncroedu/generador-panorama.webp',
+            alt: 'Horario de todos los docentes en el generador de SyncroEdu, editable arrastrando bloques',
             width: 1600,
-            height: 880,
+            height: 1222,
         },
         problemaTitulo: 'Por qué armar el horario a mano es un riesgo',
         problemas: [
             {
                 titulo: 'La UTP colapsada al inicio del año',
-                texto: 'Elaborar la malla horaria a mano toma semanas, con fórmulas frágiles en Excel y revisiones repetitivas que no contemplan las exigencias contractuales de la legislación chilena.',
+                texto: 'Elaborar la malla horaria a mano toma semanas, con fórmulas frágiles en Excel y revisiones repetitivas que no consideran el contrato de cada docente.',
             },
             {
                 titulo: 'Horarios que no cuadran con los contratos',
@@ -58,24 +58,47 @@ export const MODULOS: ModuloSyncroEdu[] = [
         ],
         solucionTitulo: 'Cómo genera el horario SyncroEdu',
         solucionTexto:
-            'El motor de optimización resuelve el horario en minutos considerando disponibilidad docente, topes de asignaturas por día, salas especializadas y bloques de co-docencia PIE. Después, el editor permite mover bloques y cambiar salas, y el sistema avisa al instante si el cambio genera un conflicto legal o pedagógico.',
+            'Usted define la carga de cada docente, las salas y las restricciones, obligatorias o preferentes. Antes de calcular, SyncroEdu avisa si la disponibilidad marcada hace imposible el horario. Después propone un horario sin choques, que usted ajusta arrastrando bloques y traspasa a los horarios de los docentes sin volver a digitarlo.',
         funciones: [
-            'Generación automática respetando disponibilidad docente, topes por día y salas especializadas.',
-            'Bloques de co-docencia PIE coordinados entre profesores de aula y especialistas.',
-            'Validación de la proporción 65/35 de cada docente mientras se arma el horario.',
-            'Editor interactivo con registro auditable de cada modificación.',
-            'Envío automático de la malla horaria aprobada a los docentes.',
+            'Restricciones de docentes, cursos, actividades y salas, obligatorias o preferentes.',
+            'Aviso previo cuando la disponibilidad no alcanza para armar el horario.',
+            'Ajuste manual arrastrando bloques, con un banco de espera para lo que aún no tiene lugar.',
+            'Versiones guardadas por año y cálculo en segundo plano: puede cerrar la pestaña.',
+            'Comparación de dos docentes o cursos para encontrar choques y horas en común.',
+            'Reportes en PDF por docente, curso y sala, uno o todos.',
+        ],
+        detalles: [
+            {
+                titulo: 'Revise el horario curso por curso',
+                texto: 'La misma propuesta se puede ver por docente o por curso, en panorama o en detalle. Mueva una clase y compare versiones antes de elegir la definitiva. El resultado depende de que las restricciones se puedan cumplir.',
+                imagen: {
+                    src: '/syncroedu/generador-curso.webp',
+                    alt: 'Horario propuesto de 3° medio A, con la asignatura y el docente de cada bloque',
+                    width: 1400,
+                    height: 803,
+                },
+            },
+            {
+                titulo: 'Las cargas horarias de todos, en un solo PDF',
+                texto: 'Con el horario listo, cada docente tiene su carga horaria con el logo del colegio, el mensaje de Dirección y la firma del director o directora. La firma es una imagen que registra el colegio: no reemplaza a una firma electrónica avanzada.',
+                imagen: {
+                    src: '/syncroedu/cargas-horarias-en-masa.webp',
+                    alt: 'Tres cargas horarias docentes emitidas en una sola descarga, con la firma de la directora',
+                    width: 1400,
+                    height: 651,
+                },
+            },
         ],
         planes: ['Horarios', 'Gestión'],
-        planNota: 'El generador de horarios viene desde el Plan Horarios, junto con las cargas horarias y los horarios de cursos.',
+        planNota: 'También en el Plan Red. El generador viene desde el Plan Horarios, junto con las cargas horarias y los horarios de cursos.',
         faqs: [
             {
                 q: '¿Reemplaza a Excel y a generadores como aSc Horarios?',
-                a: 'Sí. SyncroEdu une la generación de la malla horaria con la validación de las Leyes 20.903, 21.625 y 19.070 y con la gestión de reemplazos, así se evita duplicar planillas y el riesgo de error humano.',
+                a: 'Sí. SyncroEdu une la generación de la malla horaria con la validación de las Leyes 20.903, 21.625 y 19.070 y con la gestión de reemplazos, así se evita digitar lo mismo en varias planillas.',
             },
             {
                 q: '¿SyncroEdu sirve para optimizar los horarios docentes?',
-                a: 'Sí. El generador considera la disponibilidad, las horas máximas por día y las horas consecutivas de cada docente, y reduce las horas muertas. La UTP puede ajustar la propuesta a mano antes de aprobarla.',
+                a: 'Sí. Usted puede fijar la disponibilidad, las horas máximas por día, las horas consecutivas y las ventanas de cada docente. La UTP ajusta la propuesta a mano antes de usarla.',
             },
             {
                 q: '¿Qué datos se necesitan para generar el horario?',
@@ -83,11 +106,11 @@ export const MODULOS: ModuloSyncroEdu[] = [
             },
             {
                 q: '¿Cuánto se demora en tener el horario?',
-                a: 'En el colegio piloto (particular subvencionado con JEC, 62 docentes y más de 900 alumnos) la confección pasó de 3 semanas a entre 1 y 3 días hábiles.',
+                a: 'En el colegio piloto (particular subvencionado con JEC, 62 docentes y más de 900 alumnos) la confección pasó de unas 3 semanas a entre 1 y 3 días hábiles, según reportó el colegio.',
             },
             {
                 q: '¿Qué pasa si hay que cambiar el horario a mitad de año?',
-                a: 'El editor permite mover bloques y cambiar salas en segundos. El sistema revisa si el cambio genera un conflicto legal o pedagógico y guarda un registro de cada modificación.',
+                a: 'Puede editar el horario del docente, y SyncroEdu avisa si hay un choque de curso o si las horas dejan de calzar con el contrato. El Registro de Cambios indica quién hizo cada modificación y cuándo.',
             },
         ],
     },
@@ -95,9 +118,9 @@ export const MODULOS: ModuloSyncroEdu[] = [
         slug: 'cumplimiento-normativo',
         nombre: 'Cumplimiento normativo',
         badge: 'MÓDULO · VALIDACIÓN NORMATIVA',
-        h1: 'Cumplimiento normativo docente: Ley 20.903 y proporción 65/35',
+        h1: 'Revise la proporción 65/35 de cada docente según la Ley 20.903',
         intro:
-            'SyncroEdu revisa en tiempo real que cada docente mantenga la proporción de horas lectivas y no lectivas que exige la legislación chilena (Leyes 20.903, 21.625 y 19.070), para corregir a tiempo y no enterarse en una fiscalización de la Superintendencia de Educación.',
+            'SyncroEdu compara el horario de cada docente con su contrato y con la tabla oficial de horas lectivas y no lectivas (Leyes 20.903, 21.625 y 19.070). Le ayuda a corregir a tiempo y a tener la evidencia a mano si hay una fiscalización.',
         imagen: {
             src: '/syncroedu/marco-legal.webp',
             alt: 'Marco Legal y Estado Horario de una docente en SyncroEdu, según la tabla oficial 65/35',
@@ -108,7 +131,7 @@ export const MODULOS: ModuloSyncroEdu[] = [
         problemas: [
             {
                 titulo: 'Contratos docentes con descalce legal',
-                texto: 'La Ley 20.903 fija distribuciones estrictas (65 % lectivas y 35 % no lectivas, aproximadamente). Un solo docente con sobrecarga de aula expone al colegio a multas de la Superintendencia de Educación.',
+                texto: 'La Ley 20.903 fija distribuciones estrictas (65 % lectivas y 35 % no lectivas, aproximadamente). Un solo docente con sobrecarga de aula puede exponer al colegio a multas de la Superintendencia de Educación.',
             },
             {
                 titulo: 'Reglas distintas según el establecimiento',
@@ -116,20 +139,44 @@ export const MODULOS: ModuloSyncroEdu[] = [
             },
             {
                 titulo: 'Desconexión entre UTP y Administración',
-                texto: 'La información horaria llega tarde a remuneraciones y sin concordancia contractual, lo que produce anexos fuera de plazo y errores en liquidaciones.',
+                texto: 'La información horaria llega tarde a remuneraciones y sin concordancia contractual, lo que facilita anexos fuera de plazo y errores en liquidaciones.',
             },
         ],
-        solucionTitulo: 'Cómo valida la normativa SyncroEdu',
+        solucionTitulo: 'Cómo lo revisa SyncroEdu',
         solucionTexto:
-            'Cada docente aparece con un semáforo de cumplimiento según su contrato y su carga de aula, con la regla general 65/35 y la regla para primer ciclo en establecimientos con 80 % o más de alumnos prioritarios. Así la dirección ve de inmediato quién está fuera de norma y por cuánto.',
+            'SyncroEdu calcula horas de aula, recreos y horas no lectivas según el contrato de cada docente, con la regla general 65/35 y la 60/40 de 1° a 4° básico en establecimientos con 80 % o más de alumnos prioritarios. La dirección ve qué horarios no calzan y por cuánto. El colegio sigue siendo el responsable de cumplir.',
         funciones: [
-            'Semáforo de cumplimiento verde, amarillo o rojo por cada docente.',
-            'Regla general 65/35 y regla de primer ciclo para establecimientos con 80 % o más de prioritarios.',
-            'Clasificación MINEDUC automática para anexos contractuales.',
-            'Validación continua cada vez que cambia el horario o un contrato.',
+            'Estado de cada docente: cuadrado, faltan horas o sobran horas.',
+            'Cálculo con la tabla oficial, para 65/35 y 60/40.',
+            'Horas no lectivas separadas entre preparación de la enseñanza y otras actividades.',
+            'Contrato compuesto: horas base más otras piezas, con su subvención.',
+            'Excel de contabilidad con las horas por función y subvención.',
+            'Auditoría 65/35 de todo el colegio en los planes Gestión y Red.',
+        ],
+        detalles: [
+            {
+                titulo: 'La auditoría de toda la dotación, en una lista',
+                texto: 'Contrato, régimen, horas lectivas y horas de preparación de cada docente. Al abrir una fila aparece el desglose con la regla que se aplica. Viene en los planes Gestión y Red.',
+                imagen: {
+                    src: '/syncroedu/auditoria-65-35.webp',
+                    alt: 'Auditoría 65/35: contrato, régimen, horas lectivas y de preparación de cada docente',
+                    width: 1400,
+                    height: 860,
+                },
+            },
+            {
+                titulo: 'Contratos con más de una pieza',
+                texto: 'Un complemento SEP o una asesoría no siempre son horas de aula. Usted define cada tipo de hora, si cuenta para el tope lectivo y qué subvención la paga. Así el horario, el contrato y remuneraciones usan el mismo dato.',
+                imagen: {
+                    src: '/syncroedu/horas-contrato.webp',
+                    alt: 'Tipos de horas de contrato en SyncroEdu, con su subvención y si cuentan para aula',
+                    width: 1400,
+                    height: 663,
+                },
+            },
         ],
         planes: ['Horarios', 'Gestión'],
-        planNota: 'La alerta 65/35 viene desde el Plan Horarios. La auditoría 65/35 para fiscalización es parte del Plan Gestión.',
+        planNota: 'También en el Plan Red. La alerta 65/35 de cada docente viene desde el Plan Horarios; la auditoría de todo el colegio, en Gestión y Red.',
         faqs: [
             {
                 q: '¿Qué leyes revisa SyncroEdu?',
@@ -151,18 +198,18 @@ export const MODULOS: ModuloSyncroEdu[] = [
         badge: 'MÓDULO · CONTINUIDAD EN TERRENO',
         h1: 'Gestión de reemplazos docentes para colegios',
         intro:
-            'Cuando falta un docente, SyncroEdu busca en toda la dotación quién está disponible según su especialidad y sugiere el reemplazo idóneo. La dirección lo resuelve en el momento y cada cobertura queda registrada.',
+            'Son las 7:45 y falta un docente. El Modo Emergencia muestra sus clases del día y quién puede cubrir cada una. Usted asigna la jornada completa de una vez y cada cobertura queda registrada.',
         imagen: {
-            src: '/Dashboard-movil.webp',
-            alt: 'App móvil de SyncroEdu con el resumen operativo y la cobertura de reemplazos del día',
-            width: 1600,
-            height: 1231,
+            src: '/syncroedu/modo-emergencia.webp',
+            alt: 'Modo Emergencia: las cuatro clases de una docente ausente con un reemplazante sugerido para cada una',
+            width: 1200,
+            height: 1048,
         },
         problemaTitulo: 'El problema de los reemplazos improvisados',
         problemas: [
             {
                 titulo: 'Reemplazos por WhatsApp sin respaldo',
-                texto: 'Ante ausencias de última hora, las coberturas se coordinan por mensajería informal. Sin una bitácora, el colegio queda expuesto en fiscalizaciones y reclamos laborales.',
+                texto: 'Ante ausencias de última hora, las coberturas se coordinan por mensajería informal. Sin un registro, después cuesta demostrar quién cubrió cada clase.',
             },
             {
                 titulo: 'Cursos sin profesor',
@@ -175,16 +222,50 @@ export const MODULOS: ModuloSyncroEdu[] = [
         ],
         solucionTitulo: 'Cómo gestiona los reemplazos SyncroEdu',
         solucionTexto:
-            'El buscador revisa en tiempo real la disponibilidad de docentes y asistentes de la educación según el horario y la especialidad, y sugiere a quién asignar. Cada reemplazo genera un registro oficial en PDF listo para fiscalizaciones.',
+            'SyncroEdu revisa el horario de cada persona y ordena las opciones: primero quien ya está en la sala, luego los docentes de reemplazo y después quienes tienen una hora no lectiva. Usted decide a quién asignar y qué actividad hará el curso.',
         funciones: [
-            'App móvil para directivos, en preparación (aún no está en App Store ni Google Play).',
-            'Buscador de personal disponible en tiempo real según especialidad.',
-            'Reemplazos de docentes y de asistentes de la educación.',
-            'Bitácora oficial en PDF lista para fiscalizaciones del MINEDUC.',
-            'Ronda de Aula y Radar de Patios para el seguimiento en terreno.',
+            'Ausencias por bloque, por día o por rango de fechas.',
+            'Modo Emergencia para asignar los reemplazos de toda la jornada.',
+            'Actividad del curso registrada junto al reemplazo.',
+            'Motivos y formas de compensación definidos por el colegio.',
+            'Motivo de ausencia reservado para las cuentas que usted no autorice.',
+            'Reporte de cobertura y ficha individual en PDF.',
+            'También para asistentes de la educación, con la tarea que queda sin cubrir.',
+        ],
+        detalles: [
+            {
+                titulo: 'Las horas a favor y por compensar, a la vista',
+                texto: 'El balance muestra cuántas horas cubrió cada docente y cuántas debe compensar. Ayuda a repartir los reemplazos y a reconocer a quienes más apoyan.',
+                imagen: {
+                    src: '/syncroedu/balance-docente.webp',
+                    alt: 'Balance docente: ausencias, reemplazos hechos y horas a favor de cada persona',
+                    width: 1400,
+                    height: 913,
+                },
+            },
+            {
+                titulo: 'Ronda de Aula: sepa si la clase comenzó',
+                texto: 'En los planes Gestión y Red, registre en un toque si cada clase partió a la hora, con atraso o si la sala está sola. La ronda reconoce a quien reemplaza y a la docente PIE que está en la sala.',
+                imagen: {
+                    src: '/syncroedu/ronda-de-aula.webp',
+                    alt: 'Ronda de Aula: estado de cada curso en el bloque, con reemplazos y co-docencia PIE',
+                    width: 1400,
+                    height: 799,
+                },
+            },
+            {
+                titulo: 'Radar de Patios: cada recreo con su responsable',
+                texto: 'También en Gestión y Red: vea qué sectores están cubiertos, parciales o desiertos en cada recreo y quién está a cargo.',
+                imagen: {
+                    src: '/syncroedu/radar-de-patios.webp',
+                    alt: 'Radar de Patios: sectores cubiertos en el recreo, con su asistente a cargo',
+                    width: 1400,
+                    height: 708,
+                },
+            },
         ],
         planes: ['Gestión'],
-        planNota: 'La gestión de reemplazos es parte del Plan Gestión y un módulo opcional de 1 UF al mes en el Plan Horarios. La app móvil es parte de Gestión cuando se publique.',
+        planNota: 'También en el Plan Red y como adicional de 1 UF más IVA al mes en el Plan Horarios. Ronda de Aula y Radar de Patios vienen solo en Gestión y Red.',
         faqs: [
             {
                 q: '¿Funciona para asistentes de la educación?',
@@ -206,12 +287,12 @@ export const MODULOS: ModuloSyncroEdu[] = [
         badge: 'MÓDULO · ANALÍTICA DE PERSONAS',
         h1: 'Gestión de personas y RRHH para colegios',
         intro:
-            'SyncroEdu convierte la operación diaria en indicadores de recursos humanos: ausentismo reiterado, ocupación docente y proyecciones de costos. El sostenedor y la dirección toman decisiones de dotación con datos y no con intuición.',
+            'SyncroEdu convierte la operación diaria en indicadores de recursos humanos: dotación, ausentismo, clases perdidas y costos. El sostenedor y la dirección conversan sobre los mismos datos.',
         imagen: {
-            src: '/Gestion-de-personas.webp',
-            alt: 'Panel de analítica de personas de SyncroEdu: ausentismo, ocupación docente y simulador de costos',
-            width: 1600,
-            height: 1122,
+            src: '/syncroedu/personas-dotacion.webp',
+            alt: 'Gestión de Personas en SyncroEdu: alumnos por docente, ocupación docente y composición del personal',
+            width: 1400,
+            height: 964,
         },
         problemaTitulo: 'Lo que no se ve sin indicadores',
         problemas: [
@@ -230,23 +311,36 @@ export const MODULOS: ModuloSyncroEdu[] = [
         ],
         solucionTitulo: 'Qué mide SyncroEdu',
         solucionTexto:
-            'La analítica de personas usa los datos que ya están en la plataforma (horarios, contratos, ausencias y reemplazos) para calcular indicadores de gestión y simular el impacto financiero de las decisiones de dotación.',
+            'La analítica de personas usa los datos que ya están en la plataforma (horarios, contratos, ausencias y reemplazos) para calcular indicadores de gestión. Cada indicador explica qué mide. El colegio agrega la matrícula y los montos que la plataforma no conoce, como las remuneraciones.',
         funciones: [
-            'Cálculo automático del Factor de Bradford (ausentismo corto y frecuente).',
-            'Índice de ocupación docente y razón de alumnos por profesional.',
-            'Simulador de costos y proyecciones presupuestarias para sostenedores.',
-            'Simulador financiero del programa PIE.',
+            'Ausentismo, frecuencia y duración de las ausencias, con factor Bradford.',
+            'Clases perdidas por curso y cobertura de reemplazos.',
+            'Índice de ocupación docente y alumnos por docente y por asistente.',
+            'Costos de personal y planificación curricular (ICFP).',
+            'Aviso de coeficientes de educación parvularia (D.S. 315).',
+        ],
+        detalles: [
+            {
+                titulo: 'Cuántas clases se perdieron, no solo cuántos días',
+                texto: 'Un día de ausencia no pesa igual en todos los cursos. SyncroEdu separa las clases cubiertas de las que quedaron sin docente y muestra qué cursos acumulan más.',
+                imagen: {
+                    src: '/syncroedu/personas-ausentismo.webp',
+                    alt: 'Ausencias docentes: clases cubiertas, clases sin cubrir y cobertura de reemplazos',
+                    width: 1400,
+                    height: 837,
+                },
+            },
         ],
         planes: ['Gestión'],
-        planNota: 'La analítica de personas es parte del Plan Gestión.',
+        planNota: 'También en el Plan Red, para sostenedores con 3 o más colegios.',
         faqs: [
             {
                 q: '¿Qué es el Factor de Bradford?',
-                a: 'Es un indicador de ausentismo que pondera más las ausencias cortas y frecuentes que una sola ausencia larga, porque son las que más desordenan la operación.',
+                a: 'Es un indicador de ausentismo que pondera más las ausencias cortas y frecuentes que una sola ausencia larga, porque son las que más desordenan la operación. Es una señal para conversar, no una causal de sanción.',
             },
             {
                 q: '¿De dónde salen los datos?',
-                a: 'De la misma plataforma: horarios, contratos, ausencias y reemplazos. No hay que llenar planillas aparte.',
+                a: 'De la misma plataforma: horarios, contratos, ausencias y reemplazos. El colegio completa lo que la plataforma no puede saber, como la matrícula y el gasto en remuneraciones.',
             },
             {
                 q: '¿El precio depende del número de funcionarios?',
@@ -258,53 +352,152 @@ export const MODULOS: ModuloSyncroEdu[] = [
         slug: 'auditoria-pie',
         nombre: 'Auditoría PIE',
         badge: 'MÓDULO · PIE · DECRETO 170',
-        h1: 'Auditoría de horas PIE (Decreto 170) para proteger la subvención',
+        h1: 'Auditoría de horas PIE (Decreto 170), curso a curso',
         intro:
-            'SyncroEdu incorpora un módulo para el Programa de Integración Escolar: revisa que los bloques de co-docencia de 3 horas cronológicas queden asignados de forma coordinada entre profesores de aula y especialistas, para no arriesgar la subvención PIE.',
+            'SyncroEdu calcula las horas que el Decreto 170 pide en cada curso con Programa de Integración Escolar y las compara con las que están en los horarios. Le ayuda a ver dónde faltan y a tener el respaldo ordenado.',
         imagen: {
-            src: '/Dashboard.webp',
-            alt: 'Centro de mando de SyncroEdu: continuidad del aula, mapa de disponibilidad docente e indicadores de dotación',
-            width: 1600,
-            height: 1231,
+            src: '/syncroedu/pie-horas-por-curso.webp',
+            alt: 'Planilla PIE: horas docentes, apoyo de asistentes y articulación que pide cada curso según el Decreto 170',
+            width: 1400,
+            height: 1124,
         },
         problemaTitulo: 'Por qué las horas PIE son un riesgo',
         problemas: [
             {
                 titulo: 'Riesgo en la subvención PIE',
-                texto: 'Una asignación incorrecta de las horas de co-docencia puede obligar a reintegrar la subvención especial PIE del curso.',
+                texto: 'Si el colegio no puede acreditar las horas del programa, arriesga tener que reintegrar subvención.',
             },
             {
                 titulo: 'Coordinación difícil de demostrar',
-                texto: 'Las 3 horas cronológicas de trabajo colaborativo deben coincidir en el horario del profesor de aula y del especialista, y eso es difícil de controlar a mano.',
+                texto: 'Cada curso con PIE necesita 3 horas cronológicas semanales de trabajo colaborativo. Encontrar un momento común entre docentes de aula y especialistas es difícil con planillas.',
             },
             {
                 titulo: 'Costos del programa sin proyección',
                 texto: 'Sin un simulador, es difícil anticipar el costo de la dotación PIE frente a la subvención que recibe el colegio.',
             },
         ],
-        solucionTitulo: 'Cómo audita el PIE SyncroEdu',
+        solucionTitulo: 'De la matrícula PIE a las horas que necesita',
         solucionTexto:
-            'Al generar el horario, SyncroEdu coordina los bloques de co-docencia del Decreto 170 entre los profesionales que corresponden, y la auditoría PIE muestra qué cursos cumplen y cuáles necesitan ajustes. El simulador financiero proyecta el costo del programa.',
+            'Usted ingresa los estudiantes con necesidades educativas transitorias y permanentes de cada curso y su jornada. SyncroEdu calcula las horas de educadores diferenciales, de asistentes y de trabajo colaborativo, y las compara con los horarios registrados.',
         funciones: [
-            'Bloques de co-docencia de 3 horas cronológicas coordinados en el horario.',
-            'Auditoría por curso de las horas PIE asignadas.',
-            'Simulador financiero del programa PIE.',
-            'Integración con el horario general y con la validación 65/35.',
+            'Horas de docentes PIE y de asistentes que pide cada curso, con y sin JEC.',
+            'Comparación con las horas que están en los horarios, con aviso de diferencias.',
+            'Horas de articulación y coordinación del programa.',
+            'Planificación financiera: subvención estimada frente al costo de contratación.',
+            'Informe técnico PIE en PDF.',
+        ],
+        detalles: [
+            {
+                titulo: 'Un informe para la dirección y el sostenedor',
+                texto: 'El informe técnico reúne la matrícula PIE, las horas que pide el decreto y la planificación financiera. Los ingresos y costos son una proyección: dependen de los valores de subvención y del costo por hora que ingrese el colegio.',
+                imagen: {
+                    src: '/syncroedu/doc-reporte-pie.webp',
+                    alt: 'Informe técnico PIE en PDF con matrícula, horas requeridas y planificación financiera',
+                    width: 1400,
+                    height: 946,
+                },
+            },
         ],
         planes: ['Gestión'],
-        planNota: 'La Auditoría PIE con simulador financiero es parte del Plan Gestión. En el Plan Horarios es un módulo opcional de 1 UF al mes.',
+        planNota: 'También en el Plan Red y como adicional de 1 UF más IVA al mes en el Plan Horarios.',
         faqs: [
             {
                 q: '¿Cómo funciona para colegios con PIE?',
-                a: 'SyncroEdu asegura que los bloques de co-docencia de 3 horas cronológicas se asignen de forma coordinada entre profesores de aula y especialistas, para proteger la subvención.',
+                a: 'Usted registra la matrícula PIE de cada curso y SyncroEdu calcula las horas que pide el Decreto 170. Luego las compara con los horarios de docentes y asistentes, para que el equipo corrija lo que falta.',
             },
             {
                 q: '¿Las 3 horas PIE son lectivas o no lectivas?',
-                a: 'Depende del docente. Para el profesor de educación regular, las 3 horas cronológicas del artículo 86 letra b) del Decreto 170 (planificación, evaluación y seguimiento del PIE) se imputan dentro de su docencia de aula, es decir, como horas lectivas, según el dictamen N° 17.810 de 2016 de la Contraloría. Para el educador diferencial o profesional PIE, el trabajo colaborativo se considera dentro de sus horas no lectivas, que la dirección debe asignar en bloques suficientes. SyncroEdu aplica cada criterio al revisar la proporción 65/35.',
+                a: 'Depende del docente. Para el profesor de educación regular, las 3 horas cronológicas del artículo 86 letra b) del Decreto 170 (planificación, evaluación y seguimiento del PIE) se imputan dentro de su docencia de aula, es decir, como horas lectivas, según el dictamen N° 17.810 de 2016 de la Contraloría. Para el educador diferencial o profesional PIE, el trabajo colaborativo se considera dentro de sus horas no lectivas, que la dirección debe asignar en bloques suficientes.',
             },
             {
                 q: '¿En qué plan está?',
-                a: 'La Auditoría PIE con simulador financiero es parte del Plan Gestión. En el Plan Horarios es un módulo opcional de 1 UF al mes.',
+                a: 'Viene incluida, con planificación financiera, en los planes Gestión y Red. En el Plan Horarios es un adicional de 1 UF más IVA al mes.',
+            },
+        ],
+    },
+    {
+        slug: 'acompanamiento-docente',
+        nombre: 'Acompañamiento docente',
+        badge: 'MÓDULO · ACOMPAÑAMIENTO DOCENTE',
+        h1: 'Acompañamiento docente: de la visita de aula a una conversación que sirve',
+        intro:
+            'SyncroEdu trae cargado el Marco para la Buena Enseñanza. El equipo directivo organiza las visitas, registra lo observado, conversa con cada docente y acuerda mejoras con plazo. Todo con un propósito formativo.',
+        imagen: {
+            src: '/syncroedu/acompanamiento-visita.webp',
+            alt: 'Registro de una visita de aula con indicadores del Marco para la Buena Enseñanza',
+            width: 1400,
+            height: 856,
+        },
+        problemaTitulo: 'Por qué las visitas de aula se pierden en el camino',
+        problemas: [
+            {
+                titulo: 'La agenda siempre gana',
+                texto: 'Sin una planificación, las visitas se postergan y algunos docentes terminan el año sin que nadie haya visto una clase suya.',
+            },
+            {
+                titulo: 'La pauta queda en una carpeta',
+                texto: 'Se observa y se anota, pero la retroalimentación llega tarde o no llega, y el docente no sabe qué hacer distinto.',
+            },
+            {
+                titulo: 'Los acuerdos no se siguen',
+                texto: 'Sin un plazo ni un responsable, el compromiso de mejora se olvida antes de la siguiente visita.',
+            },
+        ],
+        solucionTitulo: 'Observar, conversar, acordar y seguir',
+        solucionTexto:
+            'La visita parte con la clase tomada del horario y se registra en pocos toques. Después vienen la retroalimentación, los compromisos y su seguimiento. SyncroEdu puede sugerir un nivel según lo observado, pero siempre lo confirma una persona del equipo directivo, y nadie confirma los suyos.',
+        funciones: [
+            '105 descriptores del Marco para la Buena Enseñanza y 64 de Educación Parvularia.',
+            'Indicadores propios del colegio, además de los del marco.',
+            'Retroalimentación y compromisos de mejora con plazo.',
+            'Pauta de co-docencia cuando hay un docente PIE en la sala.',
+            'Informe de cada docente para conversar y firmar en papel.',
+            'Insumo sin nombres para el plan de formación del colegio.',
+        ],
+        detalles: [
+            {
+                titulo: 'Una agenda que respeta el tiempo docente',
+                texto: 'Propone a quién visitar y cuándo conversar según los horarios, y recuerda los compromisos por vencer. Nunca propone la hora de preparación de la enseñanza.',
+                imagen: {
+                    src: '/syncroedu/acompanamiento-agenda.webp',
+                    alt: 'Agenda de acompañamiento: visitas sugeridas, conversaciones pendientes y compromisos por vencer',
+                    width: 1400,
+                    height: 921,
+                },
+            },
+            {
+                titulo: 'Un panorama para decidir en qué formarse',
+                texto: 'Vea cuántos docentes fueron visitados, cuántas visitas se conversaron y qué estándares conviene reforzar como equipo. El insumo de formación no lleva nombres y omite los indicadores con menos de 5 docentes.',
+                imagen: {
+                    src: '/syncroedu/acompanamiento-panorama.webp',
+                    alt: 'Panorama de acompañamiento: visitas, conversaciones, compromisos y niveles por estándar',
+                    width: 1400,
+                    height: 720,
+                },
+            },
+        ],
+        planes: ['Gestión'],
+        planNota: 'También en el Plan Red, para sostenedores con 3 o más colegios.',
+        faqs: [
+            {
+                q: '¿Reemplaza a la evaluación docente?',
+                a: 'No. Es una herramienta formativa interna del colegio. Usa los textos del Marco para la Buena Enseñanza publicados por el Ministerio de Educación, sin relación ni patrocinio de esa institución.',
+            },
+            {
+                q: '¿Entrega una nota?',
+                a: 'Sí. A partir de los niveles confirmados, calcula una nota y un lugar dentro del colegio para cada ciclo. Son cálculos internos, no oficiales. La plataforma no recomienda sanciones, desvinculaciones ni cambios de remuneración. Antes de darles otro uso, el colegio debe revisar con su asesoría legal si necesita alguna validación o aviso a los docentes.',
+            },
+            {
+                q: '¿Quién ve los resultados?',
+                a: 'Quienes el colegio autorice. Hay dos permisos separados: quien solo observa ve sus propias visitas, y las notas y el panorama requieren otra autorización. Cada docente conoce sus resultados en el informe que recibe.',
+            },
+            {
+                q: '¿Qué pasa con los datos de los estudiantes?',
+                a: 'No corresponde registrarlos. La visita describe el trabajo docente, por lo que no se deben anotar nombres ni diagnósticos de estudiantes.',
+            },
+            {
+                q: '¿Se firma en la plataforma?',
+                a: 'El informe puede salir con la imagen de la firma del director o directora. La firma del docente se completa en papel e indica que conoció el informe.',
             },
         ],
     },
