@@ -86,6 +86,15 @@
       "changefreq": "monthly",
       "priority": "0.85"
     },
+    "/syncroedu/dotacion-comparada/": {
+      "title": "Dotación docente comparada entre colegios | SyncroEdu",
+      "description": "Compare docentes y asistentes con colegios similares, con datos abiertos del Mineduc, simule cambios de matrícula y siga 99 indicadores año a año.",
+      "keywords": "dotación docente, dotación de asistentes de la educación, comparar dotación colegios, sostenedor, planificación de dotación, indicadores colegio",
+      "lang": "es-CL",
+      "locale": "es_CL",
+      "changefreq": "monthly",
+      "priority": "0.85"
+    },
     "/skolvik/": {
       "title": "Skolvik | Plataforma Integral de Calidad Educativa",
       "description": "Skolvik es la próxima plataforma de calidad para colegios en Chile, basada en los Estándares Indicativos de Desempeño.",

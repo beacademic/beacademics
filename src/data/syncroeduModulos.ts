@@ -20,6 +20,8 @@ export interface ModuloSyncroEdu {
     solucionTitulo: string;
     solucionTexto: string;
     funciones: string[];
+    /** Funciones que merecen su propia captura. */
+    detalles?: { titulo: string; texto: string; imagen: ModuloSyncroEdu['imagen'] }[];
     planes: Plan[];
     planNota: string;
     faqs: { q: string; a: string }[];
@@ -303,6 +305,92 @@ export const MODULOS: ModuloSyncroEdu[] = [
             {
                 q: '¿En qué plan está?',
                 a: 'La Auditoría PIE con simulador financiero es parte del Plan Gestión. En el Plan Horarios es un módulo opcional de 1 UF al mes.',
+            },
+        ],
+    },
+    {
+        slug: 'dotacion-comparada',
+        nombre: 'Dotación y comparativo anual',
+        badge: 'MÓDULO · DOTACIÓN COMPARADA',
+        h1: 'Compare la dotación de su colegio con colegios similares',
+        intro:
+            'SyncroEdu muestra sus docentes y asistentes junto a los de colegios parecidos al suyo, con datos abiertos del Ministerio de Educación. Y cada año calcula los mismos indicadores, para que el sostenedor y la dirección vean qué mejoró y qué requiere atención.',
+        imagen: {
+            src: '/syncroedu/dotacion-comparada.webp',
+            alt: 'Dotación Comparada: cada grupo de funcionarios frente a la mediana y el rango habitual de colegios similares',
+            width: 1400,
+            height: 1042,
+        },
+        problemaTitulo: 'Preguntas difíciles de responder con una planilla',
+        problemas: [
+            {
+                titulo: '¿Mi dotación es razonable?',
+                texto: 'Comparar con el promedio nacional dice poco: un colegio de 300 estudiantes no se organiza como uno de 1.200, ni uno con PIE como uno sin él.',
+            },
+            {
+                titulo: '¿Qué pasa si cambia la matrícula?',
+                texto: 'Un curso más o 40 estudiantes menos cambian la proporción de todo el equipo. Conviene verlo antes de definir los contratos del año.',
+            },
+            {
+                titulo: '¿Vamos mejor que el año pasado?',
+                texto: 'Si cada año el indicador se calcula de otra forma, la comparación no sirve para rendir cuentas ni para decidir.',
+            },
+        ],
+        solucionTitulo: 'Una referencia para conversar, con fuentes a la vista',
+        solucionTexto:
+            'Dotación Comparada busca hasta 40 colegios similares en matrícula, niveles, dependencia y proporción de alumnos prioritarios. Para cada grupo muestra la mediana y el rango habitual, llevados al tamaño de su colegio. Estar fuera de ese rango no prueba que sobre o falte personal: indica dónde conviene preguntar. No es una recomendación de contratar o desvincular.',
+        funciones: [
+            'Diez grupos: docentes de aula, equipo directivo, planta técnica, profesionales, técnicos y paradocentes, administrativos, auxiliares y más.',
+            'En jornadas de 44 horas o en personas, por alumno o por curso.',
+            'Usted ve con qué colegios se compara, ajusta los criterios o elige los colegios.',
+            'Cruce con lo que pide su plan de estudio y con las horas PIE, si están registrados.',
+            'Contraste con lo que su colegio informó en SIGE.',
+            'Informe en PDF para el sostenedor.',
+        ],
+        detalles: [
+            {
+                titulo: 'Pruebe un cambio antes de decidirlo',
+                texto: 'En el simulador usted cambia la matrícula, los cursos o el personal de cada grupo y ve cómo quedaría frente al rango habitual. No guarda ni modifica nada en su colegio. Tampoco recalcula el plan de estudio ni las horas PIE: eso se revisa en sus propios módulos.',
+                imagen: {
+                    src: '/syncroedu/dotacion-simulador.webp',
+                    alt: 'Simulador de Dotación Comparada: matrícula y cursos supuestos, personas y horas por grupo, y lectura antes y después',
+                    width: 1400,
+                    height: 904,
+                },
+            },
+            {
+                titulo: 'Comparativo Anual: la misma fórmula todos los años',
+                texto: 'Reúne 99 indicadores, como ausentismo, reemplazos, cobertura, costos y PIE. Resume las mejoras y las alertas, muestra la tendencia de cada uno y permite comparar el año en curso con el mismo tramo de los anteriores. Se descarga en PDF y CSV. Necesita al menos dos años escolares registrados en SyncroEdu.',
+                imagen: {
+                    src: '/syncroedu/comparativo-anual.webp',
+                    alt: 'Comparativo Anual: mejoras, alertas y tendencia del ausentismo docente en tres años',
+                    width: 1400,
+                    height: 727,
+                },
+            },
+        ],
+        planes: ['Gestión'],
+        planNota: 'También en el Plan Red, para sostenedores con 3 o más colegios.',
+        faqs: [
+            {
+                q: '¿De dónde salen los datos de los otros colegios?',
+                a: 'De los datos abiertos del Ministerio de Educación: docentes y asistentes informados al 30 de junio, matrícula y cursos al 30 de abril, y el directorio oficial de establecimientos. Nunca se usan datos de otros colegios clientes de SyncroEdu.',
+            },
+            {
+                q: '¿Me dice cuánto personal sobra o falta?',
+                a: 'No. Muestra si cada grupo está bajo, dentro o sobre lo habitual en colegios similares. Las causas pueden ser muchas, como el PIE, la jornada o un proyecto propio. La decisión es del colegio.',
+            },
+            {
+                q: '¿Sirve desde el primer año?',
+                a: 'Dotación Comparada, sí: además de la comparación actual, muestra la evolución que su colegio informó al Ministerio, desde 2015 para docentes y 2016 para asistentes. El Comparativo Anual usa los datos registrados en SyncroEdu, por lo que muestra la evolución desde el segundo año escolar.',
+            },
+            {
+                q: '¿Qué tiene que ingresar el colegio?',
+                a: 'La matrícula del año y, una vez al año, la función principal de cada docente: aula, equipo directivo, planta técnica u otra. Los contratos y cursos se toman de lo que ya está en la plataforma.',
+            },
+            {
+                q: '¿Quién puede ver esta información?',
+                a: 'Quien usted autorice. El colegio define en Usuarios y Permisos qué cuentas limitadas ven este módulo. Las cuentas con acceso completo lo ven siempre.',
             },
         ],
     },

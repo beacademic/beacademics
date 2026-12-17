@@ -125,6 +125,21 @@ export default function SyncroEduModulo({ modulo }: { modulo: ModuloSyncroEdu })
                     </div>
                 </section>
 
+                {modulo.detalles && (
+                    <div className="mb-16 space-y-6">
+                        {modulo.detalles.map((d, i) => (
+                            <section key={d.titulo} className="rounded-3xl bg-white border border-black/5 shadow-sm p-6 sm:p-8 grid gap-6 lg:gap-10 lg:grid-cols-5 lg:items-center">
+                                <div className="lg:col-span-2">
+                                    <h2 className="text-2xl font-bold mb-3 font-display" style={{ textWrap: 'balance' }}>{d.titulo}</h2>
+                                    <p className="text-[#515154] leading-relaxed">{d.texto}</p>
+                                </div>
+                                <img {...d.imagen} loading="lazy" decoding="async" className={`lg:col-span-3 w-full h-auto rounded-2xl border border-black/5 ${i % 2 ? 'lg:order-first' : ''}`} />
+                            </section>
+                        ))}
+                        <p className="text-center text-xs text-[#515154]">Imágenes de un colegio de demostración: las personas y los resultados son ficticios.</p>
+                    </div>
+                )}
+
                 <section className="mb-16 rounded-3xl bg-white border border-black/5 p-6 sm:p-8">
                     <h2 className="text-xl font-bold mb-2 font-display">Caso piloto y puesta en marcha</h2>
                     <p className="text-sm text-[#515154] mb-5">
@@ -160,7 +175,7 @@ export default function SyncroEduModulo({ modulo }: { modulo: ModuloSyncroEdu })
 
                 <section className="mb-16">
                     <h2 className="text-2xl font-bold mb-5 font-display">Otros módulos de SyncroEdu</h2>
-                    <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+                    <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
                         {otros.map((m) => (
                             <Link
                                 key={m.slug}
@@ -185,6 +200,15 @@ export default function SyncroEduModulo({ modulo }: { modulo: ModuloSyncroEdu })
                             <span>{texto}</span>
                         </Link>
                     ))}
+                    {modulo.slug === 'dotacion-comparada' && (
+                        <Link
+                            to="/syncroedu/#resumen-sostenedor"
+                            className="mt-3 rounded-2xl bg-white border border-black/5 p-4 font-semibold hover:shadow-sm transition-all flex items-center gap-3"
+                        >
+                            <ArrowRight className="w-5 h-5 text-[#007AFF]" aria-hidden="true" />
+                            <span>Resumen en PDF para reenviar a su sostenedor</span>
+                        </Link>
+                    )}
                     <Link
                         to="/recursos/calculadora-horas-docentes/"
                         className="mt-3 rounded-2xl bg-white border border-black/5 p-4 font-semibold hover:shadow-sm transition-all flex items-center gap-3"
