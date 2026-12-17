@@ -1,4 +1,6 @@
 import { HUBSPOT_FORMS, HUBSPOT_PORTAL_ID } from '../components/HubSpotForm';
+import { medirFormulario } from './medicionContacto';
+import { lineasDeOrigen, registrarBoton } from './origen';
 import { scrollToId } from './scroll';
 
 /** Lo que pide el colegio. El valor es el texto que lee ventas en HubSpot. */
@@ -22,8 +24,10 @@ export const CARGOS: readonly { nombre: string; hubspot?: string }[] = [
 
 const EVENTO_NECESIDAD = 'be:solicitud-necesidad';
 
-/** Lleva al formulario con la opción ya elegida. */
-export function irAlFormulario(necesidad: Necesidad): void {
+/** Lleva al formulario con la opción ya elegida y recuerda qué botón se usó. */
+export function irAlFormulario(necesidad: Necesidad, boton: string): void {
+    registrarBoton(boton);
+    medirFormulario(boton);
     window.dispatchEvent(new CustomEvent<Necesidad>(EVENTO_NECESIDAD, { detail: necesidad }));
     scrollToId('solicitud');
 }
@@ -55,7 +59,7 @@ export interface Solicitud {
 /** Envía la solicitud al formulario de demo de HubSpot. Falla si HubSpot no la acepta o no responde en 15 segundos. */
 export async function enviarSolicitud(s: Solicitud): Promise<void> {
     const cargo = CARGOS.find((c) => c.nombre === s.cargo);
-    const mensaje = [`Solicita: ${NECESIDADES[s.necesidad].ventas}`, `Dotación: ${s.dotacion}`, s.cargo && `Cargo: ${s.cargo}`].filter(Boolean).join('\n');
+    const mensaje = [`Solicita: ${NECESIDADES[s.necesidad].ventas}`, `Dotación: ${s.dotacion}`, s.cargo && `Cargo: ${s.cargo}`, ...lineasDeOrigen()].filter(Boolean).join('\n');
     const campos: Record<string, string | undefined> = {
         firstname: s.nombre,
         email: s.correo,

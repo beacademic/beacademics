@@ -170,7 +170,7 @@ export default function FormularioSolicitud() {
             </div>
 
             <p className="text-xs leading-relaxed text-[#515154]">
-                Al enviar, BE Academic tratará sus datos para responder su solicitud y contactarlo por ese motivo. Se guardan en HubSpot (Estados Unidos). Conozca sus derechos en nuestra{' '}
+                Al enviar, BE Academic tratará sus datos para responder su solicitud y contactarlo por ese motivo, junto con el botón, la página y la campaña por los que llegó. Se guardan en HubSpot (Estados Unidos). Conozca sus derechos en nuestra{' '}
                 <Link to="/privacidad/" className="underline hover:text-[#1D1D1F]">Política de privacidad</Link>.
             </p>
         </form>

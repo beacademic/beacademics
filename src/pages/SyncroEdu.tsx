@@ -278,7 +278,7 @@ export default function SyncroEdu() {
                         <PrimaryButton 
                             variant="green"
                             size="sm"
-                            onClick={() => irAlFormulario('demo')}
+                            onClick={() => irAlFormulario('demo', 'Menú')}
                             icon={<Zap className="hidden min-[420px]:block w-3.5 h-3.5" />}
                         >
                             Agendar Demo
@@ -346,7 +346,7 @@ export default function SyncroEdu() {
                         <PrimaryButton 
                             variant="green"
                             size="lg"
-                            onClick={() => irAlFormulario('demo')}
+                            onClick={() => irAlFormulario('demo', 'Portada')}
                             icon={<ArrowRight className="w-4 h-4" />}
                         >
                             Agendar demo
@@ -666,7 +666,7 @@ export default function SyncroEdu() {
                             <PrimaryButton 
                                 variant="green"
                                 size="sm"
-                                onClick={() => irAlFormulario('demo')}
+                                onClick={() => irAlFormulario('demo', 'Impacto financiero')}
                                 className="w-full"
                             >
                                 Diagnosticar Mi Colegio &rarr;
@@ -1073,7 +1073,7 @@ export default function SyncroEdu() {
                             <PrimaryButton 
                                 variant="secondary"
                                 size="lg"
-                                onClick={() => irAlFormulario('demo')}
+                                onClick={() => irAlFormulario('demo', 'Cierre')}
                             >
                                 Completar Formulario
                             </PrimaryButton>

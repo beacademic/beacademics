@@ -53,7 +53,8 @@ Un push a `main` ejecuta `.github/workflows/deploy.yml`: `npm ci`, `npm run buil
 ## Analítica
 
 - Tag Manager `GTM-WVVN2N83` (`src/lib/consent.ts`), cargado solo tras aceptar las cookies. Envía a Analytics `G-PY6N1CSBTE` y a Google Ads `AW-18580706533`.
-- Eventos de contacto en `src/lib/medicionContacto.ts`: `solicitud_contacto` (evento clave), `clic_whatsapp`, `clic_telefono`, `clic_correo`.
+- Eventos de contacto en `src/lib/medicionContacto.ts`: `solicitud_contacto` (evento clave), `clic_formulario`, `clic_whatsapp`, `clic_telefono`, `clic_correo`. Llevan el parámetro `origen` (sección o botón).
+- Cada solicitud de SyncroEdu llega a HubSpot con su botón, campaña `utm_*`, sitio anterior y página de entrada (`src/lib/origen.ts`, sin cookies).
 
 ## Dónde cambiar datos
 

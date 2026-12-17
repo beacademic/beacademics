@@ -31,7 +31,7 @@ interface StoredConsent extends ConsentChoice {
 const STORAGE_KEY = 'be_cookie_consent';
 const CONSENT_VERSION = 1;
 /** Cambiar al modificar las políticas. Si cambia el uso de cookies, subir también CONSENT_VERSION para volver a preguntar. */
-const POLICY_VERSION = '2026-11-18';
+const POLICY_VERSION = '2026-12-16';
 const MAX_AGE_MS = 365 * 24 * 60 * 60 * 1000;
 
 /** Evento para abrir el panel de preferencias desde cualquier enlace o botón. */

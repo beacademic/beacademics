@@ -1,8 +1,9 @@
 /**
- * Eventos de contacto para Google Tag Manager. No llevan datos personales: solo el nombre del evento y, en el
- * formulario, su identificador. Sin consentimiento GTM no está cargado y no se envía nada.
+ * Eventos de contacto para Google Tag Manager. No llevan datos personales: solo el nombre del evento, la sección o el
+ * botón de origen y, en el formulario, su identificador. Sin consentimiento GTM no está cargado y no se envía nada.
  */
 import { isGtmLoaded } from './consent';
+import { botonDeOrigen, seccionDe } from './origen';
 
 /** Evento que HubSpot dispara en `window` cuando un formulario del editor actual se envía con éxito. */
 const HUBSPOT_SUCCESS = 'hs-form-event:on-submission:success';
@@ -24,9 +25,14 @@ export function medirVideo(videoId: string): void {
     push('ver_video', { video_id: videoId });
 }
 
+/** Clic en un botón que lleva al formulario de SyncroEdu. */
+export function medirFormulario(boton: string): void {
+    push('clic_formulario', { origen: boton });
+}
+
 /** Solicitud enviada desde el formulario propio de SyncroEdu: mismo evento que los formularios de HubSpot. */
 export function medirSolicitud(formId: string, tipo: string): void {
-    push('solicitud_contacto', { form_id: formId, tipo_solicitud: tipo });
+    push('solicitud_contacto', { form_id: formId, tipo_solicitud: tipo, origen: botonDeOrigen() });
 }
 
 /** Empieza a escuchar envíos de formulario y clics de contacto. Devuelve cómo dejar de hacerlo. */
@@ -36,10 +42,11 @@ export function watchContacts(): () => void {
         push('solicitud_contacto', { form_id: detail?.formId ?? '' });
     };
     const onClick = (event: MouseEvent) => {
-        const href = (event.target as Element | null)?.closest?.('a[href]')?.getAttribute('href');
-        if (!href) return;
+        const enlace = (event.target as Element | null)?.closest?.('a[href]');
+        const href = enlace?.getAttribute('href');
+        if (!enlace || !href) return;
         const match = CONTACT_LINKS.find(([prefix]) => href.startsWith(prefix));
-        if (match) push(match[1]);
+        if (match) push(match[1], { origen: seccionDe(enlace) });
     };
     window.addEventListener(HUBSPOT_SUCCESS, onSubmit);
     document.addEventListener('click', onClick, true);

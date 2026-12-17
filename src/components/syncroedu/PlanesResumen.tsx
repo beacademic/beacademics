@@ -40,9 +40,9 @@ export default function PlanesResumen() {
                 Más {IMPLEMENTACION_UF} UF + IVA de implementación, pago único. Con el año adelantado paga {MESES_ANUAL} meses por 12 de uso.
             </p>
             <div className="mt-6 flex flex-col sm:flex-row justify-center gap-3">
-                <PrimaryButton variant="green" onClick={() => irAlFormulario('cotizacion')}>Pedir una propuesta</PrimaryButton>
+                <PrimaryButton variant="green" onClick={() => irAlFormulario('cotizacion', 'Planes')}>Pedir una propuesta</PrimaryButton>
                 <PrimaryButton variant="secondary" to="/syncroedu/planes/">Ver detalle y calcular el precio</PrimaryButton>
-                <PrimaryButton variant="secondary" onClick={() => irAlFormulario('prueba')}>
+                <PrimaryButton variant="secondary" onClick={() => irAlFormulario('prueba', 'Planes')}>
                     Solicitar acceso de prueba
                 </PrimaryButton>
             </div>

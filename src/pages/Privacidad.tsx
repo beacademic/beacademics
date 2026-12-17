@@ -19,7 +19,7 @@ interface Tratamiento {
 const TRATAMIENTOS: Tratamiento[] = [
     {
         finalidad: 'Responder consultas y coordinar demostraciones (formulario, correo, teléfono o WhatsApp)',
-        datos: 'Nombre, correo, teléfono, establecimiento, cargo y mensaje que usted escribe',
+        datos: 'Nombre, correo, teléfono, establecimiento, cargo, dotación y mensaje que usted escribe. En el formulario de SyncroEdu, también el botón, la página de entrada, la campaña y el sitio desde donde llegó',
         base: 'Medidas precontractuales a solicitud suya',
         destinatarios: 'HubSpot; WhatsApp/Meta, si nos escribe por ese canal',
         conservacion: 'El tiempo necesario para atender su solicitud',
@@ -72,7 +72,7 @@ export default function Privacidad() {
     return (
         <>
             <Seo path="/privacidad/" />
-            <PoliticaLayout titulo="Política de privacidad del sitio web" actualizacion="27 de noviembre de 2026 · versión 2.1">
+            <PoliticaLayout titulo="Política de privacidad del sitio web" actualizacion="16 de diciembre de 2026 · versión 2.2">
                 <p>
                     Esta política explica cómo <strong>BE Academic</strong> trata los datos personales de quienes visitan <strong>beacademics.com</strong>,
                     escriben a nuestro equipo o solicitan una demostración. Se rige por la Ley N° 19.628 sobre protección de la vida privada y, desde su entrada

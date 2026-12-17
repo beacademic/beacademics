@@ -67,7 +67,7 @@ export default function Revision6535() {
                     </div>
                     <p className="mt-6 mb-3 font-semibold">¿Y los demás docentes de su colegio?</p>
                     <div className="flex flex-col items-stretch sm:items-start gap-3">
-                        <PrimaryButton variant="green" onClick={() => irAlFormulario('demo')}>Revisar toda mi dotación</PrimaryButton>
+                        <PrimaryButton variant="green" onClick={() => irAlFormulario('demo', 'Revisión 65/35')}>Revisar toda mi dotación</PrimaryButton>
                         <a
                             href={whatsappLink('syncroedu', { message: 'Hola, usé la revisión 65/35 de su web y quiero revisar a todos los docentes de mi colegio' })}
                             target="_blank"

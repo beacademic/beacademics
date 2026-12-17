@@ -63,7 +63,7 @@ export default function Cookies() {
     return (
         <>
             <Seo path="/cookies/" />
-            <PoliticaLayout titulo="Política de cookies" actualizacion="27 de noviembre de 2026 · versión 2.1">
+            <PoliticaLayout titulo="Política de cookies" actualizacion="16 de diciembre de 2026 · versión 2.2">
                 <p>
                     Esta política explica qué cookies y tecnologías similares usa <strong>beacademics.com</strong>, para qué sirven y cómo puede aceptarlas,
                     rechazarlas o cambiar su decisión. Complementa la <Link to="/privacidad/">Política de privacidad</Link>. Se rige por la Ley N° 19.628 y, desde
@@ -115,7 +115,7 @@ export default function Cookies() {
                     <li>
                         <strong>Formulario de contacto (HubSpot).</strong> Al llegar al formulario, el navegador se conecta a servidores de HubSpot (Estados
                         Unidos) para mostrarlo. No guarda cookies en beacademics.com, pero HubSpot recibe la dirección IP del visitante. Es el servicio que
-                        recibe sus datos cuando usted envía el formulario.
+                        recibe sus datos cuando usted envía el formulario. En la página de SyncroEdu, esa conexión ocurre solo al enviarlo.
                     </li>
                     <li>
                         <strong>Alojamiento y red (GitHub y Cloudflare).</strong> Entregan y protegen las páginas, y Cloudflare mide estadísticas
