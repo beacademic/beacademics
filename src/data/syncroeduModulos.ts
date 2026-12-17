@@ -485,7 +485,7 @@ export const MODULOS: ModuloSyncroEdu[] = [
             },
             {
                 q: '¿Entrega una nota?',
-                a: 'Sí. A partir de los niveles confirmados, calcula una nota y un lugar dentro del colegio para cada ciclo. Son cálculos internos, no oficiales. La plataforma no recomienda sanciones, desvinculaciones ni cambios de remuneración. Antes de darles otro uso, el colegio debe revisar con su asesoría legal si necesita alguna validación o aviso a los docentes.',
+                a: 'Sí. A partir de los niveles confirmados, calcula una nota y un lugar dentro del colegio para cada ciclo. Son cálculos internos y formativos: no son una evaluación de desempeño ni deben usarse como tal. Tampoco corresponde usarlos para sanciones, desvinculaciones o cambios de remuneración. Sirven para orientar el apoyo a cada docente y la formación del equipo.',
             },
             {
                 q: '¿Quién ve los resultados?',

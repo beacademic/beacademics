@@ -266,7 +266,7 @@ export default function Home() {
                                     </div>
                                     <div className="flex items-center gap-2">
                                         <CheckCircle2 className="w-4 h-4 text-[#34C759] shrink-0" />
-                                        <span>Gestión de reemplazos móviles con registro de cada cambio</span>
+                                        <span>Reemplazos, acompañamiento docente y dotación comparada</span>
                                     </div>
                                 </div>
                             </div>
@@ -419,7 +419,7 @@ export default function Home() {
                                 Consultoría Estratégica Escolar
                             </h3>
                             <p className="text-sm text-[#515154] leading-relaxed">
-                                Asesoramos a sostenedores y directivos en la optimización de recursos, estructuración de dotaciones docentes y prevención rigurosa de sanciones de la Superintendencia.
+                                Asesoramos a sostenedores y directivos en la optimización de recursos, estructuración de dotaciones docentes y reducción del riesgo de sanciones de la Superintendencia.
                             </p>
                         </BentoCard>
                     </div>

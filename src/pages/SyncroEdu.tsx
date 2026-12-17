@@ -165,7 +165,7 @@ const faqs = [
     },
     {
         q: "¿El Acompañamiento Docente reemplaza a la evaluación docente?",
-        a: "No. Es una herramienta formativa interna del colegio, basada en el Marco para la Buena Enseñanza."
+        a: "No. Es una herramienta formativa interna del colegio, basada en el Marco para la Buena Enseñanza. La nota y el lugar que calcula no son una evaluación de desempeño ni deben usarse como tal."
     },
     {
         q: "¿Todos ven las licencias médicas?",
