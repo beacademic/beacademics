@@ -46,6 +46,10 @@ jobs:
         with:
           path: './dist'
 
+      # GitHub tarda unos segundos en listar el archivo recién subido; sin esta espera, el paso siguiente no lo encuentra.
+      - name: Wait for artifact
+        run: sleep 20
+
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
