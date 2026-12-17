@@ -6,8 +6,8 @@ import { whatsappLink } from '../../config/contact';
 import { medirDescarga } from '../../lib/medicionContacto';
 import { enviarDescarga, esCorreo } from '../../lib/solicitud';
 
-/** El PDF incluye los precios de lista: si cambian, hay que regenerarlo. */
-const PDF = '/descargas/syncroedu-resumen-sostenedor.pdf';
+/** El PDF incluye los precios de lista: si cambian, hay que regenerarlo y subir `v`, porque Cloudflare lo guarda en caché. */
+const PDF = '/descargas/syncroedu-resumen-sostenedor.pdf?v=2026-12-16';
 const VACIO = { nombre: '', colegio: '', correo: '' };
 type Campo = keyof typeof VACIO;
 const CAMPOS: { id: Campo; rotulo: string; error: string; tipo?: string; autoComplete: string }[] = [
