@@ -187,6 +187,7 @@ export default function CalculadoraHorasDocentes() {
     return (
         <RecursoLayout
             miga="Calculadora de horas docentes"
+            origenDemo="Calculadora: menú"
             seo={
                 <Seo path={PATH}>
                     <script type="application/ld+json">{JSON.stringify(schemaApp)}</script>
@@ -412,6 +413,14 @@ export default function CalculadoraHorasDocentes() {
                     </div>
                 </section>
 
+            <CtaDotacion
+                enLinea
+                origen="Calculadora: bajo el resultado"
+                titulo="¿Tiene que revisar a más de un docente?"
+                texto="Con 30 docentes son 30 búsquedas en la tabla y 30 comparaciones con el horario. SyncroEdu lo hace de una vez y marca a quien excede su máximo."
+                mensaje="Hola, usé la calculadora de horas docentes y necesito revisar a todos los docentes de mi colegio"
+            />
+
                 {/* Respuesta corta para quien busca el método (y para los buscadores que la citan) */}
                 <section className="max-w-3xl mb-10 text-[#515154] leading-relaxed">
                     <h2 className="text-2xl font-bold mb-3 font-display text-[#1D1D1F]">Cómo calcular las horas lectivas de un docente</h2>
@@ -419,13 +428,6 @@ export default function CalculadoraHorasDocentes() {
                         Busque las horas de contrato en la tabla oficial del Mineduc; no multiplique por 0,65 y 0,35. La tabla redondea a clases de 45 minutos y separa el recreo, que no es lectivo ni no lectivo. Ejemplo: un contrato de 30 horas tiene como máximo {lectivas30} horas lectivas ({formatoHoras(aula30)} de aula), {formatoHoras(recreo30)} de recreo y {formatoHoras(noLectivas30)} no lectivas. Multiplicar por 0,35 daría 10 h 30 min no lectivas, porque suma el recreo.
                     </p>
                 </section>
-
-            <CtaDotacion
-                enLinea
-                titulo="¿Tiene que revisar a más de un docente?"
-                texto="Con 30 docentes son 30 búsquedas en la tabla y 30 comparaciones con el horario. SyncroEdu lo hace de una vez y marca a quien excede su máximo."
-                mensaje="Hola, usé la calculadora de horas docentes y necesito revisar a todos los docentes de mi colegio"
-            />
 
             <DescargaPlantilla />
 
@@ -509,7 +511,7 @@ export default function CalculadoraHorasDocentes() {
                     </div>
                 </section>
 
-                <CtaDotacion mensaje="Hola, usé la calculadora de horas docentes y quiero ver cómo SyncroEdu revisa a todos los docentes de mi colegio" />
+                <CtaDotacion origen="Calculadora: cierre" mensaje="Hola, usé la calculadora de horas docentes y quiero ver cómo SyncroEdu revisa a todos los docentes de mi colegio" />
         </RecursoLayout>
     );
 }

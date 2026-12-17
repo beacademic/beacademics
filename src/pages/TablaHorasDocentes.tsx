@@ -55,6 +55,7 @@ export default function TablaHorasDocentes() {
     return (
         <RecursoLayout
             miga="Tabla de horas lectivas y no lectivas"
+            origenDemo="Tabla: menú"
             seo={
                 <Seo path={PATH}>
                     <script type="application/ld+json">{JSON.stringify(schemaFaq)}</script>
@@ -93,6 +94,14 @@ export default function TablaHorasDocentes() {
                 </p>
                 <TablaJornada tabla={TABLA_GENERAL} caption="Distribución de la jornada docente, regla general 65/35" />
             </section>
+
+            <CtaDotacion
+                enLinea
+                origen="Tabla: después de la tabla 65/35"
+                titulo="¿Tiene que revisar esta tabla para todo su equipo docente?"
+                texto="SyncroEdu aplica la tabla a cada docente de su colegio y marca a quien excede su máximo de horas lectivas."
+                mensaje="Hola, vi la tabla 65/35 y quiero ver cómo SyncroEdu la aplica a todos los docentes de mi colegio"
+            />
 
             <DescargaPlantilla />
 
@@ -133,6 +142,7 @@ export default function TablaHorasDocentes() {
             </section>
 
             <CtaDotacion
+                origen="Tabla: cierre"
                 titulo="¿Tiene 30 docentes? Son 30 filas que revisar."
                 texto="Esta tabla le da el máximo de un contrato. SyncroEdu la aplica a cada docente de su colegio y marca a quien excede su máximo de horas lectivas."
                 mensaje="Hola, vi la tabla 65/35 y quiero ver cómo SyncroEdu la aplica a todos los docentes de mi colegio"

@@ -24,10 +24,18 @@ export const CARGOS: readonly { nombre: string; hubspot?: string }[] = [
 
 const EVENTO_NECESIDAD = 'be:solicitud-necesidad';
 
-/** Lleva al formulario con la opción ya elegida y recuerda qué botón se usó. */
-export function irAlFormulario(necesidad: Necesidad, boton: string): void {
+/** Enlace al formulario desde otra página. El formulario abre con la demostración elegida. */
+export const RUTA_FORMULARIO = '/syncroedu/#solicitud';
+
+/** Recuerda qué botón llevó al formulario y lo mide. */
+export function anotarBoton(boton: string): void {
     registrarBoton(boton);
     medirFormulario(boton);
+}
+
+/** Lleva al formulario con la opción ya elegida y recuerda qué botón se usó. */
+export function irAlFormulario(necesidad: Necesidad, boton: string): void {
+    anotarBoton(boton);
     window.dispatchEvent(new CustomEvent<Necesidad>(EVENTO_NECESIDAD, { detail: necesidad }));
     scrollToId('solicitud');
 }

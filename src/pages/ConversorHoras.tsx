@@ -1,9 +1,7 @@
 import { useId, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight } from 'lucide-react';
 import Seo, { canonicalUrl } from '../components/Seo';
 import RecursoLayout from '../components/RecursoLayout';
-import { PrimaryButton } from '../components/ui/PrimaryButton';
 import { StatusBadge } from '../components/ui/StatusBadge';
 import CtaDotacion from '../components/CtaDotacion';
 import { formatoHoras } from '../lib/horas';
@@ -74,6 +72,7 @@ export default function ConversorHoras() {
     return (
         <RecursoLayout
             miga="Conversor de horas pedagógicas y cronológicas"
+            origenDemo="Conversor: menú"
             seo={
                 <Seo path={PATH}>
                     <script type="application/ld+json">{JSON.stringify(schemaFaq)}</script>
@@ -133,6 +132,14 @@ export default function ConversorHoras() {
                 </div>
             </section>
 
+            <CtaDotacion
+                enLinea
+                origen="Conversor: bajo el resultado"
+                titulo="¿Está convirtiendo horas para armar la carga de sus docentes?"
+                texto="SyncroEdu revisa a todos los docentes de su colegio y marca a quien excede su máximo de horas lectivas."
+                mensaje="Hola, usé el conversor de horas y quiero ver cómo SyncroEdu valida las horas de todos los docentes de mi colegio"
+            />
+
             <section className="mb-12">
                 <h2 className="text-2xl font-bold mb-5 font-display">Tabla de equivalencias</h2>
                 <div className="overflow-x-auto rounded-2xl border border-black/5 bg-white">
@@ -181,16 +188,11 @@ export default function ConversorHoras() {
                 </div>
             </section>
 
-            <section className="rounded-3xl bg-[#1C1C1E] text-white p-6 sm:p-10 mb-12">
-                <h2 className="text-2xl sm:text-3xl font-bold mb-3 font-display">¿Busca el máximo de horas lectivas?</h2>
-                <p className="text-[#A1A1A6] max-w-2xl mb-6 leading-relaxed">
-                    Consulte la <Link to="/recursos/tabla-horas-lectivas-no-lectivas/" className="underline text-white">tabla 65/35 de horas lectivas y no lectivas</Link> o calcule un contrato.
-                </p>
-                <PrimaryButton variant="green" size="lg" to="/recursos/calculadora-horas-docentes/" icon={<ArrowRight className="w-4 h-4" />}>
-                    Abrir la calculadora
-                </PrimaryButton>
-            </section>
+            <p className="mb-12 text-[#515154] leading-relaxed">
+                ¿Busca el máximo de horas lectivas? Consulte la <Link to="/recursos/tabla-horas-lectivas-no-lectivas/" className="underline text-[#1D1D1F] font-semibold">tabla 65/35 de horas lectivas y no lectivas</Link> o use la <Link to="/recursos/calculadora-horas-docentes/" className="underline text-[#1D1D1F] font-semibold">calculadora de horas docentes</Link>.
+            </p>
             <CtaDotacion
+                origen="Conversor: cierre"
                 titulo="Convertir es el primer paso. Revisar toda la dotación es el segundo."
                 texto="SyncroEdu pasa las horas de cada docente a la unidad correcta y valida que ninguno exceda su máximo de horas lectivas."
                 mensaje="Hola, usé el conversor de horas y quiero ver cómo SyncroEdu valida las horas de todos los docentes de mi colegio"

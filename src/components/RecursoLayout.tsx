@@ -7,6 +7,7 @@ import { LogoContainer } from './ui/LogoContainer';
 import { openCookiePreferences } from '../lib/consent';
 import { FUENTE_TABLAS_URL } from '../data/jornadaDocente';
 import { SYNCROTIME_URL } from '../config/contact';
+import { anotarBoton, RUTA_FORMULARIO } from '../lib/solicitud';
 
 /** Armazón de las páginas de /recursos/: cabecera, ruta de navegación, fuente oficial y pie. */
 interface RecursoLayoutProps {
@@ -16,12 +17,14 @@ interface RecursoLayoutProps {
     esIndice?: boolean;
     /** Fuentes propias de la página; por defecto, las tablas oficiales del Mineduc. */
     fuentes?: { url: string; texto: string }[];
+    /** Nombre del botón que ve ventas. Si viene, la cabecera ofrece agendar la demostración. */
+    origenDemo?: string;
     children: ReactNode;
 }
 
 const FUENTE_TABLAS = [{ url: FUENTE_TABLAS_URL, texto: 'Mineduc, Orientaciones sobre el incremento de horas no lectivas (Ley 20.903)' }];
 
-export default function RecursoLayout({ miga, seo, esIndice = false, fuentes = FUENTE_TABLAS, children }: RecursoLayoutProps) {
+export default function RecursoLayout({ miga, seo, esIndice = false, fuentes = FUENTE_TABLAS, origenDemo, children }: RecursoLayoutProps) {
     return (
         <div className="bg-[#F5F5F7] min-h-screen text-[#1D1D1F] font-sans selection:bg-[#007AFF] selection:text-white flex flex-col">
             {seo}
@@ -34,10 +37,17 @@ export default function RecursoLayout({ miga, seo, esIndice = false, fuentes = F
                         </LogoContainer>
                         <span className="text-xs font-semibold text-[#515154] group-hover:text-[#1D1D1F] transition-colors">BE Academic</span>
                     </Link>
-                    <PrimaryButton variant="green" size="sm" to="/syncroedu/">
-                        <span className="sm:hidden">SyncroEdu</span>
-                        <span className="hidden sm:inline">Validar toda la dotación</span>
-                    </PrimaryButton>
+                    {origenDemo ? (
+                        <PrimaryButton variant="green" size="sm" to={RUTA_FORMULARIO} onClick={() => anotarBoton(origenDemo)}>
+                            <span className="sm:hidden">Agendar demo</span>
+                            <span className="hidden sm:inline">Agendar demo de SyncroEdu</span>
+                        </PrimaryButton>
+                    ) : (
+                        <PrimaryButton variant="green" size="sm" to="/syncroedu/">
+                            <span className="sm:hidden">SyncroEdu</span>
+                            <span className="hidden sm:inline">Validar toda la dotación</span>
+                        </PrimaryButton>
+                    )}
                 </nav>
             </header>
 
