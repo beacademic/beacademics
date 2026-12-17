@@ -15,9 +15,12 @@ const CONTACT_LINKS: ReadonlyArray<readonly [prefix: string, event: string]> = [
     ['mailto:', 'clic_correo'],
 ];
 
-function push(event: string, params: Record<string, string> = {}): void {
+/** Tag Manager recuerda el último valor de cada dato: se vacían todos para que un evento no herede los del anterior. */
+const SIN_DATOS = { origen: undefined, tipo_solicitud: undefined, form_id: undefined, video_id: undefined };
+
+function push(event: string, params: Partial<Record<keyof typeof SIN_DATOS, string>> = {}): void {
     if (!isGtmLoaded()) return;
-    window.dataLayer?.push({ event, ...params });
+    window.dataLayer?.push({ event, ...SIN_DATOS, ...params });
 }
 
 /** Reproducción de un video del sitio. Igual que los contactos, solo se envía con consentimiento. */
