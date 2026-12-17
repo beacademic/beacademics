@@ -560,10 +560,10 @@ export default function SyncroEdu() {
                 <div className="text-center mb-10">
                     <StatusBadge label="EVALUACIÓN DE RIESGO ECONÓMICO" variant="danger" pulse={false} className="mb-4" />
                     <h2 className="text-3xl md:text-5xl font-bold tracking-tight text-[#1D1D1F] mb-4 font-display" style={{ textWrap: 'balance' }}>
-                        Pérdidas y contingencias evitables cada año escolar
+                        Cuánto puede estar en juego cada año escolar
                     </h2>
                     <p className="text-base md:text-lg text-[#515154] max-w-3xl mx-auto font-normal">
-                        La ausencia de control automatizado sobre la normativa educacional genera fugas financieras concretas. Estos son los 6 riesgos que SyncroEdu ayuda a prevenir desde el primer día:
+                        Seis costos y riesgos que SyncroEdu ayuda a revisar. Son montos de referencia para un colegio de 35 funcionarios: el resultado depende de cada colegio.
                     </p>
                 </div>
 
@@ -576,7 +576,7 @@ export default function SyncroEdu() {
                         <div className="text-3xl md:text-4xl font-black text-[#1D1D1F] tracking-tight mb-2">
                             {counterAnimation(1434000)} <span className="text-xs font-semibold text-[#515154]">CLP</span>
                         </div>
-                        <h3 className="font-bold text-[#1D1D1F] text-base mb-2 font-display">Multa promedio por 1 docente</h3>
+                        <h3 className="font-bold text-[#1D1D1F] text-base mb-2 font-display">Multa de referencia por 1 docente</h3>
                         <p className="text-sm text-[#515154] leading-relaxed">
                             Sanción típica de 20 UTM por incumplir la proporción lectiva/no lectiva en un solo contrato fiscalizado.
                         </p>
@@ -602,11 +602,11 @@ export default function SyncroEdu() {
                             <Clock className="w-5 h-5 text-[#FF9500]" />
                         </div>
                         <div className="text-3xl md:text-4xl font-black text-[#1D1D1F] tracking-tight mb-2">
-                            {counterAnimation(1687500)} <span className="text-xs font-semibold text-[#515154]">CLP</span>
+                            {counterAnimation(899700)} <span className="text-xs font-semibold text-[#515154]">CLP</span>
                         </div>
                         <h3 className="font-bold text-[#1D1D1F] text-base mb-2 font-display">Costo en horas UTP manuales</h3>
                         <p className="text-sm text-[#515154] leading-relaxed">
-                            Más de 150 horas anuales del equipo directivo destinadas a cuadraturas y ajustes que pueden ser automáticos.
+                            Estimado: 150 horas al año del equipo directivo en cuadraturas y ajustes, a $5.998 la hora trabajada.
                         </p>
                     </BentoCard>
 
@@ -616,11 +616,11 @@ export default function SyncroEdu() {
                             <TrendingUp className="w-5 h-5 text-[#FF9500]" />
                         </div>
                         <div className="text-3xl md:text-4xl font-black text-[#1D1D1F] tracking-tight mb-2">
-                            {counterAnimation(5280000)} <span className="text-xs font-semibold text-[#515154]">CLP</span>
+                            {counterAnimation(1919232)} <span className="text-xs font-semibold text-[#515154]">CLP</span>
                         </div>
-                        <h3 className="font-bold text-[#1D1D1F] text-base mb-2 font-display">Fugas anuales por horas ociosas</h3>
+                        <h3 className="font-bold text-[#1D1D1F] text-base mb-2 font-display">Horas de contrato sin aprovechar</h3>
                         <p className="text-sm text-[#515154] leading-relaxed">
-                            Horas contratadas no aprovechadas por ventanas horarias ineficientes (estimado 8 hrs/sem × 40 sem).
+                            Estimado: 8 horas semanales de contrato × $19.992 al mes por hora (valor de educación básica) × 12 meses.
                         </p>
                     </BentoCard>
 
@@ -630,11 +630,11 @@ export default function SyncroEdu() {
                             <Users className="w-5 h-5 text-[#007AFF]" />
                         </div>
                         <div className="text-3xl md:text-4xl font-black text-[#1D1D1F] tracking-tight mb-2">
-                            {counterAnimation(2500000)} <span className="text-xs font-semibold text-[#515154]">CLP</span>
+                            Doble costo
                         </div>
-                        <h3 className="font-bold text-[#1D1D1F] text-base mb-2 font-display">Ausentismo no detectado</h3>
+                        <h3 className="font-bold text-[#1D1D1F] text-base mb-2 font-display">Licencias cortas y reiteradas</h3>
                         <p className="text-sm text-[#515154] leading-relaxed">
-                            Impacto por licencias cortas y reiteradas sin monitoreo objetivo ni factor Bradford institucional.
+                            La hora se puede pagar dos veces: a quien falta y a quien reemplaza. El factor Bradford ayuda a ver los casos que se repiten.
                         </p>
                     </BentoCard>
 
@@ -655,12 +655,22 @@ export default function SyncroEdu() {
                     {/* Total Card Bento Highlight */}
                     <div className="md:col-span-2 lg:col-span-3 rounded-3xl bg-[#1C1C1E] border border-white/10 p-7 md:p-8 text-white flex flex-col justify-between shadow-xl">
                         <div>
-                            <span className="text-xs font-bold text-[#34C759] uppercase tracking-widest block mb-2">Valor Anual Protegido</span>
-                            <div className="text-3xl md:text-4xl font-black text-white tracking-tight mb-2">
-                                {counterAnimation(20260500)} <span className="text-xs font-semibold text-[#A1A1A6]">CLP / año</span>
-                            </div>
-                            <p className="text-sm text-[#A1A1A6] leading-relaxed">
-                                Estimación de mitigación acumulada para un establecimiento subvencionado mediano (dotación de 35 a 45 funcionarios).
+                            <span className="text-xs font-bold text-[#34C759] uppercase tracking-widest block mb-2">Suma anual estimada</span>
+                            <dl className="grid gap-6 sm:grid-cols-2">
+                                <div>
+                                    <dt className="text-sm font-semibold text-[#A1A1A6] mb-1">Ahorro operativo: horas de contrato y tiempo directivo</dt>
+                                    <dd className="text-3xl md:text-4xl font-black text-white tracking-tight">{counterAnimation(2818932)} <span className="text-xs font-semibold text-[#A1A1A6]">CLP</span></dd>
+                                </div>
+                                <div>
+                                    <dt className="text-sm font-semibold text-[#A1A1A6] mb-1">Contingencias: multas y devolución de subvención PIE</dt>
+                                    <dd className="text-3xl md:text-4xl font-black text-white tracking-tight">{counterAnimation(10793000)} <span className="text-xs font-semibold text-[#A1A1A6]">CLP</span></dd>
+                                </div>
+                            </dl>
+                            <p className="text-sm text-[#A1A1A6] leading-relaxed mt-5">
+                                Como referencia, el plan Gestión hasta 60 funcionarios cuesta 44 UF + IVA el primer año, pagado mes a mes y con la implementación incluida: unos $1.827.000 + IVA con la UF del 13-12-2026. <Link to="/syncroedu/planes/" className="underline text-white">Ver planes y precios</Link>.
+                            </p>
+                            <p className="text-sm text-[#A1A1A6] leading-relaxed mt-2">
+                                Las cifras son estimaciones, no un ahorro asegurado. La contingencia solo existe si hay una sanción o un reintegro, y la parte PIE ($9.000.000) aplica a colegios con PIE. Valor hora: Dirección del Trabajo, junio de 2026.
                             </p>
                         </div>
                         <div className="pt-6">
