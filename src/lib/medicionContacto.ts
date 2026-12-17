@@ -38,6 +38,11 @@ export function medirSolicitud(formId: string, tipo: string): void {
     push('solicitud_contacto', { form_id: formId, tipo_solicitud: tipo, origen: botonDeOrigen() });
 }
 
+/** Descarga del resumen para el sostenedor. Va aparte de `solicitud_contacto`: no pide una reunión. */
+export function medirDescarga(formId: string): void {
+    push('descarga_resumen', { form_id: formId, origen: 'Resumen para el sostenedor' });
+}
+
 /** Empieza a escuchar envíos de formulario y clics de contacto. Devuelve cómo dejar de hacerlo. */
 export function watchContacts(): () => void {
     const onSubmit = (event: Event) => {

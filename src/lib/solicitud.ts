@@ -56,22 +56,13 @@ export interface Solicitud {
     dotacion: string;
 }
 
-/** Envía la solicitud al formulario de demo de HubSpot. Falla si HubSpot no la acepta o no responde en 15 segundos. */
-export async function enviarSolicitud(s: Solicitud): Promise<void> {
-    const cargo = CARGOS.find((c) => c.nombre === s.cargo);
-    const mensaje = [`Solicita: ${NECESIDADES[s.necesidad].ventas}`, `Dotación: ${s.dotacion}`, s.cargo && `Cargo: ${s.cargo}`, ...lineasDeOrigen()].filter(Boolean).join('\n');
-    const campos: Record<string, string | undefined> = {
-        firstname: s.nombre,
-        email: s.correo,
-        phone: s.telefono,
-        cargo_en_la_institucion: cargo?.hubspot,
-        nombre_de_la_institucion: s.colegio,
-        message: mensaje,
-    };
+/** Envía campos a un formulario de HubSpot. Falla si HubSpot no los acepta o no responde en 15 segundos. */
+async function enviarAHubSpot(formId: string, campos: Record<string, string | undefined>): Promise<void> {
+    if (!formId) throw new Error('Falta el id del formulario de HubSpot');
     const control = new AbortController();
     const limite = window.setTimeout(() => control.abort(), 15000);
     try {
-        const r = await fetch(`https://api.hsforms.com/submissions/v3/integration/submit/${HUBSPOT_PORTAL_ID}/${HUBSPOT_FORMS.syncroeduDemo}`, {
+        const r = await fetch(`https://api.hsforms.com/submissions/v3/integration/submit/${HUBSPOT_PORTAL_ID}/${formId}`, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({
@@ -84,4 +75,29 @@ export async function enviarSolicitud(s: Solicitud): Promise<void> {
     } finally {
         window.clearTimeout(limite);
     }
+}
+
+export const esCorreo = (texto: string): boolean => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(texto.trim());
+
+/** Envía la solicitud al formulario de demo de HubSpot. */
+export function enviarSolicitud(s: Solicitud): Promise<void> {
+    const cargo = CARGOS.find((c) => c.nombre === s.cargo);
+    return enviarAHubSpot(HUBSPOT_FORMS.syncroeduDemo, {
+        firstname: s.nombre,
+        email: s.correo,
+        phone: s.telefono,
+        cargo_en_la_institucion: cargo?.hubspot,
+        nombre_de_la_institucion: s.colegio,
+        message: [`Solicita: ${NECESIDADES[s.necesidad].ventas}`, `Dotación: ${s.dotacion}`, s.cargo && `Cargo: ${s.cargo}`, ...lineasDeOrigen()].filter(Boolean).join('\n'),
+    });
+}
+
+/** Registra a quien descarga el resumen para el sostenedor. */
+export function enviarDescarga(d: { nombre: string; correo: string; colegio: string }): Promise<void> {
+    return enviarAHubSpot(HUBSPOT_FORMS.resumenSostenedor, {
+        firstname: d.nombre,
+        email: d.correo,
+        nombre_de_la_institucion: d.colegio,
+        message: ['Solicita: Resumen para el sostenedor (PDF)', ...lineasDeOrigen('Resumen para el sostenedor')].join('\n'),
+    });
 }

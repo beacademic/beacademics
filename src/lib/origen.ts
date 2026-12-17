@@ -34,7 +34,7 @@ export function registrarBoton(nombre: string): void {
 export const botonDeOrigen = (): string => boton;
 
 /** Líneas que se agregan al mensaje que lee ventas. */
-export const lineasDeOrigen = (): string[] => [`Botón: ${boton}`, ...entrada];
+export const lineasDeOrigen = (origen: string = boton): string[] => [`Botón: ${origen}`, ...entrada];
 
 /** Sección de la página donde está un enlace: el bloque con id más cercano, o la parte fija en que se encuentra. */
 export function seccionDe(elemento: Element): string {

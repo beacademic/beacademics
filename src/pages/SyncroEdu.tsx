@@ -42,6 +42,7 @@ import Revision6535 from '../components/syncroedu/Revision6535';
 import Momentos from '../components/syncroedu/Momentos';
 import Documentos from '../components/syncroedu/Documentos';
 import Permisos from '../components/syncroedu/Permisos';
+import ResumenSostenedor from '../components/syncroedu/ResumenSostenedor';
 import PlanesResumen from '../components/syncroedu/PlanesResumen';
 import { BUSINESS_HOURS, SALES_EMAIL, SALES_PHONE_DISPLAY, SALES_PHONE_TEL, whatsappLink, SYNCROTIME_URL } from '../config/contact';
 
@@ -869,6 +870,8 @@ export default function SyncroEdu() {
             </section>
 
             <PlanesResumen />
+
+            <ResumenSostenedor />
 
             {/* SECCIÓN 10 — PROCESO DE IMPLEMENTACIÓN BENTO */}
             <section id="proceso" className="py-12 md:py-16 px-6 max-w-7xl mx-auto">

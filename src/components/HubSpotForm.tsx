@@ -14,6 +14,8 @@ export const HUBSPOT_FORMS = {
     syncroeduDemo: '21671d47-e4c2-4761-b72f-8d07650b335f',
     /** Contacto general (página /contacto/). */
     contacto: '9baeca2e-479f-47c0-b8c8-66993a9f1794',
+    /** Descarga del resumen para el sostenedor (página /syncroedu/). No pide teléfono. */
+    resumenSostenedor: '0655a061-ea87-4e5d-8e23-3c6db9a7810f',
 } as const;
 
 /** Segundos tras los cuales, si el formulario no apareció, se muestra el texto alternativo. */

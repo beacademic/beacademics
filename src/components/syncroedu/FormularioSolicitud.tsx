@@ -4,7 +4,7 @@ import { CheckCircle2 } from 'lucide-react';
 import { HUBSPOT_FORMS } from '../HubSpotForm';
 import { SALES_EMAIL, whatsappLink } from '../../config/contact';
 import { medirSolicitud } from '../../lib/medicionContacto';
-import { alElegirNecesidad, CARGOS, DOTACIONES, enviarSolicitud, NECESIDADES, normalizarTelefono, type Necesidad } from '../../lib/solicitud';
+import { alElegirNecesidad, CARGOS, DOTACIONES, enviarSolicitud, esCorreo, NECESIDADES, normalizarTelefono, type Necesidad } from '../../lib/solicitud';
 
 type Campo = 'nombre' | 'correo' | 'telefono' | 'colegio' | 'dotacion';
 type Estado = 'editando' | 'enviando' | 'enviado' | 'fallo';
@@ -19,7 +19,7 @@ const borde = (error?: string) => (error ? 'border-[#C20013]' : 'border-black/20
 function revisar(d: typeof VACIO): Partial<Record<Campo, string>> {
     const e: Partial<Record<Campo, string>> = {};
     if (!d.nombre.trim()) e.nombre = 'Escriba su nombre.';
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(d.correo.trim())) e.correo = 'Escriba un correo válido, como nombre@colegio.cl.';
+    if (!esCorreo(d.correo)) e.correo = 'Escriba un correo válido, como nombre@colegio.cl.';
     if (!normalizarTelefono(d.telefono)) e.telefono = 'Escriba los 9 dígitos, como 9 1234 5678.';
     if (!d.colegio.trim()) e.colegio = 'Escriba el nombre del colegio.';
     if (!d.dotacion) e.dotacion = 'Elija una opción.';
