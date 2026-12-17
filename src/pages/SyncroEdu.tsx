@@ -14,7 +14,6 @@ import {
     GitBranch, 
     ShieldCheck, 
     Smartphone, 
-    BarChart3, 
     Cloud, 
     Lock, 
     Building2, 
@@ -38,6 +37,11 @@ import VideoYouTube, { type Video } from '../components/VideoYouTube';
 import Seo, { canonicalUrl } from '../components/Seo';
 import HubSpotForm, { HUBSPOT_FORMS } from '../components/HubSpotForm';
 import { MODULOS } from '../data/syncroeduModulos';
+import Revision6535 from '../components/syncroedu/Revision6535';
+import Momentos from '../components/syncroedu/Momentos';
+import Documentos from '../components/syncroedu/Documentos';
+import Permisos from '../components/syncroedu/Permisos';
+import PlanesResumen from '../components/syncroedu/PlanesResumen';
 import { BUSINESS_HOURS, SALES_EMAIL, SALES_PHONE_DISPLAY, SALES_PHONE_TEL, whatsappLink, SYNCROTIME_URL } from '../config/contact';
 
 const VIDEO: Video = {
@@ -104,6 +108,14 @@ const UrgencyBar = () => {
 
 const pageUrl = canonicalUrl('/syncroedu/');
 
+const ROLES = [
+    { titulo: 'Sostenedor', pregunta: '¿Estoy gastando bien en personal?', icono: Building2, puntos: ['Dotación comparada con colegios similares.', 'Costos, ausentismo y proyección de la subvención PIE.', 'Apoyo para reducir el riesgo de multas y reintegros.'] },
+    { titulo: 'Dirección', pregunta: '¿Qué pasa hoy en mi colegio?', icono: ShieldCheck, puntos: ['Cobertura de las clases del día en una pantalla.', 'Documentos con su firma y el logo del colegio.', 'Permisos por cuenta y registro de cada cambio.'] },
+    { titulo: 'Jefatura de UTP', pregunta: '¿Cómo armo el horario y acompaño a los docentes?', icono: Calendar, puntos: ['Horario en días, con alerta 65/35 por docente.', 'Cargas horarias de todo el equipo en una descarga.', 'Agenda de visitas de aula y compromisos de mejora.'] },
+    { titulo: 'Inspectoría General', pregunta: '¿Quién cubre y quién vigila?', icono: Users, puntos: ['Modo Emergencia para las ausencias de última hora.', 'Ronda de Aula y Radar de Patios.', 'Turnos y colaciones de asistentes.'] },
+    { titulo: 'Administración y remuneraciones', pregunta: '¿Qué horas se pagan y con qué subvención?', icono: DollarSign, puntos: ['Contrato compuesto con su fuente de financiamiento.', 'Excel de contabilidad con todo el personal docente.', 'Jornada de asistentes cuadrada con su contrato.'] },
+];
+
 const faqs = [
     {
         q: "¿Qué es SyncroEdu?",
@@ -115,7 +127,7 @@ const faqs = [
     },
     {
         q: "¿Reemplaza completamente el Excel y generadores tradicionales como aSc Timetables?",
-        a: "Sí, de manera integral. SyncroEdu unifica la generación de la malla horaria con la validación de la legislación chilena (Leyes 20.903, 21.625 y 19.070) y la gestión de reemplazos en terreno, reduciendo la duplicación de planillas y el riesgo de error humano."
+        a: "Sí, de manera integral. SyncroEdu unifica la generación de la malla horaria con la validación de la legislación chilena (Leyes 20.903, 21.625 y 19.070) y la gestión de reemplazos en terreno, con menos planillas duplicadas y menor riesgo de error."
     },
     {
         q: "¿Qué sucede si debemos modificar el horario en medio del año académico?",
@@ -123,11 +135,11 @@ const faqs = [
     },
     {
         q: "¿Cuánto tiempo toma el proceso de implementación?",
-        a: "El despliegue toma aproximadamente 1 semana. Nuestro equipo de soporte realiza la carga inicial de docentes, contratos y restricciones, acompañada de 3 capacitaciones al equipo directivo. Después continúa un acompañamiento de 2 meses."
+        a: "El despliegue toma aproximadamente 1 semana. Nuestro equipo de soporte realiza la carga inicial de docentes, contratos y restricciones, y la capacitación. Los planes Gestión y Red incluyen 3 capacitaciones y 2 meses de acompañamiento."
     },
     {
         q: "¿Cómo funciona para colegios con Programa de Integración Escolar (Decreto 170 PIE)?",
-        a: "SyncroEdu incorpora un módulo específico para el Decreto 170. Asegura que los bloques de co-docencia de 3 horas cronológicas se asignen de manera coordinada entre profesores de aula y especialistas, protegiendo la subvención de contingencias."
+        a: "SyncroEdu incorpora un módulo específico para el Decreto 170. Ayuda a coordinar las horas de co-docencia entre profesores de aula y especialistas, y calcula las horas que pide el decreto curso a curso. Viene en Gestión y Red, y como adicional en Horarios."
     },
     {
         q: "¿El valor de la suscripción varía según el número de funcionarios?",
@@ -135,7 +147,31 @@ const faqs = [
     },
     {
         q: "¿Todas estas funciones vienen en un solo plan?",
-        a: "No. El plan Horarios incluye las cargas horarias de docentes, la jornada de asistentes, los horarios de cursos, el generador de horarios y la alerta 65/35; reemplazos y PIE con auditoría son módulos opcionales. El plan Gestión agrega reemplazos y ausencias, la auditoría 65/35, la Auditoría PIE (Decreto 170) con simulador financiero, la analítica de personas, la Ronda de Aula, el Radar de Patios y, cuando se publique, la app móvil. El plan Red es Gestión para sostenedores con 3 o más colegios: 3,4 UF por colegio, sin mínimo ni máximo de funcionarios."
+        a: "No. El plan Horarios incluye las cargas horarias de docentes, la jornada de asistentes, los horarios de cursos, el generador de horarios, los documentos en masa y la alerta 65/35; reemplazos y PIE (auditoría y simulador financiero) son módulos opcionales. El plan Gestión agrega reemplazos y ausencias, la auditoría 65/35, la Auditoría PIE (Decreto 170) con simulador financiero, la analítica con Comparativo Anual y Dotación Comparada, el Acompañamiento Docente, la Ronda de Aula, el Radar de Patios y, cuando se publique, la app móvil. Los usuarios web no tienen límite en ningún plan. El plan Red es Gestión para sostenedores con 3 o más colegios: 3,4 UF por colegio, sin mínimo ni máximo de funcionarios."
+    },
+    {
+        q: "¿Sirve si ya tenemos el horario hecho?",
+        a: "Sí. Puede cargar los horarios docentes y usar el cálculo 65/35, los documentos y los reemplazos sin pasar por el generador. Los reemplazos vienen en Gestión y Red, y como adicional en Horarios."
+    },
+    {
+        q: "¿Podemos empezar con el plan Horarios y sumar después?",
+        a: "Sí. Reemplazos y PIE se agregan por 1 UF más IVA al mes cada uno, y cada módulo tiene una prueba de 30 días."
+    },
+    {
+        q: "¿Se puede firmar una carga horaria desde la plataforma?",
+        a: "El director o directora registra la imagen de su firma y los documentos elegidos salen con ella. La firma del docente se completa en el papel. No reemplaza a una firma electrónica avanzada."
+    },
+    {
+        q: "¿El Acompañamiento Docente reemplaza a la evaluación docente?",
+        a: "No. Es una herramienta formativa interna del colegio, basada en el Marco para la Buena Enseñanza."
+    },
+    {
+        q: "¿Todos ven las licencias médicas?",
+        a: "No. El administrador del colegio decide qué cuentas ven los motivos de ausencia. Para las demás aparece «Motivo reservado»."
+    },
+    {
+        q: "¿Qué pasa con el año anterior?",
+        a: "Queda guardado, se puede cerrar en solo lectura y sirve para comparar."
     }
 ];
 
@@ -147,7 +183,7 @@ const schemaData = {
     "applicationCategory": "EducationalApplication",
     "operatingSystem": "All, Web, Cloud SaaS",
     "url": pageUrl,
-    "description": "Plataforma chilena de compliance educativo y generación de horarios escolares. Valida la Ley 20.903, 21.625 y 19.070, calcula proporción 65/35, horas PIE Decreto 170 y gestiona reemplazos docentes.",
+    "description": "Plataforma chilena para colegios: genera el horario escolar, revisa la proporción 65/35 (Leyes 20.903, 21.625 y 19.070) y las horas PIE del Decreto 170, gestiona reemplazos, apoya el acompañamiento docente y compara la dotación con colegios similares.",
     "creator": {
         "@type": "Organization",
         "@id": "https://beacademics.com/#organization",
@@ -171,7 +207,6 @@ const faqSchemaData = {
 };
 
 export default function SyncroEdu() {
-    const [activeTab, setActiveTab] = useState(0);
     const [faqOpen, setFaqOpen] = useState<number | null>(null);
 
     const counterAnimation = (value: number) => {
@@ -224,7 +259,8 @@ export default function SyncroEdu() {
 
                         <div className="hidden xl:flex items-center gap-6 text-[#515154]">
                             <button onClick={() => scrollToId('pilares')} className="hover:text-[#1D1D1F] transition-colors cursor-pointer">Funcionalidades</button>
-                            <button onClick={() => scrollToId('riesgo-financiero')} className="hover:text-[#1D1D1F] transition-colors cursor-pointer">Impacto Normativo</button>
+                            <button onClick={() => scrollToId('planes')} className="hover:text-[#1D1D1F] transition-colors cursor-pointer">Planes</button>
+                            <button onClick={() => scrollToId('riesgo-financiero')} className="hover:text-[#1D1D1F] transition-colors cursor-pointer">Normativa</button>
                             <button onClick={() => scrollToId('caso-piloto')} className="hover:text-[#1D1D1F] transition-colors cursor-pointer">Caso real</button>
                             <button onClick={() => scrollToId('comparativa')} className="hover:text-[#1D1D1F] transition-colors cursor-pointer">Comparativa</button>
                             <button onClick={() => scrollToId('faq')} className="hover:text-[#1D1D1F] transition-colors cursor-pointer">FAQ</button>
@@ -250,7 +286,8 @@ export default function SyncroEdu() {
                             breakpoint="xl"
                             items={[
                                 { label: 'Funcionalidades', sectionId: 'pilares' },
-                                { label: 'Impacto Normativo', sectionId: 'riesgo-financiero' },
+                                { label: 'Planes', sectionId: 'planes' },
+                                { label: 'Normativa', sectionId: 'riesgo-financiero' },
                                 { label: 'Caso real', sectionId: 'caso-piloto' },
                                 { label: 'Comparativa', sectionId: 'comparativa' },
                                 { label: 'Preguntas frecuentes', sectionId: 'faq' },
@@ -296,7 +333,7 @@ export default function SyncroEdu() {
                         transition={{ duration: 0.6, ease: "easeOut", delay: 0.2 }}
                         className="text-lg md:text-xl text-[#515154] max-w-2xl mx-auto lg:mx-0 mb-8 leading-relaxed font-normal"
                     >
-                        SyncroEdu automatiza la confección de horarios académicos, audita en tiempo real las Leyes 20.903, 21.625 y 19.070 (proporción lectiva 65/35) y gestiona reemplazos docentes con trazabilidad legal ante la Superintendencia de Educación.
+                        Arme el horario, revise la proporción 65/35 de cada docente (Leyes 20.903, 21.625 y 19.070), cubra las ausencias, acompañe a su equipo y decida con datos. Todo en una plataforma hecha para colegios chilenos.
                     </motion.p>
 
                     <motion.div 
@@ -311,18 +348,16 @@ export default function SyncroEdu() {
                             onClick={() => scrollToId('formulario')}
                             icon={<ArrowRight className="w-4 h-4" />}
                         >
-                            Solicitar Demo Técnica
+                            Agendar demo
                         </PrimaryButton>
 
                         <PrimaryButton
                             variant="secondary"
                             size="lg"
-                            href={whatsappLink('syncroedu')}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            icon={<MessageSquare className="w-4 h-4 text-[#34C759]" />}
+                            onClick={() => scrollToId('revision-65-35')}
+                            icon={<Scale className="w-4 h-4 text-[#1F7A38]" />}
                         >
-                            Conversar por WhatsApp
+                            Revisar mi horario
                         </PrimaryButton>
                     </motion.div>
 
@@ -341,7 +376,7 @@ export default function SyncroEdu() {
                         className="flex flex-wrap items-center gap-x-6 gap-y-2 mt-8 text-xs text-[#515154] justify-center lg:justify-start font-medium"
                     >
                         <span className="flex items-center gap-1.5"><ShieldCheck className="w-4 h-4 text-[#34C759]" /> Validación Ley 20.903 y 21.625</span>
-                        <span className="flex items-center gap-1.5"><CheckCircle2 className="w-4 h-4 text-[#34C759]" /> Datos reales de su dotación</span>
+                        <span className="flex items-center gap-1.5"><CheckCircle2 className="w-4 h-4 text-[#34C759]" /> Usuarios web sin límite</span>
                         <span className="flex items-center gap-1.5"><Clock className="w-4 h-4 text-[#34C759]" /> Puesta en marcha en 1 semana</span>
                     </motion.div>
 
@@ -375,28 +410,22 @@ export default function SyncroEdu() {
                                 <div className="w-3 h-3 rounded-full bg-[#FFBD2E] border border-[#DEA123]/50" />
                                 <div className="w-3 h-3 rounded-full bg-[#27C93F] border border-[#1AAB29]/50" />
                             </div>
-                            <span className="text-xs font-semibold text-[#515154]">SyncroEdu — Plataforma de Compliance Escolar</span>
+                            <span className="text-xs font-semibold text-[#515154]">SyncroEdu · Generador de horarios</span>
                             <div className="w-12" />
                         </div>
 
                         <div className="rounded-2xl overflow-hidden border border-black/5 bg-white relative">
-                            <img 
-                                src="/Dashboard.webp" 
-                                srcSet="/Dashboard-800.webp 800w, /Dashboard-1200.webp 1200w, /Dashboard.webp 1600w"
+                            <img
+                                src="/syncroedu/generador-panorama.webp"
+                                srcSet="/syncroedu/generador-panorama-800.webp 800w, /syncroedu/generador-panorama.webp 1600w"
                                 sizes="(min-width: 1024px) 640px, 100vw"
-                                alt="Centro de Mando de SyncroEdu: continuidad del aula, mapa de disponibilidad docente e indicadores de dotación" 
+                                alt="Generador de horarios de SyncroEdu: panorama del horario de todos los docentes de un colegio de demostración"
                                 width={1600}
-                                height={1231}
+                                height={1222}
                                 loading="eager"
                                 decoding="async"
                                 fetchPriority="high"
-                                className="w-full h-auto object-contain rounded-xl"
-                                onError={(e) => {
-                                    e.currentTarget.style.display = 'none';
-                                    if (e.currentTarget.parentElement) {
-                                        e.currentTarget.parentElement.innerHTML += '<div class="h-80 flex items-center justify-center text-[#515154] font-bold text-lg">Dashboard SyncroEdu</div>';
-                                    }
-                                }}
+                                className="w-full h-auto rounded-xl"
                             />
                         </div>
 
@@ -454,14 +483,14 @@ export default function SyncroEdu() {
             </section>
 
             {/* SECCIÓN 4 — PROBLEMA / VULNERABILIDADES */}
-            <section id="problema" className="py-16 md:py-24 px-6 max-w-7xl mx-auto">
-                <div className="text-center mb-14">
+            <section id="problema" className="py-12 md:py-16 px-6 max-w-7xl mx-auto">
+                <div className="text-center mb-10">
                     <StatusBadge label="DIAGNÓSTICO DEL SISTEMA ESCOLAR" variant="warning" pulse={false} className="mb-4" />
                     <h2 className="text-3xl md:text-5xl font-bold tracking-tight text-[#1D1D1F] mb-4 font-display" style={{ textWrap: 'balance' }}>
                         ¿Su establecimiento presenta alguna de estas debilidades operacionales?
                     </h2>
                     <p className="text-base md:text-lg text-[#515154] max-w-3xl mx-auto font-normal">
-                        Diseñar horarios de forma manual o en planillas Excel expone a los colegios a riesgos normativos silenciosos que se transforman en sanciones ante visitas de la Superintendencia.
+                        Planillas separadas, contratos que no cuadran y reemplazos sin registro. Los problemas aparecen tarde: en marzo o en una fiscalización.
                     </p>
                 </div>
 
@@ -472,7 +501,7 @@ export default function SyncroEdu() {
                         </div>
                         <h3 className="text-xl font-bold text-[#1D1D1F] mb-2 font-display">La UTP colapsada al inicio del año</h3>
                         <p className="text-[#515154] text-sm leading-relaxed">
-                            Elaborar la malla horaria a mano toma semanas de desgaste, fórmulas frágiles en Excel y revisiones repetitivas que no contemplan las exigencias contractuales de la legislación chilena.
+                            Armar el horario a mano toma semanas de fórmulas frágiles en Excel que no revisan los contratos ni la normativa docente.
                         </p>
                     </BentoCard>
 
@@ -482,7 +511,7 @@ export default function SyncroEdu() {
                         </div>
                         <h3 className="text-xl font-bold text-[#1D1D1F] mb-2 font-display">Contratos docentes con descalce legal</h3>
                         <p className="text-[#515154] text-sm leading-relaxed">
-                            La Ley 20.903 exige distribuciones estrictas (65% lectivas / 35% no lectivas). Un solo docente con sobrecarga de aula expone al colegio a multas de 1 a 1.000 UTM aplicadas por la Supereduc.
+                            La Ley 20.903 fija la proporción 65/35. Un docente con exceso de horas de aula expone al colegio a multas de 1 a 1.000 UTM, según la gravedad.
                         </p>
                     </BentoCard>
 
@@ -492,7 +521,7 @@ export default function SyncroEdu() {
                         </div>
                         <h3 className="text-xl font-bold text-[#1D1D1F] mb-2 font-display">Reemplazos vía WhatsApp sin respaldo</h3>
                         <p className="text-[#515154] text-sm leading-relaxed">
-                            Ante ausencias de última hora, las coberturas se coordinan por mensajería informal. Sin bitácora auditada, el colegio queda vulnerable en fiscalizaciones y denuncias laborales.
+                            Las ausencias de última hora se cubren por mensajes. Sin un registro, el colegio no puede mostrar quién cubrió cada clase.
                         </p>
                     </BentoCard>
 
@@ -502,7 +531,7 @@ export default function SyncroEdu() {
                         </div>
                         <h3 className="text-xl font-bold text-[#1D1D1F] mb-2 font-display">Riesgo en Subvención PIE (Dec. 170)</h3>
                         <p className="text-[#515154] text-sm leading-relaxed">
-                            Una asignación incorrecta de horas de co-docencia puede obligar al reintegro de la subvención especial PIE: hasta $9.000.000 CLP por grupo con Necesidades Educativas Especiales.
+                            Una asignación incorrecta de co-docencia puede obligar a reintegrar la subvención: hasta $9.000.000 por grupo con Necesidades Educativas Especiales.
                         </p>
                     </BentoCard>
 
@@ -512,15 +541,21 @@ export default function SyncroEdu() {
                         </div>
                         <h3 className="text-xl font-bold text-[#1D1D1F] mb-2 font-display">Desconexión crítica entre UTP y Administración</h3>
                         <p className="text-[#515154] text-sm leading-relaxed">
-                            La información horaria llega tarde a remuneraciones y sin concordancia contractual. Esto produce anexos extemporáneos, errores en liquidaciones y contingencias directas ante la Dirección del Trabajo.
+                            El horario llega tarde a remuneraciones y no calza con los contratos. Vienen los anexos fuera de plazo, los errores en liquidaciones y los problemas ante la Dirección del Trabajo.
                         </p>
                     </BentoCard>
                 </div>
             </section>
 
+            <Revision6535 />
+
+            <Momentos />
+
+            <Documentos />
+
             {/* SECCIÓN 5 — IMPACTO FINANCIERO CUANTIFICADO */}
-            <section id="riesgo-financiero" className="py-16 md:py-24 px-6 max-w-7xl mx-auto">
-                <div className="text-center mb-14">
+            <section id="riesgo-financiero" className="py-12 md:py-16 px-6 max-w-7xl mx-auto">
+                <div className="text-center mb-10">
                     <StatusBadge label="EVALUACIÓN DE RIESGO ECONÓMICO" variant="danger" pulse={false} className="mb-4" />
                     <h2 className="text-3xl md:text-5xl font-bold tracking-tight text-[#1D1D1F] mb-4 font-display" style={{ textWrap: 'balance' }}>
                         Pérdidas y contingencias evitables cada año escolar
@@ -641,14 +676,14 @@ export default function SyncroEdu() {
             </section>
 
             {/* SECCIÓN 6 — COMPARATIVA: TRADICIONAL VS SYNCROEDU */}
-            <section id="comparativa" className="py-16 md:py-24 px-6 max-w-7xl mx-auto">
-                <div className="text-center mb-14">
+            <section id="comparativa" className="py-12 md:py-16 px-6 max-w-7xl mx-auto">
+                <div className="text-center mb-10">
                     <StatusBadge label="ARQUITECTURA DE SOFTWARE" variant="primary" pulse={false} className="mb-4" />
                     <h2 className="text-3xl md:text-5xl font-bold tracking-tight text-[#1D1D1F] mb-4 font-display" style={{ textWrap: 'balance' }}>
                         SyncroEdu vs. Planillas y Generadores Tradicionales
                     </h2>
                     <p className="text-base md:text-lg text-[#515154] max-w-3xl mx-auto font-normal">
-                        Las herramientas genéricas extranjeras fueron diseñadas para ordenar bloques de tiempo, completamente ciegas al ordenamiento legal de la educación chilena.
+                        Las herramientas genéricas extranjeras fueron diseñadas para ordenar bloques de tiempo, sin considerar la normativa docente chilena.
                     </p>
                 </div>
 
@@ -676,7 +711,7 @@ export default function SyncroEdu() {
                             </li>
                             <li className="flex items-start gap-3">
                                 <XCircle className="w-4 h-4 text-[#FF3B30] shrink-0 mt-0.5" />
-                                <span>Sin registro ni bitácora legal para gestión de reemplazos de aula.</span>
+                                <span>Sin registro para la gestión de reemplazos de aula.</span>
                             </li>
                             <li className="flex items-start gap-3">
                                 <XCircle className="w-4 h-4 text-[#FF3B30] shrink-0 mt-0.5" />
@@ -685,6 +720,10 @@ export default function SyncroEdu() {
                             <li className="flex items-start gap-3">
                                 <XCircle className="w-4 h-4 text-[#FF3B30] shrink-0 mt-0.5" />
                                 <span>Sin integración fluida entre la UTP y el área de Administración y Finanzas.</span>
+                            </li>
+                            <li className="flex items-start gap-3">
+                                <XCircle className="w-4 h-4 text-[#FF3B30] shrink-0 mt-0.5" />
+                                <span>Sin acompañamiento docente ni comparación de la dotación con colegios similares.</span>
                             </li>
                         </ul>
                     </div>
@@ -698,7 +737,7 @@ export default function SyncroEdu() {
                                 <CheckCircle2 className="w-5 h-5" />
                             </div>
                             <div>
-                                <h3 className="font-bold text-lg text-[#1D1D1F] font-display">SyncroEdu Ecosystem</h3>
+                                <h3 className="font-bold text-lg text-[#1D1D1F] font-display">SyncroEdu</h3>
                                 <p className="text-xs text-[#1F7A38] font-semibold">Compliance Escolar y Continuidad Operativa</p>
                             </div>
                         </div>
@@ -706,7 +745,7 @@ export default function SyncroEdu() {
                         <ul className="relative z-10 space-y-4 text-sm text-[#1D1D1F] font-medium">
                             <li className="flex items-start gap-3">
                                 <Check className="w-4 h-4 text-[#34C759] shrink-0 mt-0.5" />
-                                <span>Genera y valida horarios en concordancia exacta con la ley vigente.</span>
+                                <span>Genera el horario y ayuda a revisarlo según la normativa vigente.</span>
                             </li>
                             <li className="flex items-start gap-3">
                                 <Check className="w-4 h-4 text-[#34C759] shrink-0 mt-0.5" />
@@ -714,213 +753,27 @@ export default function SyncroEdu() {
                             </li>
                             <li className="flex items-start gap-3">
                                 <Check className="w-4 h-4 text-[#34C759] shrink-0 mt-0.5" />
-                                <span>Gestión de reemplazos con bitácora oficial en PDF.</span>
+                                <span>Gestión de reemplazos con registro en PDF.</span>
                             </li>
                             <li className="flex items-start gap-3">
                                 <Check className="w-4 h-4 text-[#34C759] shrink-0 mt-0.5" />
-                                <span>Auditoría de horas PIE Decreto N° 170 para evitar reintegros.</span>
+                                <span>Auditoría de horas PIE (Decreto N° 170) para ayudar a prevenir reintegros.</span>
                             </li>
                             <li className="flex items-start gap-3">
                                 <Check className="w-4 h-4 text-[#34C759] shrink-0 mt-0.5" />
-                                <span>Reportes automáticos directos para Contabilidad, Remuneraciones y RRHH.</span>
+                                <span>Excel de contabilidad con horas y subvenciones para remuneraciones.</span>
+                            </li>
+                            <li className="flex items-start gap-3">
+                                <Check className="w-4 h-4 text-[#34C759] shrink-0 mt-0.5" />
+                                <span>Acompañamiento Docente, Comparativo Anual y Dotación Comparada.</span>
                             </li>
                         </ul>
                     </div>
                 </div>
             </section>
 
-            {/* SECCIÓN 7 — LOS 4 PILARES DE SYNCROEDU */}
-            <section id="pilares" className="py-16 md:py-24 px-6 max-w-7xl mx-auto">
-                <div className="text-center mb-12">
-                    <StatusBadge label="MÓDULOS DE LA PLATAFORMA" variant="success" pulse={false} className="mb-4" />
-                    <h2 className="text-3xl md:text-5xl font-bold tracking-tight text-[#1D1D1F] mb-4 font-display">
-                        Los 4 Pilares de Protección y Eficiencia
-                    </h2>
-                    <p className="text-base md:text-lg text-[#515154] max-w-2xl mx-auto font-normal">
-                        Diseñado de forma nativa para la estructura directiva y jurídica de los colegios chilenos.
-                    </p>
-                </div>
-
-                {/* Segmented Control Pills */}
-                <div className="flex justify-center mb-10 overflow-x-auto pb-2">
-                    <div className="bg-[#E8E8ED] p-1 rounded-full flex gap-1 border border-black/5 text-xs sm:text-sm font-semibold">
-                        {[
-                            { label: 'Generación', icon: <Zap className="w-4 h-4" /> },
-                            { label: 'Compliance Legal', icon: <Scale className="w-4 h-4" /> },
-                            { label: 'Continuidad & Móvil', icon: <Smartphone className="w-4 h-4" /> },
-                            { label: 'HR Analytics', icon: <BarChart3 className="w-4 h-4" /> }
-                        ].map((tab, idx) => (
-                            <button
-                                key={idx}
-                                onClick={() => setActiveTab(idx)}
-                                className={`flex items-center gap-2 px-4 sm:px-6 py-2 pointer-coarse:min-h-11 rounded-full transition-all cursor-pointer whitespace-nowrap ${
-                                    activeTab === idx 
-                                        ? 'bg-white text-[#1D1D1F] shadow-xs' 
-                                        : 'text-[#515154] hover:text-[#1D1D1F]'
-                                }`}
-                            >
-                                {tab.icon}
-                                <span>{tab.label}</span>
-                            </button>
-                        ))}
-                    </div>
-                </div>
-
-                {/* Pillar Tab Content Bento */}
-                <div className="rounded-3xl bg-white border border-black/5 p-8 md:p-12 shadow-xl">
-                    {activeTab === 0 && (
-                        <div className="flex flex-col lg:flex-row items-center gap-12">
-                            <div className="flex-1 space-y-6">
-                                <StatusBadge label="MÓDULO 01 · MOTOR DE OPTIMIZACIÓN" variant="primary" pulse={false} />
-                                <h3 className="text-3xl md:text-4xl font-bold text-[#1D1D1F] font-display">
-                                    De 3 semanas de incertidumbre a 1-3 días de confección.
-                                </h3>
-                                <p className="text-[#515154] text-base md:text-lg leading-relaxed font-normal">
-                                    El motor algorítmico resuelve el horario de su colegio en minutos, respetando todas las variables pedagógicas: disponibilidad docente, topes de asignaturas por día, salas especializadas y bloques de co-docencia PIE.
-                                </p>
-                                <div className="space-y-3 text-sm text-[#1D1D1F]">
-                                    <div className="flex items-center gap-3">
-                                        <CheckCircle2 className="w-5 h-5 text-[#34C759] shrink-0" />
-                                        <span>Reducción de más del 80% en tiempo administrativo del equipo UTP.</span>
-                                    </div>
-                                    <div className="flex items-center gap-3">
-                                        <CheckCircle2 className="w-5 h-5 text-[#34C759] shrink-0" />
-                                        <span>Eliminación del doble traspaso de datos entre plataformas.</span>
-                                    </div>
-                                    <div className="flex items-center gap-3">
-                                        <CheckCircle2 className="w-5 h-5 text-[#34C759] shrink-0" />
-                                        <span>Inyección automática de la malla horaria aprobada a los docentes.</span>
-                                    </div>
-                                </div>
-                            </div>
-                            <div className="flex-1 w-full rounded-2xl overflow-hidden border border-black/5 bg-[#F5F5F7] p-2 shadow-inner">
-                                <img src="/Generador.webp" alt="Pantalla de generación de horario de SyncroEdu con barra de progreso" width={1600} height={880} loading="lazy" decoding="async" className="w-full h-auto object-cover rounded-xl" />
-                            </div>
-                        </div>
-                    )}
-
-                    {activeTab === 1 && (
-                        <div className="flex flex-col lg:flex-row items-center gap-12">
-                            <div className="flex-1 space-y-6">
-                                <StatusBadge label="MÓDULO 02 · VALIDACIÓN NORMATIVA" variant="success" pulse={false} />
-                                <h3 className="text-3xl md:text-4xl font-bold text-[#1D1D1F] font-display">
-                                    Auditoría automática de las Leyes 20.903, 21.625 y 19.070.
-                                </h3>
-                                <p className="text-[#515154] text-base md:text-lg leading-relaxed font-normal">
-                                    SyncroEdu funciona como una herramienta de apoyo normativo continuo. Comprueba en tiempo real que cada docente mantenga la proporción lectiva y no lectiva exigida por la legislación chilena, para ayudar a prevenir sanciones antes de una fiscalización.
-                                </p>
-                                <div className="rounded-2xl bg-[#F5F5F7] border border-black/5 p-4 text-xs font-mono text-[#1D1D1F]">
-                                    <div className="grid grid-cols-3 font-bold border-b border-black/10 pb-2 mb-2">
-                                        <div>Régimen Normativo</div>
-                                        <div className="text-center">Lectivas</div>
-                                        <div className="text-center">No Lectivas</div>
-                                    </div>
-                                    <div className="grid grid-cols-3 py-1 text-[#515154]">
-                                        <div className="font-semibold text-[#1D1D1F]">Estándar Nacional</div>
-                                        <div className="text-center text-[#1F7A38] font-bold">65%</div>
-                                        <div className="text-center text-[#1F7A38] font-bold">35%</div>
-                                    </div>
-                                    <div className="grid grid-cols-3 py-1 text-[#515154]">
-                                        <div className="font-semibold text-[#1D1D1F]">1° Ciclo (≥80% Prioritarios)</div>
-                                        <div className="text-center text-[#007AFF] font-bold">60%</div>
-                                        <div className="text-center text-[#007AFF] font-bold">40%</div>
-                                    </div>
-                                </div>
-                                <div className="space-y-3 text-sm text-[#1D1D1F]">
-                                    <div className="flex items-center gap-3">
-                                        <CheckCircle2 className="w-5 h-5 text-[#34C759] shrink-0" />
-                                        <span>Semáforo de cumplimiento verde/amarillo/rojo por cada docente.</span>
-                                    </div>
-                                    <div className="flex items-center gap-3">
-                                        <CheckCircle2 className="w-5 h-5 text-[#34C759] shrink-0" />
-                                        <span>Clasificación MINEDUC automática para anexos contractuales.</span>
-                                    </div>
-                                </div>
-                            </div>
-                            <div className="flex-1 w-full rounded-2xl overflow-hidden border border-black/5 bg-[#F5F5F7] p-2 shadow-inner">
-                                <img src="/Semaforo-1.webp" alt="Semáforo de cumplimiento normativo por docente en SyncroEdu" width={1600} height={424} loading="lazy" decoding="async" className="w-full h-auto object-cover rounded-xl" />
-                            </div>
-                        </div>
-                    )}
-
-                    {activeTab === 2 && (
-                        <div className="flex flex-col lg:flex-row items-center gap-12">
-                            <div className="flex-1 space-y-6">
-                                <StatusBadge label="MÓDULO 03 · CONTINUIDAD EN TERRENO" variant="purple" pulse={false} />
-                                <h3 className="text-3xl md:text-4xl font-bold text-[#1D1D1F] font-display">
-                                    Reemplazos urgentes resueltos en segundos.
-                                </h3>
-                                <p className="text-[#515154] text-base md:text-lg leading-relaxed font-normal">
-                                    Los directivos pueden resolver ausencias imprevistas apenas se producen. El buscador examina toda la dotación disponible y sugiere al docente o reemplazante idóneo.
-                                </p>
-                                <div className="space-y-3 text-sm text-[#1D1D1F]">
-                                    <div className="flex items-center gap-3">
-                                        <CheckCircle2 className="w-5 h-5 text-[#34C759] shrink-0" />
-                                        <span>App directiva para iOS y Android, próximamente en App Store y Google Play.</span>
-                                    </div>
-                                    <div className="flex items-center gap-3">
-                                        <CheckCircle2 className="w-5 h-5 text-[#34C759] shrink-0" />
-                                        <span>Buscador de personal disponible en tiempo real según especialidad.</span>
-                                    </div>
-                                    <div className="flex items-center gap-3">
-                                        <CheckCircle2 className="w-5 h-5 text-[#34C759] shrink-0" />
-                                        <span>Generación de bitácora oficial en PDF lista para fiscalizaciones MINEDUC.</span>
-                                    </div>
-                                </div>
-                            </div>
-                            <div className="flex-1 w-full rounded-2xl overflow-hidden border border-black/5 bg-[#F5F5F7] p-2 shadow-inner">
-                                <img src="/Dashboard-movil.webp" alt="App móvil de SyncroEdu con el resumen operativo y la cobertura de reemplazos del día" width={1600} height={1231} loading="lazy" decoding="async" className="w-full h-auto object-cover rounded-xl" />
-                            </div>
-                        </div>
-                    )}
-
-                    {activeTab === 3 && (
-                        <div className="flex flex-col lg:flex-row items-center gap-12">
-                            <div className="flex-1 space-y-6">
-                                <StatusBadge label="MÓDULO 04 · ANALÍTICA DE PERSONAS" variant="warning" pulse={false} />
-                                <h3 className="text-3xl md:text-4xl font-bold text-[#1D1D1F] font-display">
-                                    Decisiones estratégicas respaldadas con analítica de RRHH.
-                                </h3>
-                                <p className="text-[#515154] text-base md:text-lg leading-relaxed font-normal">
-                                    SyncroEdu traduce la operación diaria en indicadores de gestión de personas: ausentismo reiterado, tasa de ocupación de aulas y simulador financiero para el programa PIE.
-                                </p>
-                                <div className="space-y-3 text-sm text-[#1D1D1F]">
-                                    <div className="flex items-center gap-3">
-                                        <CheckCircle2 className="w-5 h-5 text-[#34C759] shrink-0" />
-                                        <span>Cálculo automático de Bradford Factor (ausentismo corto y frecuente).</span>
-                                    </div>
-                                    <div className="flex items-center gap-3">
-                                        <CheckCircle2 className="w-5 h-5 text-[#34C759] shrink-0" />
-                                        <span>Índice de Ocupación Docente y ratio de alumnos por profesional.</span>
-                                    </div>
-                                    <div className="flex items-center gap-3">
-                                        <CheckCircle2 className="w-5 h-5 text-[#34C759] shrink-0" />
-                                        <span>Simulador de costos y proyecciones presupuestarias para sostenedores.</span>
-                                    </div>
-                                </div>
-                            </div>
-                            <div className="flex-1 w-full rounded-2xl overflow-hidden border border-black/5 bg-[#F5F5F7] p-2 shadow-inner">
-                                <img src="/Gestion-de-personas.webp" alt="Panel de analítica de personas de SyncroEdu: ausentismo, ocupación docente y simulador de costos" width={1600} height={1122} loading="lazy" decoding="async" className="w-full h-auto object-cover rounded-xl" />
-                            </div>
-                        </div>
-                    )}
-                </div>
-
-                <nav aria-label="Módulos de SyncroEdu" className="mt-8 flex flex-wrap justify-center gap-2">
-                    {MODULOS.map((modulo) => (
-                        <Link
-                            key={modulo.slug}
-                            to={`/syncroedu/${modulo.slug}/`}
-                            className="inline-flex items-center min-h-11 px-4 rounded-full bg-white border border-black/5 text-sm font-semibold text-[#1D1D1F] hover:border-[#34C759]/40 transition-colors"
-                        >
-                            {modulo.nombre}
-                        </Link>
-                    ))}
-                </nav>
-            </section>
-
             {/* SECCIÓN 8 — CASO DE ÉXITO VERIFICADO */}
-            <section id="caso-piloto" className="py-16 md:py-24 px-6 max-w-5xl mx-auto">
+            <section id="caso-piloto" className="py-12 md:py-16 px-6 max-w-5xl mx-auto">
                 <div className="text-center mb-12">
                     <StatusBadge label="CASO REAL" variant="success" pulse={false} className="mb-4" />
                     <h2 className="text-3xl md:text-5xl font-bold tracking-tight text-[#1D1D1F] mb-4 font-display">
@@ -982,95 +835,49 @@ export default function SyncroEdu() {
             </section>
 
             {/* SECCIÓN 9 — ROLES DIRECTIVOS BENTO */}
-            <section id="roles" className="py-16 md:py-24 px-6 max-w-7xl mx-auto">
-                <div className="text-center mb-14">
+            <section id="roles" className="py-12 md:py-16 px-6 max-w-7xl mx-auto">
+                <div className="text-center mb-10">
                     <StatusBadge label="INTEGRACIÓN TRANSVERSAL" variant="primary" pulse={false} className="mb-4" />
                     <h2 className="text-3xl md:text-5xl font-bold tracking-tight text-[#1D1D1F] mb-4 font-display">
                         Respuesta a las prioridades de cada miembro directivo
                     </h2>
                     <p className="text-base md:text-lg text-[#515154] max-w-2xl mx-auto font-normal">
-                        Una plataforma que une a Sostenedores, Directores y Jefaturas de UTP en un único canal de verdad técnica.
+                        Cada persona trabaja con los mismos datos y ve solo lo que le corresponde.
                     </p>
                 </div>
 
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-                    <BentoCard glowColor="#007AFF">
-                        <div className="w-12 h-12 rounded-2xl bg-[#007AFF]/10 border border-[#007AFF]/20 flex items-center justify-center text-[#007AFF] mb-5">
-                            <Building2 className="w-6 h-6" />
-                        </div>
-                        <h3 className="text-xl font-bold text-[#1D1D1F] mb-1 font-display">Para el Sostenedor</h3>
-                        <p className="text-xs text-[#0066CC] font-semibold mb-4">Control Financiero y Mitigación de Riesgos</p>
-                        <ul className="space-y-3 text-sm text-[#515154]">
-                            <li className="flex items-start gap-2">
-                                <Check className="w-4 h-4 text-[#007AFF] shrink-0 mt-0.5" />
-                                <span>Menor riesgo de multas de la Superintendencia.</span>
-                            </li>
-                            <li className="flex items-start gap-2">
-                                <Check className="w-4 h-4 text-[#007AFF] shrink-0 mt-0.5" />
-                                <span>Protección de fondos de Subvención PIE.</span>
-                            </li>
-                            <li className="flex items-start gap-2">
-                                <Check className="w-4 h-4 text-[#007AFF] shrink-0 mt-0.5" />
-                                <span>Detección de sobrecontrataciones y fugas de nómina.</span>
-                            </li>
-                        </ul>
-                    </BentoCard>
-
-                    <BentoCard glowColor="#34C759">
-                        <div className="w-12 h-12 rounded-2xl bg-[#34C759]/10 border border-[#34C759]/20 flex items-center justify-center text-[#34C759] mb-5">
-                            <Smartphone className="w-6 h-6" />
-                        </div>
-                        <h3 className="text-xl font-bold text-[#1D1D1F] mb-1 font-display">Para la Dirección</h3>
-                        <p className="text-xs text-[#1F7A38] font-semibold mb-4">Continuidad y Operación Diaria</p>
-                        <ul className="space-y-3 text-sm text-[#515154]">
-                            <li className="flex items-start gap-2">
-                                <Check className="w-4 h-4 text-[#34C759] shrink-0 mt-0.5" />
-                                <span>Reemplazos asignados en la plataforma.</span>
-                            </li>
-                            <li className="flex items-start gap-2">
-                                <Check className="w-4 h-4 text-[#34C759] shrink-0 mt-0.5" />
-                                <span>Alertas para evitar aulas sin docente durante la jornada.</span>
-                            </li>
-                            <li className="flex items-start gap-2">
-                                <Check className="w-4 h-4 text-[#34C759] shrink-0 mt-0.5" />
-                                <span>Bitácora de reemplazos lista para fiscalizaciones.</span>
-                            </li>
-                        </ul>
-                    </BentoCard>
-
-                    <BentoCard glowColor="#5856D6">
-                        <div className="w-12 h-12 rounded-2xl bg-[#5856D6]/10 border border-[#5856D6]/20 flex items-center justify-center text-[#5856D6] mb-5">
-                            <Clock className="w-6 h-6" />
-                        </div>
-                        <h3 className="text-xl font-bold text-[#1D1D1F] mb-1 font-display">Para la UTP</h3>
-                        <p className="text-xs text-[#5856D6] font-semibold mb-4">Agilidad Pedagógica sin Estrés</p>
-                        <ul className="space-y-3 text-sm text-[#515154]">
-                            <li className="flex items-start gap-2">
-                                <Check className="w-4 h-4 text-[#5856D6] shrink-0 mt-0.5" />
-                                <span>Horarios listos en 1 a 3 días, validados contra la normativa.</span>
-                            </li>
-                            <li className="flex items-start gap-2">
-                                <Check className="w-4 h-4 text-[#5856D6] shrink-0 mt-0.5" />
-                                <span>Asignación automática de horas de co-docencia.</span>
-                            </li>
-                            <li className="flex items-start gap-2">
-                                <Check className="w-4 h-4 text-[#5856D6] shrink-0 mt-0.5" />
-                                <span>Menos semanas de cálculos manuales.</span>
-                            </li>
-                        </ul>
-                    </BentoCard>
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-6">
+                    {ROLES.map(({ titulo, pregunta, puntos, icono: Icono }, i) => (
+                        <BentoCard key={titulo} glowColor="#34C759" className={i < 3 ? 'lg:col-span-2' : 'lg:col-span-3'}>
+                            <div className="w-12 h-12 rounded-2xl bg-[#34C759]/10 border border-[#34C759]/20 flex items-center justify-center text-[#1F7A38] mb-5">
+                                <Icono className="w-6 h-6" aria-hidden="true" />
+                            </div>
+                            <h3 className="text-xl font-bold text-[#1D1D1F] mb-1 font-display">{titulo}</h3>
+                            <p className="text-sm text-[#1F7A38] font-semibold mb-4">{pregunta}</p>
+                            <ul className="space-y-3 text-sm text-[#515154]">
+                                {puntos.map((punto) => (
+                                    <li key={punto} className="flex items-start gap-2">
+                                        <Check className="w-4 h-4 text-[#1F7A38] shrink-0 mt-0.5" aria-hidden="true" />
+                                        <span>{punto}</span>
+                                    </li>
+                                ))}
+                            </ul>
+                        </BentoCard>
+                    ))}
                 </div>
             </section>
 
+            <PlanesResumen />
+
             {/* SECCIÓN 10 — PROCESO DE IMPLEMENTACIÓN BENTO */}
-            <section id="proceso" className="py-16 md:py-24 px-6 max-w-7xl mx-auto">
-                <div className="text-center mb-14">
+            <section id="proceso" className="py-12 md:py-16 px-6 max-w-7xl mx-auto">
+                <div className="text-center mb-10">
                     <StatusBadge label="DESPLIEGUE RÁPIDO" variant="success" pulse={false} className="mb-4" />
                     <h2 className="text-3xl md:text-5xl font-bold tracking-tight text-[#1D1D1F] mb-4 font-display">
                         Puesta en marcha en 1 semana
                     </h2>
                     <p className="text-base md:text-lg text-[#515154] max-w-2xl mx-auto font-normal">
-                        Un proceso acompañado por especialistas en normativa educacional chilena, con 2 meses de acompañamiento posterior.
+                        Un proceso acompañado por especialistas en normativa educacional chilena, con 2 meses de acompañamiento posterior en los planes Gestión y Red.
                     </p>
                 </div>
 
@@ -1095,18 +902,20 @@ export default function SyncroEdu() {
             </section>
 
             {/* SECCIÓN 11 — INFRAESTRUCTURA & SEGURIDAD */}
-            <section className="py-16 md:py-24 px-6 max-w-7xl mx-auto">
-                <div className="text-center mb-14">
+            <section className="py-12 md:py-16 px-6 max-w-7xl mx-auto">
+                <div className="text-center mb-10">
                     <StatusBadge label="SEGURIDAD EMPRESARIAL" variant="primary" pulse={false} className="mb-4" />
                     <h2 className="text-3xl md:text-5xl font-bold tracking-tight text-[#1D1D1F] mb-4 font-display">
-                        Infraestructura en la nube
+                        Seguridad y control de acceso
                     </h2>
                     <p className="text-base md:text-lg text-[#515154] max-w-2xl mx-auto font-normal">
                         Protegemos la privacidad y la seguridad de los datos de su institución.
                     </p>
                 </div>
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <Permisos />
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
                     <BentoCard glowColor="#007AFF">
                         <Cloud className="w-8 h-8 text-[#007AFF] mb-4" />
                         <h3 className="font-bold text-base text-[#1D1D1F] mb-2 font-display">Google Cloud Platform</h3>
@@ -1126,16 +935,28 @@ export default function SyncroEdu() {
                     </BentoCard>
 
                     <BentoCard glowColor="#FF9500">
-                        <Zap className="w-8 h-8 text-[#FF9500] mb-4" />
-                        <h3 className="font-bold text-base text-[#1D1D1F] mb-2 font-display">Sincronización Continua</h3>
-                        <p className="text-sm text-[#515154] leading-relaxed">Cualquier ajuste queda disponible al instante para el equipo directivo.</p>
+                        <Users className="w-8 h-8 text-[#FF9500] mb-4" aria-hidden="true" />
+                        <h3 className="font-bold text-base text-[#1D1D1F] mb-2 font-display">Registro de cambios</h3>
+                        <p className="text-sm text-[#515154] leading-relaxed">Queda registrado quién hizo qué y cuándo, para revisarlo cuando lo necesite.</p>
+                    </BentoCard>
+
+                    <BentoCard glowColor="#34C759">
+                        <Calendar className="w-8 h-8 text-[#34C759] mb-4" aria-hidden="true" />
+                        <h3 className="font-bold text-base text-[#1D1D1F] mb-2 font-display">Años escolares y respaldos</h3>
+                        <p className="text-sm text-[#515154] leading-relaxed">Cada año se guarda por separado, se puede cerrar en solo lectura y tiene su propio respaldo.</p>
+                    </BentoCard>
+
+                    <BentoCard glowColor="#007AFF">
+                        <ShieldCheck className="w-8 h-8 text-[#007AFF] mb-4" aria-hidden="true" />
+                        <h3 className="font-bold text-base text-[#1D1D1F] mb-2 font-display">Datos personales</h3>
+                        <p className="text-sm text-[#515154] leading-relaxed">Exporte o anonimice los datos de una persona, en apoyo al cumplimiento de la Ley 21.719.</p>
                     </BentoCard>
                 </div>
             </section>
 
             {/* SECCIÓN 12 — FAQ ACCORDION BENTO */}
-            <section id="faq" className="py-16 md:py-24 px-6 max-w-4xl mx-auto">
-                <div className="text-center mb-14">
+            <section id="faq" className="py-12 md:py-16 px-6 max-w-4xl mx-auto">
+                <div className="text-center mb-10">
                     <StatusBadge label="PREGUNTAS FRECUENTES" variant="primary" pulse={false} className="mb-4" />
                     <h2 className="text-3xl md:text-5xl font-bold tracking-tight text-[#1D1D1F] font-display">
                         Preguntas Frecuentes sobre SyncroEdu
@@ -1173,12 +994,12 @@ export default function SyncroEdu() {
             </section>
 
             {/* SECCIÓN 13 — FORMULARIO & CONTACTO BENTO */}
-            <section id="formulario" className="py-16 md:py-24 px-6 max-w-7xl mx-auto">
+            <section id="formulario" className="py-12 md:py-16 px-6 max-w-7xl mx-auto">
                 <div className="grid lg:grid-cols-12 gap-12 items-center">
                     <div className="lg:col-span-5 space-y-6">
                         <StatusBadge label="DEMOSTRACIÓN TÉCNICA PERSONALIZADA" variant="success" pulse={true} />
                         <h2 className="text-3xl md:text-5xl font-bold tracking-tight text-[#1D1D1F] font-display" style={{ textWrap: 'balance' }}>
-                            Agende una demostración con datos reales.
+                            Agende una demostración para su colegio.
                         </h2>
                         <p className="text-[#515154] text-base leading-relaxed font-normal">
                             En 30 a 45 minutos le mostraremos SyncroEdu operando con un caso similar al de su establecimiento.
@@ -1191,15 +1012,15 @@ export default function SyncroEdu() {
                             </div>
                             <div className="flex items-center gap-3 text-sm text-[#1D1D1F]">
                                 <CheckCircle2 className="w-5 h-5 text-[#34C759] shrink-0" />
-                                <span>Calculadora 65/35 auditando contratos docentes.</span>
+                                <span>Revisión 65/35 de los contratos docentes.</span>
                             </div>
                             <div className="flex items-center gap-3 text-sm text-[#1D1D1F]">
                                 <CheckCircle2 className="w-5 h-5 text-[#34C759] shrink-0" />
-                                <span>Demostración de la gestión de reemplazos urgentes.</span>
+                                <span>Reemplazo de un docente ausente con Modo Emergencia.</span>
                             </div>
                             <div className="flex items-center gap-3 text-sm text-[#1D1D1F]">
                                 <CheckCircle2 className="w-5 h-5 text-[#34C759] shrink-0" />
-                                <span>Simulación de ahorro y protección de subvención PIE.</span>
+                                <span>Acompañamiento Docente, Dotación Comparada y simulación PIE.</span>
                             </div>
                         </div>
 
@@ -1254,7 +1075,7 @@ export default function SyncroEdu() {
                     <div className="relative z-10 max-w-3xl mx-auto space-y-6">
                         <StatusBadge label="TEMPORADA DE CONTRATACIÓN ESCOLAR" variant="success" pulse={true} className="mx-auto" onDark />
                         <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight font-display" style={{ textWrap: 'balance' }}>
-                            Llegue al inicio del año escolar con certeza legal y sin semanas de estrés.
+                            Llegue al inicio del año escolar con el horario listo y su normativa revisada.
                         </h2>
                         <p className="text-base sm:text-lg text-[#A1A1A6] font-normal leading-relaxed">
                             Le demostraremos en vivo cómo SyncroEdu resuelve en días lo que hoy le toma semanas a su equipo.

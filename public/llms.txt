@@ -5,8 +5,8 @@
 SyncroEdu y SyncroTime son productos distintos. SyncroEdu es para colegios de Chile, se contrata con demostración y su valor depende de la dotación. SyncroTime es de autoservicio, para colegios y universidades de cualquier país. Skolvik aún no está disponible.
 
 ## SyncroEdu
-- [SyncroEdu](https://beacademics.com/syncroedu/): qué hace, planes Horarios, Gestión y Red, preguntas frecuentes
-- [Planes y precios](https://beacademics.com/syncroedu/planes/): precios por colegio en UF más IVA al mes: Horarios 2 UF, Gestión 3 UF hasta 60 funcionarios y 4 UF desde 61, Red (3 o más colegios) 3,4 UF por colegio, sin tramos; implementación de 8 UF
+- [SyncroEdu](https://beacademics.com/syncroedu/): horarios, regla 65/35, cargas horarias en masa con firma del director/a, reemplazos, Ronda de Aula, Acompañamiento Docente, Comparativo Anual y Dotación Comparada; planes y preguntas frecuentes
+- [Planes y precios](https://beacademics.com/syncroedu/planes/): precios por colegio en UF más IVA al mes: Horarios 2 UF, Gestión 3 UF hasta 60 funcionarios y 4 UF desde 61, Red (3 o más colegios) 3,4 UF por colegio, sin tramos; implementación de 8 UF; usuarios web sin límite en todos los planes
 - [Horarios escolares](https://beacademics.com/syncroedu/horarios-escolares/): generador de horarios con validación normativa (desde el Plan Horarios)
 - [Cumplimiento normativo](https://beacademics.com/syncroedu/cumplimiento-normativo/): revisión de la proporción 65/35 por docente
 - [Reemplazos docentes](https://beacademics.com/syncroedu/reemplazos-docentes/): gestión de ausencias y reemplazos

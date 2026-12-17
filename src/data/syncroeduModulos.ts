@@ -97,10 +97,10 @@ export const MODULOS: ModuloSyncroEdu[] = [
         intro:
             'SyncroEdu revisa en tiempo real que cada docente mantenga la proporción de horas lectivas y no lectivas que exige la legislación chilena (Leyes 20.903, 21.625 y 19.070), para corregir a tiempo y no enterarse en una fiscalización de la Superintendencia de Educación.',
         imagen: {
-            src: '/Semaforo-1.webp',
-            alt: 'Semáforo de cumplimiento normativo por docente en SyncroEdu',
+            src: '/syncroedu/marco-legal.webp',
+            alt: 'Marco Legal y Estado Horario de una docente en SyncroEdu, según la tabla oficial 65/35',
             width: 1600,
-            height: 424,
+            height: 597,
         },
         problemaTitulo: 'Dónde se generan los incumplimientos',
         problemas: [
@@ -175,7 +175,7 @@ export const MODULOS: ModuloSyncroEdu[] = [
         solucionTexto:
             'El buscador revisa en tiempo real la disponibilidad de docentes y asistentes de la educación según el horario y la especialidad, y sugiere a quién asignar. Cada reemplazo genera un registro oficial en PDF listo para fiscalizaciones.',
         funciones: [
-            'App directiva para iOS y Android, próximamente en App Store y Google Play.',
+            'App móvil para directivos, en preparación (aún no está en App Store ni Google Play).',
             'Buscador de personal disponible en tiempo real según especialidad.',
             'Reemplazos de docentes y de asistentes de la educación.',
             'Bitácora oficial en PDF lista para fiscalizaciones del MINEDUC.',
@@ -190,7 +190,7 @@ export const MODULOS: ModuloSyncroEdu[] = [
             },
             {
                 q: '¿Queda registro de cada reemplazo?',
-                a: 'Sí. Cada cobertura genera una bitácora oficial en PDF, útil como respaldo ante fiscalizaciones.',
+                a: 'Sí. Cada cobertura queda en un registro en PDF, útil como respaldo ante fiscalizaciones.',
             },
             {
                 q: '¿Se necesita instalar algo?',
@@ -290,7 +290,7 @@ export const MODULOS: ModuloSyncroEdu[] = [
             'Integración con el horario general y con la validación 65/35.',
         ],
         planes: ['Gestión'],
-        planNota: 'La Auditoría PIE con simulador financiero es parte del Plan Gestión. El Plan Horarios tiene un módulo opcional de PIE con auditoría, de 1 UF al mes.',
+        planNota: 'La Auditoría PIE con simulador financiero es parte del Plan Gestión. En el Plan Horarios es un módulo opcional de 1 UF al mes.',
         faqs: [
             {
                 q: '¿Cómo funciona para colegios con PIE?',
@@ -302,7 +302,7 @@ export const MODULOS: ModuloSyncroEdu[] = [
             },
             {
                 q: '¿En qué plan está?',
-                a: 'La Auditoría PIE con simulador financiero es parte del Plan Gestión, junto con reemplazos y analítica de personas.',
+                a: 'La Auditoría PIE con simulador financiero es parte del Plan Gestión. En el Plan Horarios es un módulo opcional de 1 UF al mes.',
             },
         ],
     },

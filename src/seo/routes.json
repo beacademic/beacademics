@@ -24,7 +24,7 @@
     },
     "/syncroedu/": {
       "title": "SyncroEdu: horarios y regla 65/35 para colegios en Chile",
-      "description": "Genere el horario escolar, valide la regla 65/35 (Ley 20.903) y las horas PIE (Decreto 170) y gestione reemplazos docentes. Pida una demo con sus datos.",
+      "description": "Genere el horario, revise la regla 65/35 y las horas PIE, cubra reemplazos, acompañe a sus docentes y compare su dotación. Agende una demo.",
       "ogTitle": "SyncroEdu | Compliance Escolar y Horarios para Colegios en Chile",
       "ogDescription": "Reduzca el riesgo de multas de la Superintendencia de Educación. Valide la proporción lectiva/no lectiva (Leyes 20.903, 21.625 y 19.070) y gestione horarios y reemplazos docentes.",
       "keywords": "horarios escolares Chile, compliance educativo, Superintendencia de Educación, Ley 20.903, Ley 21.625, Ley 19.070, Decreto 170 PIE, gestión docente, proporción 65 35, SaaS educativo Chile, software colegios chile",

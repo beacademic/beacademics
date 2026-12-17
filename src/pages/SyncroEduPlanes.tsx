@@ -5,36 +5,25 @@ import Seo from '../components/Seo';
 import SocialLinks from '../components/SocialLinks';
 import CtaDotacion from '../components/CtaDotacion';
 import { openCookiePreferences } from '../lib/consent';
+import { IMPLEMENTACION_UF, LIMITE_GESTION, MESES_ANUAL, PLANES, uf, VIGENTES_DESDE, type PlanPrecio } from '../data/syncroeduPlanes';
 
-/** Precios de lista de SyncroEdu por colegio, en UF más IVA al mes. Vigentes desde el 15-12-2026. */
-const VIGENTES_DESDE = '15 de diciembre de 2026';
-const IMPLEMENTACION_UF = 8;
-/** El pago anual adelantado equivale a 10 meses por 12 de uso. */
-const MESES_ANUAL = 10;
-const LIMITE_GESTION = 60;
-
-type Plan = { nombre: string; para: string; hasta60: number; desde61: number };
-
-const PLANES: Plan[] = [
-    { nombre: 'Horarios', para: 'Colegio de cualquier tamaño', hasta60: 2, desde61: 2 },
-    { nombre: 'Gestión', para: 'Un colegio', hasta60: 3, desde61: 4 },
-    { nombre: 'Red', para: 'Sostenedor con 3 o más colegios, por colegio', hasta60: 3.4, desde61: 3.4 },
-];
-
-const uf = (valor: number) => valor.toLocaleString('es-CL', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-const precio = (plan: Plan, funcionarios: number) => (funcionarios <= LIMITE_GESTION ? plan.hasta60 : plan.desde61);
+const precio = (plan: PlanPrecio, funcionarios: number) => (funcionarios <= LIMITE_GESTION ? plan.hasta60 : plan.desde61);
 
 /** [función, Horarios, Gestión, Red] */
 const FUNCIONES: [string, boolean | string, boolean | string, boolean | string][] = [
     ['Cargas horarias, jornada de asistentes, horarios de cursos y su análisis', true, true, true],
+    ['Dashboard con alerta 65/35', true, true, true],
     ['Generador automático de horarios', true, true, true],
-    ['Alerta 65/35, registro de cambios y respaldos', true, true, true],
-    ['Reemplazos y ausencias', 'Módulo opcional: 1 UF al mes', true, true],
-    ['PIE (Decreto 170)', 'Módulo opcional con auditoría: 1 UF al mes', 'Con simulador', 'Con simulador'],
-    ['Auditoría 65/35 y analítica de personas', false, true, true],
+    ['Documentos en masa con firma del director/a y Excel de contabilidad', true, true, true],
+    ['Registro de cambios y respaldos por año escolar', true, true, true],
+    ['Reemplazos de docentes, ausencias de asistentes y «¿Dónde está?»', 'Módulo opcional: 1 UF al mes', true, true],
+    ['PIE: auditoría del Decreto 170 y simulador financiero', 'Módulo opcional: 1 UF al mes', true, true],
+    ['Auditoría 65/35 de cada docente y analítica de personas', false, true, true],
+    ['Acompañamiento Docente', false, true, true],
+    ['Comparativo Anual y Dotación Comparada', false, true, true],
     ['Ronda de Aula y Radar de Patios', false, true, true],
     ['App móvil para directivos (aún no está en App Store ni Google Play)', false, 'Cuando se publique', 'Cuando se publique'],
-    ['Usuarios web', '3', 'Sin límite', 'Sin límite'],
+    ['Usuarios web, con permisos por cuenta', 'Sin límite', 'Sin límite', 'Sin límite'],
     ['Soporte', 'Correo, respuesta en 48 horas hábiles', 'Correo y WhatsApp', 'Correo y WhatsApp con prioridad'],
     ['Puesta en marcha', 'Carga inicial y capacitación', 'Carga de datos, 3 capacitaciones y 2 meses de acompañamiento', 'Como Gestión, más una capacitación extra al año'],
     ['Facturación', 'Por colegio', 'Por colegio', 'Una sola factura'],
@@ -184,7 +173,7 @@ export default function SyncroEduPlanes() {
                         </tbody>
                     </table>
                 </div>
-                <p className="text-sm text-[#515154] mt-3">Los módulos opcionales del plan Horarios se activan en la plataforma y tienen 30 días de prueba.</p>
+                <p className="text-sm text-[#515154] mt-3">Cada módulo opcional del plan Horarios tiene una prueba de 30 días, que inicia el administrador del colegio en la plataforma. Al terminar se bloquea sin cobro y sus registros se conservan.</p>
 
                 <h2 className={titulo}>Implementación (pago único)</h2>
                 <ul className="list-disc pl-6 space-y-2 text-[#515154] leading-relaxed">

@@ -22,13 +22,13 @@
   <!-- 2. SyncroEdu - Cumplimiento normativo y horarios escolares (Chile) -->
   <url>
     <loc>https://beacademics.com/syncroedu/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-16</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.95</priority>
     <xhtml:link rel="alternate" hreflang="es-CL" href="https://beacademics.com/syncroedu/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://beacademics.com/syncroedu/" />
     <image:image>
-      <image:loc>https://beacademics.com/Semaforo-1.webp</image:loc>
+      <image:loc>https://beacademics.com/syncroedu/marco-legal.webp</image:loc>
       <image:title>SyncroEdu - Validación normativa Leyes 20.903, 21.625 y 19.070</image:title>
     </image:image>
   </url>
@@ -42,7 +42,7 @@
   </url>
   <url>
     <loc>https://beacademics.com/syncroedu/cumplimiento-normativo/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
@@ -60,7 +60,7 @@
   </url>
   <url>
     <loc>https://beacademics.com/syncroedu/auditoria-pie/</loc>
-    <lastmod>2026-11-14</lastmod>
+    <lastmod>2026-12-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
@@ -208,14 +208,14 @@
   <!-- 9. Condiciones de Servicio de SyncroEdu -->
   <url>
     <loc>https://beacademics.com/condiciones-syncroedu/</loc>
-    <lastmod>2026-09-20</lastmod>
+    <lastmod>2026-12-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.40</priority>
   </url>
 
   <url>
     <loc>https://beacademics.com/syncroedu/planes/</loc>
-    <lastmod>2026-12-15</lastmod>
+    <lastmod>2026-12-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.90</priority>
   </url>
