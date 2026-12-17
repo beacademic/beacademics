@@ -24,6 +24,11 @@ export function medirVideo(videoId: string): void {
     push('ver_video', { video_id: videoId });
 }
 
+/** Solicitud enviada desde el formulario propio de SyncroEdu: mismo evento que los formularios de HubSpot. */
+export function medirSolicitud(formId: string, tipo: string): void {
+    push('solicitud_contacto', { form_id: formId, tipo_solicitud: tipo });
+}
+
 /** Empieza a escuchar envíos de formulario y clics de contacto. Devuelve cómo dejar de hacerlo. */
 export function watchContacts(): () => void {
     const onSubmit = (event: Event) => {

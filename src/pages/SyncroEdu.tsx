@@ -28,6 +28,7 @@ import {
     Users
 } from 'lucide-react';
 import { scrollToId } from '../lib/scroll';
+import { irAlFormulario } from '../lib/solicitud';
 import { BentoCard } from '../components/ui/BentoCard';
 import { PrimaryButton } from '../components/ui/PrimaryButton';
 import { StatusBadge } from '../components/ui/StatusBadge';
@@ -35,7 +36,7 @@ import { LogoContainer } from '../components/ui/LogoContainer';
 import MobileMenu from '../components/MobileMenu';
 import VideoYouTube, { type Video } from '../components/VideoYouTube';
 import Seo, { canonicalUrl } from '../components/Seo';
-import HubSpotForm, { HUBSPOT_FORMS } from '../components/HubSpotForm';
+import FormularioSolicitud from '../components/syncroedu/FormularioSolicitud';
 import { MODULOS } from '../data/syncroeduModulos';
 import Revision6535 from '../components/syncroedu/Revision6535';
 import Momentos from '../components/syncroedu/Momentos';
@@ -277,7 +278,7 @@ export default function SyncroEdu() {
                         <PrimaryButton 
                             variant="green"
                             size="sm"
-                            onClick={() => scrollToId('formulario')}
+                            onClick={() => irAlFormulario('demo')}
                             icon={<Zap className="hidden min-[420px]:block w-3.5 h-3.5" />}
                         >
                             Agendar Demo
@@ -345,7 +346,7 @@ export default function SyncroEdu() {
                         <PrimaryButton 
                             variant="green"
                             size="lg"
-                            onClick={() => scrollToId('formulario')}
+                            onClick={() => irAlFormulario('demo')}
                             icon={<ArrowRight className="w-4 h-4" />}
                         >
                             Agendar demo
@@ -665,7 +666,7 @@ export default function SyncroEdu() {
                             <PrimaryButton 
                                 variant="green"
                                 size="sm"
-                                onClick={() => scrollToId('formulario')}
+                                onClick={() => irAlFormulario('demo')}
                                 className="w-full"
                             >
                                 Diagnosticar Mi Colegio &rarr;
@@ -994,15 +995,15 @@ export default function SyncroEdu() {
             </section>
 
             {/* SECCIÓN 13 — FORMULARIO & CONTACTO BENTO */}
-            <section id="formulario" className="py-12 md:py-16 px-6 max-w-7xl mx-auto">
+            <section id="formulario" className="scroll-mt-16 py-12 md:py-16 px-6 max-w-7xl mx-auto">
                 <div className="grid lg:grid-cols-12 gap-12 items-center">
                     <div className="lg:col-span-5 space-y-6">
                         <StatusBadge label="DEMOSTRACIÓN TÉCNICA PERSONALIZADA" variant="success" pulse={true} />
                         <h2 className="text-3xl md:text-5xl font-bold tracking-tight text-[#1D1D1F] font-display" style={{ textWrap: 'balance' }}>
-                            Agende una demostración para su colegio.
+                            Vea SyncroEdu con un caso como el de su colegio.
                         </h2>
                         <p className="text-[#515154] text-base leading-relaxed font-normal">
-                            En 30 a 45 minutos le mostraremos SyncroEdu operando con un caso similar al de su establecimiento.
+                            En una demostración de 30 a 45 minutos le mostramos:
                         </p>
 
                         <div className="space-y-3 pt-2">
@@ -1038,32 +1039,8 @@ export default function SyncroEdu() {
                     </div>
 
                     <div className="lg:col-span-7">
-                        <div className="rounded-3xl bg-white border border-black/5 p-8 md:p-10 shadow-xl">
-                            <div className="border-b border-black/5 pb-4 mb-6">
-                                <h3 className="text-xl font-bold text-[#1D1D1F] font-display">Solicitar Demo Gratuita de SyncroEdu</h3>
-                                <p className="text-xs text-[#515154]">Complete los datos para coordinar una sesión técnica vía Meet o Zoom.</p>
-                            </div>
-
-                            <HubSpotForm
-                                formId={HUBSPOT_FORMS.syncroeduDemo}
-                                whatsappProduct="syncroedu"
-                                whatsappMessage="Hola, quiero agendar una demo de SyncroEdu"
-                                className="[&_.hs-form]:!font-sans"
-                            />
-
-                            <p className="text-xs text-center text-[#515154] pt-4">
-                                Sus datos se tratan según nuestra <Link to="/privacidad-syncroedu/" className="underline hover:text-[#1D1D1F] transition-colors">Política de Privacidad</Link>. No enviamos spam.
-                            </p>
-                            <p className="text-sm text-center pt-3">
-                                <a
-                                    href={whatsappLink('syncroedu', { message: 'Hola, quiero agendar una demo de SyncroEdu' })}
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    className="touch-target font-semibold text-[#1F7A38] hover:underline underline-offset-2"
-                                >
-                                    ¿Prefiere WhatsApp? Escríbanos
-                                </a>
-                            </p>
+                        <div id="solicitud" className="scroll-mt-24 relative overflow-hidden rounded-3xl bg-white border border-black/5 p-5 sm:p-8 md:p-10 shadow-xl">
+                            <FormularioSolicitud />
                         </div>
                     </div>
                 </div>
@@ -1096,7 +1073,7 @@ export default function SyncroEdu() {
                             <PrimaryButton 
                                 variant="secondary"
                                 size="lg"
-                                onClick={() => scrollToId('formulario')}
+                                onClick={() => irAlFormulario('demo')}
                             >
                                 Completar Formulario
                             </PrimaryButton>

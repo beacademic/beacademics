@@ -58,6 +58,6 @@ Un push a `main` ejecuta `.github/workflows/deploy.yml`: `npm ci`, `npm run buil
 ## Dónde cambiar datos
 
 - **WhatsApp de ventas, correo y horario:** `src/config/contact.ts` (una sola constante para todo el sitio; `whatsappLink()` arma el enlace con texto prellenado por producto).
-- **Formularios de HubSpot:** portal `50405101`, región `na1`, en `src/components/HubSpotForm.tsx`. Demo de SyncroEdu: `21671d47-e4c2-4761-b72f-8d07650b335f`. Contacto: `9baeca2e-479f-47c0-b8c8-66993a9f1794`. Los campos y estilos de cada formulario se editan en HubSpot, no en este código.
+- **Formularios de HubSpot:** portal `50405101`, región `na1`, en `src/components/HubSpotForm.tsx`. Demo de SyncroEdu: `21671d47-e4c2-4761-b72f-8d07650b335f`. Contacto: `9baeca2e-479f-47c0-b8c8-66993a9f1794`. El de contacto se edita en HubSpot. El de SyncroEdu es propio (`src/components/syncroedu/FormularioSolicitud.tsx` y `src/lib/solicitud.ts`) y envía al formulario de demo de HubSpot: no borre ese formulario ni haga obligatorios otros campos en HubSpot, o los envíos fallarán.
 - **Textos legales:** `src/pages/CondicionesSyncroEdu.tsx`, `src/pages/PrivacidadSyncroEdu.tsx` y `src/pages/Legal.tsx`.
 - **Imágenes:** en `public/`, en WebP (máx. 1600 px de ancho); indique siempre `width`, `height` y un `alt` descriptivo.

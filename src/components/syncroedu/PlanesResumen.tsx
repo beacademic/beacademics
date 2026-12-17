@@ -1,7 +1,6 @@
 import { Check } from 'lucide-react';
 import { IMPLEMENTACION_UF, LIMITE_GESTION, MESES_ANUAL, PLANES, uf } from '../../data/syncroeduPlanes';
-import { whatsappLink } from '../../config/contact';
-import { scrollToId } from '../../lib/scroll';
+import { irAlFormulario } from '../../lib/solicitud';
 import { PrimaryButton } from '../ui/PrimaryButton';
 import Encabezado from './Encabezado';
 
@@ -41,9 +40,9 @@ export default function PlanesResumen() {
                 Más {IMPLEMENTACION_UF} UF + IVA de implementación, pago único. Con el año adelantado paga {MESES_ANUAL} meses por 12 de uso.
             </p>
             <div className="mt-6 flex flex-col sm:flex-row justify-center gap-3">
-                <PrimaryButton variant="green" onClick={() => scrollToId('formulario')}>Pedir una propuesta</PrimaryButton>
+                <PrimaryButton variant="green" onClick={() => irAlFormulario('cotizacion')}>Pedir una propuesta</PrimaryButton>
                 <PrimaryButton variant="secondary" to="/syncroedu/planes/">Ver detalle y calcular el precio</PrimaryButton>
-                <PrimaryButton variant="secondary" href={whatsappLink('syncroedu', { message: 'Hola, quiero solicitar un acceso de prueba de SyncroEdu para mi colegio' })} target="_blank" rel="noopener noreferrer">
+                <PrimaryButton variant="secondary" onClick={() => irAlFormulario('prueba')}>
                     Solicitar acceso de prueba
                 </PrimaryButton>
             </div>

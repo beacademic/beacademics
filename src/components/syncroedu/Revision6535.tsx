@@ -4,7 +4,7 @@ import { AlertTriangle, CheckCircle2 } from 'lucide-react';
 import { TABLA_GENERAL, TABLA_PRIORITARIOS } from '../../data/jornadaDocente';
 import { whatsappLink } from '../../config/contact';
 import { formatoHoras } from '../../lib/horas';
-import { scrollToId } from '../../lib/scroll';
+import { irAlFormulario } from '../../lib/solicitud';
 import { PrimaryButton } from '../ui/PrimaryButton';
 import Encabezado from './Encabezado';
 
@@ -67,7 +67,7 @@ export default function Revision6535() {
                     </div>
                     <p className="mt-6 mb-3 font-semibold">¿Y los demás docentes de su colegio?</p>
                     <div className="flex flex-col items-stretch sm:items-start gap-3">
-                        <PrimaryButton variant="green" onClick={() => scrollToId('formulario')}>Revisar toda mi dotación</PrimaryButton>
+                        <PrimaryButton variant="green" onClick={() => irAlFormulario('demo')}>Revisar toda mi dotación</PrimaryButton>
                         <a
                             href={whatsappLink('syncroedu', { message: 'Hola, usé la revisión 65/35 de su web y quiero revisar a todos los docentes de mi colegio' })}
                             target="_blank"
