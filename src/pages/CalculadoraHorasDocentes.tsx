@@ -29,6 +29,13 @@ const REGLAS: Record<Regla, { tabla: Readonly<Record<number, FilaJornada>>; etiq
     },
 };
 
+type Modo = 'aula' | 'contrato';
+
+const MODOS: Record<Modo, { etiqueta: string; detalle: string }> = {
+    aula: { etiqueta: 'Tengo las horas de aula (recomendado)', detalle: 'Ingrese las clases de 45 minutos. La calculadora entrega el contrato mínimo que las admite y el resto de la jornada.' },
+    contrato: { etiqueta: 'Tengo las horas de contrato', detalle: 'Ingrese las horas cronológicas del contrato y vea el máximo de aula y las horas no lectivas.' },
+};
+
 type Establecimiento = 'municipal' | 'subvencionado' | 'delegada' | 'pagado';
 
 const ESTABLECIMIENTOS: Record<Establecimiento, { etiqueta: string; norma: string }> = {
@@ -118,18 +125,10 @@ const schemaBreadcrumb = {
     ],
 };
 
-function Dato({ etiqueta, valor, nota }: { etiqueta: string; valor: string; nota?: string }) {
-    return (
-        <div className="rounded-2xl bg-[#F5F5F7] p-4">
-            <p className="text-xs font-semibold uppercase tracking-wide text-[#515154]">{etiqueta}</p>
-            <p className="mt-1 text-2xl font-bold text-[#1D1D1F] tabular-nums">{valor}</p>
-            {nota && <p className="mt-1 text-xs text-[#515154]">{nota}</p>}
-        </div>
-    );
-}
-
 export default function CalculadoraHorasDocentes() {
     const ids = useId();
+    const [modo, setModo] = useState<Modo>('aula');
+    const [aulaTexto, setAulaTexto] = useState('38');
     const [contratoTexto, setContratoTexto] = useState('44');
     const [regla, setRegla] = useState<Regla>('general');
     const [asignadasTexto, setAsignadasTexto] = useState('');
@@ -142,8 +141,15 @@ export default function CalculadoraHorasDocentes() {
     // Enlaces compartidos (?contrato=30&regla=…): se leen después de hidratar para no alterar el HTML prerenderizado.
     useEffect(() => {
         const q = new URLSearchParams(window.location.search);
+        const aula = q.get('aula');
         const contrato = q.get('contrato');
-        if (contrato) setContratoTexto(contrato);
+        if (aula) {
+            setAulaTexto(aula);
+            setModo('aula');
+        } else if (contrato) {
+            setContratoTexto(contrato);
+            setModo('contrato');
+        }
         if (q.get('regla') === 'prioritarios') setRegla('prioritarios');
         const tipo = q.get('tipo');
         if (tipo && Object.hasOwn(ESTABLECIMIENTOS, tipo)) setEstablecimiento(tipo as Establecimiento);
@@ -153,9 +159,32 @@ export default function CalculadoraHorasDocentes() {
         if (protegidas) setProtegidasTexto(protegidas);
     }, []);
 
-    const contratoNum = Number(contratoTexto);
-    const contratoValido = Number.isInteger(contratoNum) && contratoNum >= 1 && contratoNum <= 44;
-    const fila = contratoValido ? REGLAS[regla].tabla[contratoNum] : undefined;
+    const tabla = REGLAS[regla].tabla;
+    const maxAula = tabla[44][0];
+
+    // Desde las horas de aula: el contrato más chico cuya fila admite esa cantidad de clases.
+    const aulaNum = Number(aulaTexto);
+    const aulaValida = aulaTexto.trim() !== '' && Number.isInteger(aulaNum) && aulaNum >= 1 && aulaNum <= maxAula;
+    let contratoDesdeAula = 0;
+    if (aulaValida) {
+        for (let c = 1; c <= 44; c++) {
+            if (tabla[c][0] >= aulaNum) {
+                contratoDesdeAula = c;
+                break;
+            }
+        }
+    }
+
+    // Algunas horas de aula figuran en más de un contrato de la tabla (por ejemplo 35 HA en 40 h y 41 h).
+    const otrosContratos: number[] = [];
+    if (aulaValida) {
+        for (let c = contratoDesdeAula + 1; c <= 44; c++) if (tabla[c][0] === aulaNum) otrosContratos.push(c);
+    }
+
+    const contratoIngresado = Number(contratoTexto);
+    const contratoValido = Number.isInteger(contratoIngresado) && contratoIngresado >= 1 && contratoIngresado <= 44;
+    const contratoNum = modo === 'aula' ? contratoDesdeAula : contratoIngresado;
+    const fila = (modo === 'aula' ? aulaValida : contratoValido) ? tabla[contratoNum] : undefined;
 
     const asignadas = asignadasTexto.trim() === '' ? null : Number(asignadasTexto);
     const asignadasValida = asignadas !== null && Number.isFinite(asignadas) && asignadas >= 0;
@@ -166,8 +195,10 @@ export default function CalculadoraHorasDocentes() {
     const minimoProtegido = fila ? Math.ceil(fila[3] / 2) : 0;
 
     const copiarEnlace = async () => {
-        const q = new URLSearchParams({ contrato: contratoTexto, regla, tipo: establecimiento });
-        if (asignadasTexto.trim()) q.set('lectivas', asignadasTexto.trim());
+        const q = new URLSearchParams(modo === 'aula' ? { aula: aulaTexto } : { contrato: contratoTexto });
+        q.set('regla', regla);
+        q.set('tipo', establecimiento);
+        if (modo === 'contrato' && asignadasTexto.trim()) q.set('lectivas', asignadasTexto.trim());
         if (protegidasTexto.trim()) q.set('protegidas', protegidasTexto.trim());
         try {
             await navigator.clipboard.writeText(`${pageUrl}?${q}`);
@@ -201,7 +232,7 @@ export default function CalculadoraHorasDocentes() {
                     Calculadora de horas docentes: lectivas y no lectivas
                 </h1>
                 <p className="text-lg text-[#515154] max-w-3xl leading-relaxed mb-10">
-                    Revise la carga horaria docente: ingrese las horas de contrato y obtenga el máximo de horas lectivas, la docencia de aula, el recreo y las horas no lectivas que corresponden según la proporción 65/35 de la Ley 20.903. Los valores salen de las tablas oficiales del Mineduc.
+                    Revise la carga horaria docente: ingrese las horas de aula (o las de contrato) y obtenga el contrato que corresponde, el recreo y las horas no lectivas con su reparto 50/50, según la proporción 65/35 o 60/40 de la Ley 20.903. Los valores salen de las tablas oficiales del Mineduc.
                 </p>
                 <p className="-mt-6 mb-6 text-sm font-semibold text-[#1F7A38]">
                     Resultado al instante · Datos oficiales del Mineduc · Gratis y sin registro
@@ -246,65 +277,7 @@ export default function CalculadoraHorasDocentes() {
                         )}
                     </div>
 
-                    <div className="grid gap-6 md:grid-cols-3 mb-8">
-                        <div>
-                            <label htmlFor={`${ids}-contrato`} className="block text-sm font-semibold mb-2">
-                                Horas cronológicas semanales de contrato
-                            </label>
-                            <input
-                                id={`${ids}-contrato`}
-                                type="number"
-                                inputMode="numeric"
-                                min={1}
-                                max={44}
-                                step={1}
-                                value={contratoTexto}
-                                onChange={(e) => setContratoTexto(e.target.value)}
-                                aria-describedby={`${ids}-contrato-ayuda`}
-                                aria-invalid={!contratoValido}
-                                className={inputClasses}
-                            />
-                            <p id={`${ids}-contrato-ayuda`} className={`mt-2 text-xs ${contratoValido ? 'text-[#515154]' : 'text-[#C9302C] font-semibold'}`}>
-                                {contratoValido ? 'Número entero entre 1 y 44 (máximo legal por sostenedor).' : 'Ingrese un número entero entre 1 y 44.'}
-                            </p>
-                        </div>
-
-                        <div>
-                            <label htmlFor={`${ids}-asignadas`} className="block text-sm font-semibold mb-2">
-                                Horas lectivas asignadas hoy <span className="font-normal text-[#515154]">(opcional, de 45 min)</span>
-                            </label>
-                            <input
-                                id={`${ids}-asignadas`}
-                                type="number"
-                                inputMode="numeric"
-                                min={0}
-                                step={1}
-                                placeholder="Ej.: 40"
-                                value={asignadasTexto}
-                                onChange={(e) => setAsignadasTexto(e.target.value)}
-                                className={inputClasses}
-                            />
-                            <p className="mt-2 text-xs text-[#515154]">Para revisar si la carga actual supera el máximo.</p>
-                        </div>
-
-                        <div>
-                            <label htmlFor={`${ids}-protegidas`} className="block text-sm font-semibold mb-2">
-                                Horas no lectivas reservadas <span className="font-normal text-[#515154]">(opcional, de 60 min)</span>
-                            </label>
-                            <input
-                                id={`${ids}-protegidas`}
-                                type="text"
-                                inputMode="decimal"
-                                placeholder="Ej.: 6,5"
-                                value={protegidasTexto}
-                                onChange={(e) => setProtegidasTexto(e.target.value)}
-                                className={inputClasses}
-                            />
-                            <p className="mt-2 text-xs text-[#515154]">Para preparar clases, evaluar y otras actividades que fije el director.</p>
-                        </div>
-                    </div>
-
-                    <fieldset className="mb-8">
+                    <fieldset className="mb-6">
                         <legend className="text-sm font-semibold mb-3">Tipo de docente</legend>
                         <div className="grid gap-3 md:grid-cols-2">
                             {(Object.keys(REGLAS) as Regla[]).map((clave) => (
@@ -329,6 +302,115 @@ export default function CalculadoraHorasDocentes() {
                         </div>
                     </fieldset>
 
+                    <fieldset className="mb-6">
+                        <legend className="text-sm font-semibold mb-3">¿Con qué dato parte?</legend>
+                        <div className="grid gap-3 md:grid-cols-2">
+                            {(Object.keys(MODOS) as Modo[]).map((clave) => (
+                                <label
+                                    key={clave}
+                                    className={`flex gap-3 rounded-2xl border p-4 cursor-pointer transition-colors ${modo === clave ? 'border-[#007AFF] bg-[#007AFF]/5' : 'border-black/10 hover:bg-black/[0.02]'}`}
+                                >
+                                    <input
+                                        type="radio"
+                                        name={`${ids}-modo`}
+                                        value={clave}
+                                        checked={modo === clave}
+                                        onChange={() => setModo(clave)}
+                                        className="mt-1 h-4 w-4 accent-[#007AFF]"
+                                    />
+                                    <span>
+                                        <span className="block text-sm font-semibold">{MODOS[clave].etiqueta}</span>
+                                        <span className="block text-xs text-[#515154] mt-1">{MODOS[clave].detalle}</span>
+                                    </span>
+                                </label>
+                            ))}
+                        </div>
+                    </fieldset>
+
+                    <div className="grid gap-6 md:grid-cols-2 mb-8">
+                        {modo === 'aula' ? (
+                            <div>
+                                <label htmlFor={`${ids}-aula`} className="block text-sm font-semibold mb-2">
+                                    Horas de aula <span className="font-normal text-[#515154]">(clases de 45 min)</span>
+                                </label>
+                                <input
+                                    id={`${ids}-aula`}
+                                    type="number"
+                                    inputMode="numeric"
+                                    min={1}
+                                    max={maxAula}
+                                    step={1}
+                                    value={aulaTexto}
+                                    onChange={(e) => setAulaTexto(e.target.value)}
+                                    aria-describedby={`${ids}-aula-ayuda`}
+                                    aria-invalid={!aulaValida}
+                                    className={inputClasses}
+                                />
+                                <p id={`${ids}-aula-ayuda`} className={`mt-2 text-xs ${aulaValida ? 'text-[#515154]' : 'text-[#C9302C] font-semibold'}`}>
+                                    {aulaValida ? `Número entero entre 1 y ${maxAula}, sin contar recreos.` : `Ingrese un número entero entre 1 y ${maxAula}: es el máximo de clases con esta regla.`}
+                                </p>
+                            </div>
+                        ) : (
+                            <div>
+                                <label htmlFor={`${ids}-contrato`} className="block text-sm font-semibold mb-2">
+                                    Horas cronológicas semanales de contrato
+                                </label>
+                                <input
+                                    id={`${ids}-contrato`}
+                                    type="number"
+                                    inputMode="numeric"
+                                    min={1}
+                                    max={44}
+                                    step={1}
+                                    value={contratoTexto}
+                                    onChange={(e) => setContratoTexto(e.target.value)}
+                                    aria-describedby={`${ids}-contrato-ayuda`}
+                                    aria-invalid={!contratoValido}
+                                    className={inputClasses}
+                                />
+                                <p id={`${ids}-contrato-ayuda`} className={`mt-2 text-xs ${contratoValido ? 'text-[#515154]' : 'text-[#C9302C] font-semibold'}`}>
+                                    {contratoValido ? 'Número entero entre 1 y 44 (máximo legal por sostenedor).' : 'Ingrese un número entero entre 1 y 44.'}
+                                </p>
+                            </div>
+                        )}
+
+                        {modo === 'contrato' && (
+                            <div>
+                                <label htmlFor={`${ids}-asignadas`} className="block text-sm font-semibold mb-2">
+                                    Horas lectivas asignadas hoy <span className="font-normal text-[#515154]">(opcional, de 45 min)</span>
+                                </label>
+                                <input
+                                    id={`${ids}-asignadas`}
+                                    type="number"
+                                    inputMode="numeric"
+                                    min={0}
+                                    step={1}
+                                    placeholder="Ej.: 40"
+                                    value={asignadasTexto}
+                                    onChange={(e) => setAsignadasTexto(e.target.value)}
+                                    className={inputClasses}
+                                />
+                                <p className="mt-2 text-xs text-[#515154]">Para revisar si la carga actual supera el máximo.</p>
+                            </div>
+                        )}
+
+                        <div>
+                            <label htmlFor={`${ids}-protegidas`} className="block text-sm font-semibold mb-2">
+                                Horas no lectivas reservadas <span className="font-normal text-[#515154]">(opcional, de 60 min)</span>
+                            </label>
+                            <input
+                                id={`${ids}-protegidas`}
+                                type="text"
+                                inputMode="decimal"
+                                placeholder="Ej.: 6,5"
+                                value={protegidasTexto}
+                                onChange={(e) => setProtegidasTexto(e.target.value)}
+                                className={inputClasses}
+                            />
+                            <p className="mt-2 text-xs text-[#515154]">Para preparar clases, evaluar y otras actividades que fije el director.</p>
+                        </div>
+                    </div>
+
                     <div aria-live="polite">
                         {!aplica ? (
                             <p className="flex items-start gap-2 rounded-2xl bg-[#FF9500]/10 p-4 text-sm text-[#1D1D1F]">
@@ -340,20 +422,56 @@ export default function CalculadoraHorasDocentes() {
                             </p>
                         ) : fila ? (
                             <>
-                                <div className="grid gap-3 grid-cols-2 lg:grid-cols-4">
-                                    <Dato etiqueta="Horas lectivas máx." valor={String(fila[0])} nota="horas de 45 minutos" />
-                                    <Dato
-                                        etiqueta="Docencia de aula"
-                                        valor={formatoHoras(fila[1])}
-                                        nota={`${((fila[1] / (contratoNum * 60)) * 100).toLocaleString('es-CL', { maximumFractionDigits: 1 })} % del contrato`}
-                                    />
-                                    <Dato etiqueta="Recreo" valor={formatoHoras(fila[2])} nota="no es lectivo ni no lectivo" />
-                                    <Dato
-                                        etiqueta="Horas no lectivas"
-                                        valor={formatoHoras(fila[3])}
-                                        nota={`mín. ${formatoHoras(minimoProtegido)} para preparación, evaluación y otras que fije el director`}
-                                    />
-                                </div>
+                                <article aria-labelledby={`${ids}-marco`} className="overflow-hidden rounded-2xl border border-[#007AFF]/20 bg-white">
+                                    <header className="bg-[#007AFF]/5 border-b border-[#007AFF]/15 px-5 py-4">
+                                        <h3 id={`${ids}-marco`} className="text-lg font-bold font-display text-[#0066CC]">Marco legal · {regla === 'general' ? '65/35' : '60/40'}</h3>
+                                        <p className="text-sm text-[#515154]">
+                                            {modo === 'aula'
+                                                ? `Generado desde ${aulaNum} ${aulaNum === 1 ? 'hora de aula' : 'horas de aula'} (clases de 45 minutos)`
+                                                : `Generado desde un contrato de ${contratoNum} ${contratoNum === 1 ? 'hora' : 'horas'} cronológicas`}
+                                        </p>
+                                    </header>
+                                    <dl className="px-5 py-2 text-[#1D1D1F] tabular-nums">
+                                        <div className="flex items-baseline justify-between gap-4 py-3 border-b border-black/5">
+                                            <dt className="font-semibold text-[#0066CC]">{modo === 'aula' ? 'Contrato mínimo sugerido' : 'Contrato ingresado'}</dt>
+                                            <dd className="text-2xl font-bold">{contratoNum} h</dd>
+                                        </div>
+                                        <div className="flex items-baseline justify-between gap-4 py-3 border-b border-black/5">
+                                            <dt>
+                                                <span className="font-semibold">Tiempo lectivo (docencia de aula)</span>
+                                                <span className="block text-xs text-[#515154]">
+                                                    {((fila[1] / (contratoNum * 60)) * 100).toLocaleString('es-CL', { maximumFractionDigits: 1 })} % del contrato · máximo {fila[0]} horas de 45 min
+                                                </span>
+                                            </dt>
+                                            <dd className="font-bold whitespace-nowrap">{formatoHoras(fila[1])}</dd>
+                                        </div>
+                                        <div className="flex items-baseline justify-between gap-4 py-3 border-b border-black/5">
+                                            <dt>
+                                                <span className="font-semibold">(−) Recreo</span>
+                                                <span className="block text-xs text-[#515154]">No es lectivo ni no lectivo</span>
+                                            </dt>
+                                            <dd className="font-bold whitespace-nowrap">{formatoHoras(fila[2])}</dd>
+                                        </div>
+                                        <div className="flex items-baseline justify-between gap-4 py-3 -mx-5 px-5 bg-[#F5F5F7]">
+                                            <dt className="font-semibold">(=) Bolsa de horas no lectivas</dt>
+                                            <dd className="font-bold whitespace-nowrap">{formatoHoras(fila[3])}</dd>
+                                        </div>
+                                        <div className="flex items-baseline justify-between gap-4 pt-3 pb-1 pl-4 text-sm">
+                                            <dt className="text-[#515154]">Mínimo 50 % para preparar la enseñanza y evaluar</dt>
+                                            <dd className="font-semibold whitespace-nowrap">{formatoHoras(minimoProtegido)}</dd>
+                                        </div>
+                                        <div className="flex items-baseline justify-between gap-4 pb-3 pl-4 text-sm">
+                                            <dt className="text-[#515154]">Máximo 50 % para otras actividades</dt>
+                                            <dd className="font-semibold whitespace-nowrap">{formatoHoras(fila[3] - minimoProtegido)}</dd>
+                                        </div>
+                                    </dl>
+                                    {modo === 'aula' && otrosContratos.length > 0 && (
+                                        <p className="border-t border-black/5 bg-[#F5F5F7] px-5 py-3 text-xs text-[#515154]">
+                                            La tabla oficial también asigna {aulaNum} horas de aula {otrosContratos.length > 1 ? 'a los contratos de' : 'al contrato de'}{' '}
+                                            {otrosContratos.map((c) => `${c} h (${formatoHoras(tabla[c][3])} no lectivas)`).join(' y ')}. Con más horas de contrato aumenta la bolsa no lectiva, no las clases.
+                                        </p>
+                                    )}
+                                </article>
 
                                 {establecimiento === 'municipal' && antiguedad && (
                                     <p className="mt-5 flex items-start gap-2 rounded-2xl bg-[#007AFF]/10 p-4 text-sm text-[#1D1D1F]">
@@ -376,7 +494,7 @@ export default function CalculadoraHorasDocentes() {
                                     )
                                 )}
 
-                                {asignadasValida && asignadas !== null && (
+                                {modo === 'contrato' && asignadasValida && asignadas !== null && (
                                     asignadas > fila[0] ? (
                                         <p className="mt-5 flex items-start gap-2 rounded-2xl bg-[#FF3B30]/10 p-4 text-sm text-[#A1271F]">
                                             <AlertTriangle className="w-5 h-5 shrink-0" aria-hidden="true" />
@@ -408,7 +526,7 @@ export default function CalculadoraHorasDocentes() {
                                 </div>
                             </>
                         ) : (
-                            <p className="rounded-2xl bg-[#F5F5F7] p-4 text-sm text-[#515154]">Ingrese las horas de contrato para ver el resultado.</p>
+                            <p className="rounded-2xl bg-[#F5F5F7] p-4 text-sm text-[#515154]">Ingrese las horas {modo === 'aula' ? 'de aula' : 'de contrato'} para ver el resultado.</p>
                         )}
                     </div>
                 </section>
